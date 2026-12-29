@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { submitAccessRequest } from "../src/lib/access-request";
+import { accessEmail } from "../src/lib/access-email";
 import { validAccessMailbox, validAccessSender } from "../src/lib/access-mailbox";
 
 const origin = "https://site.example.invalid";
@@ -119,7 +120,15 @@ test("the application's own email provider needs a verified sender and a message
 test("a hosted preview delivers only with its own flag, and marks the message as a test", async (context) => {
   Object.assign(process.env, { WEBSITE_ACCESS_DELIVERY_URL: "https://api.resend.com/emails", WEBSITE_ACCESS_DELIVERY_FROM: "website@sender.example.invalid", VERCEL_ENV: "preview" });
   const deliver = context.mock.method(globalThis, "fetch", async (_url: RequestInfo | URL, init?: RequestInit) => {
-    assert.equal(JSON.parse(String(init?.body)).subject, "[TEST] CRISP access request");
+    const sent = JSON.parse(String(init?.body));
+    assert.equal(sent.subject, "[TEST] CRISP access request");
+    assert.equal(sent.reply_to, fixture.email, "preview must not change envelope routing");
+    for (const part of [sent.html, sent.text]) {
+      assert.match(part, /Preview test/);
+      assert.match(part, /Do not reply or treat it as a real enquiry/);
+      assert.doesNotMatch(part, /Reply directly/);
+      assert.ok(part.includes(requestId));
+    }
     return Response.json({ id: "synthetic-message-id" });
   });
   try {
@@ -223,4 +232,27 @@ test("a lost Resend acknowledgement is not accepted; retry sends the identical p
     assert.equal((await submitAccessRequest(request())).status, 202);
     assert.equal(attempts.length, 2); assert.equal(attempts[0], attempts[1]);
   } finally { delete process.env.WEBSITE_ACCESS_DELIVERY_FROM; }
+});
+
+
+test("email presentation stays self-contained with equivalent text and the same reference", () => {
+  const note = "A&B <Studio>\r\nPlease review \"strategy\". https://visitor.example.invalid/";
+  const normal = accessEmail({ ...fixture, workflow: note }, false);
+  for (const part of [normal.html, normal.text]) {
+    assert.match(part, /Reply directly to this email/);
+    assert.match(part, /not a marketing opt-in/);
+    assert.ok(part.includes(requestId));
+    assert.ok(part.includes(fixture.email));
+  }
+  assert.match(normal.html, /A&amp;B &lt;Studio&gt;<br>Please review &quot;strategy&quot;\./);
+  assert.match(normal.text, /A&B <Studio>\r\nPlease review "strategy"\./);
+  assert.deepEqual([...normal.html.matchAll(/\bhref="([^"]+)"/g)].map(match => match[1]), ["https://crisp.you/contact"]);
+  assert.doesNotMatch(normal.html, /<img\b|<script\b|<link\b|<svg\b|\b(?:src|srcset)\s*=|url\(/i);
+  const empty = accessEmail({ ...fixture, workflow: "  " }, true);
+  assert.match(empty.html, /No note supplied\./);
+  assert.match(empty.text, /No note supplied\./);
+  assert.match(empty.html, /Do not reply/);
+  assert.match(empty.text, /Do not reply/);
+  assert.doesNotMatch(empty.html, /Reply directly/);
+  assert.doesNotMatch(empty.text, /Reply directly/);
 });
