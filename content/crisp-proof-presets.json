@@ -1,0 +1,49 @@
+{
+  "status": "illustrative",
+  "disclosure": "Illustrative examples, not live or recorded CRISP output.",
+  "claimIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "recordedEvidence": null,
+  "presets": [
+    {
+      "id": "b2b-software",
+      "label": "B2B software",
+      "brief": "Draft an article introduction about improving project handovers.",
+      "brandContext": [
+        "Plainspoken operations audience",
+        "Practical steps and explicit ownership",
+        "No inflated claims"
+      ],
+      "generic": "Effective project handovers are essential for modern businesses. By leveraging best practices, teams can improve efficiency and collaboration.",
+      "brand": "A handover is only useful if the next person knows what to do. Start with the decision log, unresolved risks and the single owner for each next action."
+    },
+    {
+      "id": "professional-services",
+      "label": "Professional services",
+      "brief": "Draft an article introduction on preparing for a financial year-end.",
+      "brandContext": [
+        "Accessible language for small-business owners",
+        "Practical preparation, not personal financial advice",
+        "Avoid guaranteed outcomes"
+      ],
+      "generic": "Preparing for the financial year-end can help businesses stay organised and plan for the future. A thoughtful process can make the transition easier.",
+      "brand": "Before the year closes, check that the invoices, receipts and bank records you rely on are complete. Make a short list of missing documents and questions to take to your accountant."
+    },
+    {
+      "id": "specialty-retail",
+      "label": "Specialty retail",
+      "brief": "Draft an article introduction on choosing a durable everyday product.",
+      "brandContext": [
+        "Helpful, unhurried tone",
+        "Use known material facts only",
+        "No invented warranty or durability claims"
+      ],
+      "generic": "Choosing the right everyday product is an important decision. Consider quality, functionality and value to find an option that suits your needs.",
+      "brand": "Start with where and how often you will use it. Look at the materials, the joins and the parts you handle most, then read the care instructions before deciding what fits your routine."
+    }
+  ]
+}

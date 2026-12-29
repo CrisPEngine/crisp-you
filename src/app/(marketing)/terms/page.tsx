@@ -2,11 +2,12 @@ import { createMetadata } from "@/lib/metadata";
 import { termsOfServicePage } from "@/content/legal-pages";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { Section } from "@/components/marketing/Section";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
 
 export const metadata = createMetadata({
-  title: termsOfServicePage.seoTitle,
+  title: "Terms of Service | CRISP",
   description: termsOfServicePage.description,
   path: termsOfServicePage.path,
 });
@@ -20,14 +21,18 @@ export default function TermsPage() {
           { name: "Terms of Service", path: "/terms" },
         ])}
       />
-      <Section className="pt-12 sm:pt-16">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {termsOfServicePage.title}
-        </h1>
-        <p className="mt-3 text-sm text-muted">{termsOfServicePage.updated}</p>
-        <div className="mt-10">
-          <LegalPageRenderer page={termsOfServicePage} />
-        </div>
+      <PageHero
+        eyebrow="Legal & Terms"
+        heading={termsOfServicePage.title}
+        body={`${termsOfServicePage.updated}. Preserved terms governing access to crisp.you and app.crispdigital.io.`}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Trust", href: "/trust" },
+          { label: "Terms of Service" },
+        ]}
+      />
+      <Section tone="alpine" compact>
+        <LegalPageRenderer page={termsOfServicePage} />
       </Section>
     </>
   );

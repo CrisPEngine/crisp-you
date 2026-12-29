@@ -1,0 +1,139 @@
+.hero {
+  background: var(--color-alpine);
+  color: var(--color-obsidian);
+  overflow: clip;
+}
+
+.heroLayout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+  gap: clamp(2.5rem, 5.6vw, 6rem);
+  min-height: clamp(37rem, 52vw, 48rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.proposition { position: relative; z-index: 1; }
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.signature::before {
+  content: "";
+  width: 1.8rem;
+  height: .45rem;
+  background: var(--color-summit);
+  clip-path: polygon(0 0, 100% 0, 81% 100%, 0 100%);
+}
+
+.proposition h1 {
+  font-size: clamp(3.3rem, 4.65vw, 5.35rem);
+  font-weight: 700;
+  letter-spacing: -.052em;
+  line-height: .97;
+  text-wrap: balance;
+  margin: .8rem 0 1.15rem;
+}
+
+.proposition > p:last-of-type { max-width: 42ch; font-size: clamp(1rem, 1.35vw, 1.15rem); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.55rem; }
+.actions .demoLink { min-height: 2.75rem; }
+
+.plate { position: relative; isolation: isolate; min-width: 0; padding: 1rem 0 2.4rem; }
+
+.plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -23% -26% -14%;
+  background:
+    linear-gradient(138deg, transparent 44%, color-mix(in srgb, var(--color-obsidian) 8%, transparent)),
+    var(--ridge-wide, var(--ridge)) center / cover;
+  filter: grayscale(1);
+  clip-path: polygon(0 100%, 62% 0, 100% 54%, 100% 100%);
+}
+
+.draft {
+  max-width: 35rem;
+  margin-inline-start: auto;
+  background: var(--color-snow);
+  border: 1px solid var(--color-obsidian);
+  box-shadow: .5rem .5rem 0 var(--color-obsidian);
+}
+
+.draft figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem .9rem;
+  padding: .75rem clamp(.9rem, 2vw, 1.55rem);
+  border-bottom: 1px solid var(--color-obsidian);
+  font-size: .74rem;
+}
+
+.manuscript { padding: clamp(1rem, 2.7vw, 2.35rem); }
+
+.brief {
+  font-size: .74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.brief span { display: block; font-size: .85rem; font-weight: 400; text-transform: none; }
+.manuscript h2 { margin: .7rem 0 .65rem; font-size: clamp(1.8rem, 3.15vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -.044em; }
+.manuscript blockquote { font-size: clamp(.94rem, 1.16vw, 1.06rem); }
+.annotation { width: fit-content; margin-top: 1.1rem; font-size: .84rem; padding: .5rem .65rem; background: var(--color-summit); border-left: .25rem solid var(--color-obsidian); }
+.annotation strong { display: block; }
+
+.showcaseHeading { display: grid; align-items: end; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 1.5rem 4rem; }
+.showcaseHeading h2 { max-width: 15ch; }
+.showcaseHeading p { max-width: 37ch; }
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin-top: clamp(2rem, 4.75vw, 4.2rem);
+  border-bottom: 1px solid var(--color-line);
+}
+.capabilities li { border-top: 1px solid var(--color-line); }
+.capability {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 7rem;
+  padding: 1rem 0;
+}
+.capability strong { display: block; margin-bottom: .3rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.capability strong + span { display: block; font-weight: 400; }
+
+@media (max-width: 850px) {
+  .heroLayout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 2rem; }
+  .proposition h1 { font-size: clamp(2.9rem, 6.65vw, 4.25rem); }
+}
+@media (max-width: 660px) {
+  .heroLayout,
+  .showcaseHeading,
+  .capabilities { grid-template-columns: minmax(0, 1fr); }
+  .heroLayout { min-height: 0; padding-top: 2.9rem; padding-bottom: 2.5rem; gap: 1.8rem; }
+  .proposition h1 { font-size: clamp(2.65rem, 11.8vw, 4.25rem); }
+  .plate { padding-block: .45rem 1.45rem; }
+  .plate::before {
+    inset: -8% -18% -5% -12%;
+    background:
+      linear-gradient(138deg, transparent 44%, color-mix(in srgb, var(--color-obsidian) 8%, transparent)),
+      var(--ridge) center / cover;
+  }
+  .draft { margin-inline: 0 .45rem; }
+  .actions { gap: .35rem .9rem; margin-top: 1.15rem; }
+}

@@ -1,91 +1,63 @@
-# CRISP Content Engine, extended reference
+# CRISP — Intelligence. Orchestrated. (Full Reference)
 
-See https://crisp.you/llms.txt for the primary summary.
+Canonical website: https://crisp.you
+Application sign-in: https://app.crispdigital.io
+Entity: CrisP Digital trading as ABL International FZE (Dubai, United Arab Emirates)
+Contact: enquiries@crispdigital.io | Privacy: privacy@abl.international | Legal: legal@abl.international
 
-## Core pages
+## Overview
 
-Homepage: https://crisp.you/
-Pricing: https://crisp.you/pricing
-How it works: https://crisp.you/how-it-works
-Use cases hub: https://crisp.you/use-cases
-Blog: https://crisp.you/blog
-Contact: https://crisp.you/contact
+CRISP is a marketing intelligence and editorial orchestration platform. Its immediate commercial focus is solving the transition from ad-hoc AI prompting and manual CMS copy-pasting to brand-contextual, human-reviewed content workflows with controlled draft-only CMS handoff.
 
-## Homepage
+## Core workflow
 
-CRISP Content Engine helps founders, consultants, agencies and lean teams build consistent visibility without burning out. The homepage explains the content system stack: brand profile, strategy-led generation, content queue, human review, export and auto-publishing paths, AI image prompts and future reporting.
+1. Brand context (C01 Pilot): Store voice, audience, offers, verified facts and explicit exclusion rules once.
+2. Researched draft (C02 Pilot): Prepare structured drafts shaped by brand context rather than generic prompts.
+3. Human approval (C03 Pilot): Reviewers inspect and approve the exact text revision; subsequent edits or revocation invalidate prior signoff.
+4. Destination draft (C05 Pilot): Scoped draft-only transfer to Payload CMS with receipt reconciliation. Publication remains a separate human step inside the CMS.
 
-Start free at https://app.crispdigital.io with no credit card required.
+## Integration status
 
-## Pricing
+- Payload CMS 3.x: Pilot (draft-only handoff; cannot publish)
+- Webflow: Planned (requires independent draft and receipt verification)
+- WordPress: Planned (requires independent draft and receipt verification)
+- MCP server: Pilot (scoped tool interoperability under validation)
+- Native social publishing: Pilot / under review
 
-- Starter: Free forever, export workflows, manual posting, no credit card
-- Creator: $15/month, LinkedIn auto-publish where connected, X export, blog articles
-- Growth: $29/month, LinkedIn and Meta auto-publish where connected, higher volume
-- Pro: $49/month, up to 3 brands, higher volume
-- Scale: Custom limits, seats and onboarding via enquiries@crispdigital.io
+## Complete URL index
 
-Billing: https://app.crispdigital.io/billing
-
-## Features
-
-Brand profile: https://crisp.you/features/brand-profile
-Content queue: https://crisp.you/features/content-queue
-LinkedIn content system: https://crisp.you/features/linkedin-content-system
-AI image prompts: https://crisp.you/features/ai-image-prompts
-
-## Use cases
-
-Founders: https://crisp.you/use-cases/founders
-Consultants: https://crisp.you/use-cases/consultants
-Agencies: https://crisp.you/use-cases/agencies
-Lean teams: https://crisp.you/use-cases/lean-teams
-
-## Comparisons
-
-ChatGPT vs CRISP: https://crisp.you/compare/chatgpt-vs-crisp-content-engine
-Content calendar vs content engine: https://crisp.you/compare/content-calendar-vs-content-engine
-
-## Free entry
-
-https://crisp.you/free-ai-content-planner
-
-## Articles
-
-How to build a content system for your business:
-https://crisp.you/blog/how-to-build-a-content-system-for-your-business
-
-A content system for founders who need to stay visible:
-https://crisp.you/blog/content-system-for-founders
-
-AI content generator vs content system:
-https://crisp.you/blog/ai-content-generator-vs-content-system
-
-How to stay consistent on LinkedIn:
-https://crisp.you/blog/how-to-stay-consistent-on-linkedin
-
-Content calendar vs content engine:
-https://crisp.you/blog/content-calendar-vs-content-engine
-
-Best AI content tools for founders:
-https://crisp.you/blog/best-ai-content-tools-for-founders
-
-How to turn one idea into a month of content:
-https://crisp.you/blog/turn-one-idea-into-a-month-of-content
-
-AI content with brand voice:
-https://crisp.you/blog/ai-content-with-brand-voice
-
-Content workflow for consultants:
-https://crisp.you/blog/content-workflow-for-consultants
-
-Multi-brand content management for agencies:
-https://crisp.you/blog/multi-brand-content-management-for-agencies
-
-## Legal
-
-Privacy Policy: https://crisp.you/privacy
-Cookies Policy: https://crisp.you/cookies
-Terms of Service: https://crisp.you/terms
-Contact: https://crisp.you/contact
-Product enquiries: enquiries@crispdigital.io
+- https://crisp.you/
+- https://crisp.you/product
+- https://crisp.you/demo — ungated illustrative editorial pilot walkthrough.
+- https://crisp.you/integrations
+- https://crisp.you/trust
+- https://crisp.you/about
+- https://crisp.you/pricing
+- https://crisp.you/how-it-works
+- https://crisp.you/use-cases
+- https://crisp.you/blog
+- https://crisp.you/contact
+- https://crisp.you/privacy
+- https://crisp.you/cookies
+- https://crisp.you/terms
+- https://crisp.you/use-cases/founders
+- https://crisp.you/use-cases/consultants
+- https://crisp.you/use-cases/agencies
+- https://crisp.you/use-cases/lean-teams
+- https://crisp.you/features/brand-profile
+- https://crisp.you/features/content-queue
+- https://crisp.you/features/linkedin-content-system
+- https://crisp.you/features/ai-image-prompts
+- https://crisp.you/compare/chatgpt-vs-crisp-content-engine
+- https://crisp.you/compare/content-calendar-vs-content-engine
+- https://crisp.you/free-ai-content-planner
+- https://crisp.you/blog/content-system-for-founders
+- https://crisp.you/blog/ai-content-generator-vs-content-system
+- https://crisp.you/blog/how-to-stay-consistent-on-linkedin
+- https://crisp.you/blog/how-to-build-a-content-system-for-your-business
+- https://crisp.you/blog/content-calendar-vs-content-engine
+- https://crisp.you/blog/best-ai-content-tools-for-founders
+- https://crisp.you/blog/turn-one-idea-into-a-month-of-content
+- https://crisp.you/blog/ai-content-with-brand-voice
+- https://crisp.you/blog/content-workflow-for-consultants
+- https://crisp.you/blog/multi-brand-content-management-for-agencies

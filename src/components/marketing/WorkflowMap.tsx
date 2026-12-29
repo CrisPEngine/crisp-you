@@ -1,5 +1,6 @@
 import { workflow } from "@/content/marketing";
 import { Section, SectionHeader } from "./Section";
+import { PlatformText } from "./PlatformText";
 
 export function WorkflowMap() {
   return (
@@ -41,7 +42,7 @@ export function WorkflowMap() {
               </p>
               <p className="mt-1 text-sm font-medium text-charcoal">{step.title}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {step.copy}
+                <PlatformText as="span">{step.copy}</PlatformText>
               </p>
             </li>
           ))}

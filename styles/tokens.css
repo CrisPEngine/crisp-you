@@ -1,0 +1,62 @@
+/* CRISP v1.0 / Graphic Alpine. Import once in the existing root layout. */
+:root {
+  --color-mineral: #172522;
+  --color-alpine: #F5F4ED;
+  --color-summit: #D4F53C;
+  --color-glacier: #A8B9C4;
+  --color-obsidian: #101412;
+  --color-stone: #929C91;
+  --color-snow: #FFFFFF;
+  --color-muted: #52655C;
+  --color-line: #D9DED5;
+  --color-dark-line: #35483F;
+  --color-background: var(--color-alpine);
+  --color-surface: var(--color-snow);
+  --color-text: var(--color-mineral);
+  --color-text-muted: var(--color-muted);
+  --color-action: var(--color-summit);
+  --color-action-text: var(--color-mineral);
+  --color-focus: var(--color-mineral);
+  --font-display: "Instrument Sans", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-size-hero: clamp(2.875rem, 5.3vw, 4.75rem);
+  --line-height-hero: 1.055;
+  --font-size-h2: clamp(2rem, 3.35vw, 3rem);
+  --line-height-h2: 1.085;
+  --font-size-h3: clamp(1.5rem, 2vw, 1.75rem);
+  --line-height-h3: 1.25;
+  --font-size-body: clamp(1rem, 1.25vw, 1.125rem);
+  --line-height-body: 1.56;
+  --font-size-ui: .875rem;
+  --line-height-ui: 1.43;
+  --tracking-display: -.045em;
+  --tracking-section: -.03em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --container-max: 1280px;
+  --grid-gap: 24px;
+  --page-gutter: clamp(20px, 3vw, 48px);
+  --radius-control: 4px;
+  --radius-panel: 2px;
+  --motion-fast: 150ms;
+  --motion-standard: 220ms;
+  --motion-slow: 300ms;
+  --ease-crisp: cubic-bezier(.2,.65,.3,1);
+}
+[data-crisp-theme="mineral"] {
+  --color-background: var(--color-mineral);
+  --color-surface: var(--color-obsidian);
+  --color-text: var(--color-alpine);
+  --color-text-muted: var(--color-glacier);
+  --color-focus: var(--color-summit);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-standard: 0ms; --motion-slow: 0ms; }
+}

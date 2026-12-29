@@ -1,0 +1,31 @@
+import { CrispButton } from "./Button";
+import { Section } from "./Section";
+
+const evaluationLinks = {
+  demo: { href: "/demo", label: "See CRISP in action", event: "demo_engagement" },
+  product: { href: "/product", label: "Explore the platform", event: "capability_explored" },
+  pricing: { href: "/pricing", label: "View pilot pricing", event: "pricing_intent" },
+  integrations: { href: "/integrations", label: "Explore integrations", event: "integration_interest" },
+  trust: { href: "/trust", label: "Review controls and governance", event: "capability_explored" },
+} as const;
+
+export function JourneyLinks({ page, routes }: { page: string; routes: readonly (keyof typeof evaluationLinks)[] }) {
+  return (
+    <Section tone="alpine" compact borderTop>
+      <nav aria-label="Explore CRISP">
+        <ul className="flex flex-wrap gap-3">
+          {routes.map((route) => {
+            const { href, label, event } = evaluationLinks[route];
+            return (
+              <li key={route}>
+                <CrispButton href={href} variant="secondary" event={event} eventProps={{ page, location: "evaluation_links" }}>
+                  {label} <span aria-hidden="true">↗</span>
+                </CrispButton>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </Section>
+  );
+}

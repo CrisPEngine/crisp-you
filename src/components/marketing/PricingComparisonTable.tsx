@@ -1,5 +1,6 @@
 import { pricingContent } from "@/content/pricing";
 import { Section } from "./Section";
+import { PlatformText } from "./PlatformText";
 
 const tierIds = ["starter", "creator", "growth", "pro", "scale"] as const;
 
@@ -40,13 +41,17 @@ export function PricingComparisonTable() {
               <dl className="divide-y divide-border-subtle border-t border-border-subtle">
                 {pricingContent.comparisonRows.map((row) => (
                   <div key={row.key} className="grid grid-cols-[1fr_auto] gap-3 px-4 py-3">
-                    <dt className="text-sm font-medium text-charcoal">{row.label}</dt>
+                    <dt className="text-sm font-medium text-charcoal">
+                      <PlatformText>{row.label}</PlatformText>
+                    </dt>
                     <dd className="text-right text-sm text-muted-foreground">
-                      {
-                        pricingContent.comparisonData[tier.id as (typeof tierIds)[number]][
-                          row.key as keyof (typeof pricingContent.comparisonData)["starter"]
-                        ]
-                      }
+                      <PlatformText>
+                        {
+                          pricingContent.comparisonData[tier.id as (typeof tierIds)[number]][
+                            row.key as keyof (typeof pricingContent.comparisonData)["starter"]
+                          ]
+                        }
+                      </PlatformText>
                     </dd>
                   </div>
                 ))}
@@ -83,15 +88,17 @@ export function PricingComparisonTable() {
                   scope="row"
                   className="sticky left-0 bg-inherit px-4 py-3 font-medium text-navy"
                 >
-                  {row.label}
+                  <PlatformText>{row.label}</PlatformText>
                 </th>
                 {tierIds.map((tierId) => (
                   <td key={tierId} className="px-4 py-3 text-muted-foreground">
-                    {
-                      pricingContent.comparisonData[tierId][
-                        row.key as keyof (typeof pricingContent.comparisonData)["starter"]
-                      ]
-                    }
+                    <PlatformText>
+                      {
+                        pricingContent.comparisonData[tierId][
+                          row.key as keyof (typeof pricingContent.comparisonData)["starter"]
+                        ]
+                      }
+                    </PlatformText>
                   </td>
                 ))}
               </tr>

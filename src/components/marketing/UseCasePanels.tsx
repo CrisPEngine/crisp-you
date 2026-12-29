@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { audience } from "@/content/marketing";
 import { Section, SectionHeader } from "./Section";
+import { PlatformText } from "./PlatformText";
 
 export function UseCasePanels() {
   return (
@@ -25,7 +26,7 @@ export function UseCasePanels() {
                 <span className="text-[11px] font-medium text-muted">{card.role}</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {card.copy}
+                <PlatformText as="span">{card.copy}</PlatformText>
               </p>
               <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border-subtle pt-4">
                 {card.signals.map((signal) => (

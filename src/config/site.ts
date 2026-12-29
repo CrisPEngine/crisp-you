@@ -1,32 +1,50 @@
 /**
- * Site URLs and domain configuration.
- * Update these once final signup routes and Stripe checkout URLs are confirmed.
- *
- * The canonical production domain for the public CCE marketing site is https://crisp.you.
- * Vercel preview URLs should never be used in canonical metadata, sitemap, llms files or structured data.
+ * CRISP canonical site configuration.
+ * Canonical production domain: https://crisp.you
+ * Master brand: CRISP | Tagline: Intelligence. Orchestrated.
  */
 export const site = {
-  name: "CRISP Content Engine",
+  name: "CRISP",
+  legacyName: "CRISP Content Engine",
+  tagline: "Intelligence. Orchestrated.",
   legalName: "ABL International FZE",
   creator: "CrisP Digital",
   contactEmail: "enquiries@crispdigital.io",
+  privacyEmail: "privacy@abl.international",
+  legalEmail: "legal@abl.international",
   url: "https://crisp.you",
-  // App and billing URLs, confirm against production routing
-  startUrl: "https://app.crispdigital.io",
-  loginUrl: "https://app.crispdigital.io",
+  // Verified existing application URL (HTTP 200 confirmed 28 Dec 2026)
+  appUrl: "https://app.crispdigital.io",
+  loginUrl: "https://app.crispdigital.io/sign-in",
+  // Primary conversion path until C12 signup/trial/billing is independently verified
+  requestAccessHref: "/contact#request-access",
+  startUrl: "/contact#request-access",
   billingUrl: "https://app.crispdigital.io/billing",
   contactUrl: "mailto:enquiries@crispdigital.io",
 } as const;
 
-/** Brand assets in /public. Logo and wordmark are for dark backgrounds only. */
 export const brand = {
-  logo: "/CrispContentEngineLogo_white_1200x627.png",
-  wordmark: "/CCE_wordmark_1080x200.png",
-  favicon: "/favicon_crispContentEngine_128x128.png",
-  ogImage: "/og/CCE-og.jpg",
+  horizontalAlpine: "/brand/logos/crisp-horizontal-alpine.svg",
+  horizontalMineral: "/brand/logos/crisp-horizontal-mineral.svg",
+  horizontalObsidian: "/brand/logos/crisp-horizontal-obsidian.svg",
+  horizontalSummit: "/brand/logos/crisp-horizontal-summit.svg",
+  verticalAlpine: "/brand/logos/crisp-vertical-alpine.svg",
+  verticalMineral: "/brand/logos/crisp-vertical-mineral.svg",
+  monogramAlpine: "/brand/logos/crisp-monogram-alpine.svg",
+  monogramMineral: "/brand/logos/crisp-monogram-mineral.svg",
+  monogramSummit: "/brand/logos/crisp-monogram-summit.svg",
+  favicon: "/brand/icons/crisp-favicon.ico",
+  appleIcon: "/brand/icons/crisp-180.png",
+  icon192: "/brand/icons/crisp-192.png",
+  icon512: "/brand/icons/crisp-512.png",
+  ridgeline1536: "/brand/imagery/crisp-mineral-ridgeline-1536.webp",
+  ridgeline768: "/brand/imagery/crisp-mineral-ridgeline-768.webp",
+  ogImage: "/brand/crisp-social.jpg",
+  // Legacy aliases retained for backward compatibility
+  logo: "/brand/logos/crisp-horizontal-alpine.svg",
+  wordmark: "/brand/logos/crisp-wordmark-alpine.svg",
 } as const;
 
-/** CrisP Digital social and content channels */
 export const socialLinks = [
   {
     label: "LinkedIn",
@@ -37,26 +55,29 @@ export const socialLinks = [
     href: "https://x.com/crisp_digi",
   },
   {
-    label: "Meta",
+    label: "Instagram",
     href: "https://www.instagram.com/crisp_digital/",
   },
   {
-    label: "Blog",
+    label: "CrisP Digital Insights",
     href: "https://www.crispdigital.io/insights",
   },
 ] as const;
 
 export const navLinks = [
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Use cases", href: "/use-cases" },
+  { label: "Product", href: "/product" },
+  { label: "Demo", href: "/demo" },
+  { label: "Integrations", href: "/integrations" },
+  { label: "Solutions", href: "/use-cases" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
+  { label: "Insights", href: "/blog" },
+  { label: "Trust", href: "/trust" },
 ] as const;
 
 export const cta = {
-  primary: "Start free, no card required",
-  secondary: "See how it works",
+  primary: "Request access",
+  secondary: "See the proof",
+  signIn: "Sign in",
   pricing: "View pricing",
-  upgrade: "Upgrade on billing",
-  contactSales: "Contact sales",
+  contact: "Request pilot access",
 } as const;

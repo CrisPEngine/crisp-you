@@ -12,7 +12,7 @@ export const additionalBlogPosts: BlogPost[] = [
       "A business needs a system for turning useful thinking into regular, brand-aligned publishing, not more disconnected content ideas.",
     publishedAt: "2026-05-18",
     featured: true,
-    cta: "Start free and build your content system",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
@@ -41,7 +41,7 @@ export const additionalBlogPosts: BlogPost[] = [
           { title: "Content themes", body: "Repeatable topics instead of random ideas." },
           { title: "Draft queue", body: "Visible statuses and next steps." },
           { title: "Review workflow", body: "Human judgement before publishing." },
-          { title: "Publishing path", body: "Export or auto-publish where supported." },
+          { title: "Publishing path", body: "Give a named owner the reviewed content and the destination." },
           { title: "Feedback loop", body: "Improve the rhythm over time." },
         ],
       },
@@ -138,7 +138,7 @@ export const additionalBlogPosts: BlogPost[] = [
     excerpt:
       "A calendar shows what should be published and when. A content engine connects the work required to fill those dates.",
     publishedAt: "2026-05-20",
-    cta: "Start free and build a content engine",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Compare calendars and engines", href: "/compare/content-calendar-vs-content-engine" },
       { label: "Content queue", href: "/features/content-queue" },
@@ -192,7 +192,7 @@ export const additionalBlogPosts: BlogPost[] = [
           { title: "Strategy-led generation", body: "Drafts connected to themes and offers." },
           { title: "Content queue", body: "Statuses and next steps stay visible." },
           { title: "Review workflow", body: "Approval built into the process." },
-          { title: "Export and auto-publishing paths", body: "Publishing matched to plan and platform." },
+          { title: "Editorial handoff", body: "Clear ownership at the point of publication." },
           { title: "Future learning loop", body: "Reporting and feedback improve the rhythm." },
         ],
       },
@@ -257,7 +257,7 @@ export const additionalBlogPosts: BlogPost[] = [
     excerpt:
       "Founders need a tool that reduces the weekly restart, not just one that writes a post quickly.",
     publishedAt: "2026-05-22",
-    cta: "Start free and test CRISP as your content system",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Free content planner", href: "/free-ai-content-planner" },
       { label: "Founders use case", href: "/use-cases/founders" },
@@ -282,8 +282,8 @@ export const additionalBlogPosts: BlogPost[] = [
           { title: "Review control", body: "Human approval before publishing." },
           { title: "Content queue", body: "Visible draft statuses and next steps." },
           { title: "Free starting point", body: "Test the workflow without a credit card." },
-          { title: "Clear upgrade path", body: "Move into auto-publishing when ready." },
-          { title: "Publishing support where available", body: "Export and auto-publish matched to plan." },
+          { title: "Clear upgrade path", body: "Evaluate publishing separately from drafting and review." },
+          { title: "Publishing support where available", body: "Confirm where approved work goes and who publishes it." },
         ],
       },
       { type: "heading", text: "Common types of AI content tools", id: "tool-types" },
@@ -336,7 +336,7 @@ export const additionalBlogPosts: BlogPost[] = [
       { type: "heading", text: "Where CRISP fits", id: "where-crisp-fits" },
       {
         type: "paragraph",
-        text: "CRISP Content Engine is built for founders who need practical consistency. The free Starter plan allows users to begin without a credit card, while paid plans add higher limits and publishing paths such as LinkedIn auto-publishing where supported.",
+        text: "CRISP’s editorial pilot helps founders evaluate brand context, drafting and review in one workflow. Ask about access and terms with a real brief in mind.",
       },
       {
         type: "paragraph",
@@ -348,12 +348,12 @@ export const additionalBlogPosts: BlogPost[] = [
           {
             question: "Is a free AI content tool enough for founders?",
             answer:
-              "It can be enough to build structure. CRISP Starter includes a brand profile, limited monthly exports and AI image prompts with no credit card, which helps founders test a rhythm before upgrading.",
+              "Compare tools using a real brief and a review from the person who would publish it. For CRISP, request access to discuss the current offer.",
           },
           {
             question: "When should a founder upgrade from free?",
             answer:
-              "Upgrade when the workflow is working and the business needs LinkedIn auto-publishing, Meta publishing, higher volume or multi-brand support on paid plans.",
+              "Consider paying once your team can repeat the workflow and you have confirmed the specific volumes, roles and destinations you need.",
           },
           {
             question: "What is the difference between an AI writer and an AI content system?",
@@ -379,7 +379,7 @@ export const additionalBlogPosts: BlogPost[] = [
     excerpt:
       "One strong idea can support a month of content when the system adapts the message for each channel.",
     publishedAt: "2026-05-24",
-    cta: "Start free and turn your ideas into a content rhythm",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
       { label: "Founder article", href: "/blog/content-system-for-founders" },
@@ -492,7 +492,7 @@ export const additionalBlogPosts: BlogPost[] = [
     excerpt:
       "Brand voice breaks when every draft starts from a blank prompt instead of stored brand context.",
     publishedAt: "2026-05-26",
-    cta: "Start free and build content with brand context",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "AI generator vs system", href: "/blog/ai-content-generator-vs-content-system" },
@@ -584,7 +584,7 @@ export const additionalBlogPosts: BlogPost[] = [
           {
             question: "Does the free plan include brand profile setup?",
             answer:
-              "Yes. Starter is designed to help users create structure before upgrading, including a brand profile and limited monthly export capacity.",
+              "A small evaluation can start with one brand brief and one reviewed piece. Ask the CRISP team what pilot access is available.",
           },
           {
             question: "Why does my AI content sound different each time?",
@@ -610,7 +610,7 @@ export const additionalBlogPosts: BlogPost[] = [
     excerpt:
       "Consultants sell trust before they sell delivery. A content workflow that surfaces expertise consistently is one of the strongest tools a consultancy can build.",
     publishedAt: "2026-05-27",
-    cta: "Start free and build your consultant content workflow",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Consultants use case", href: "/use-cases/consultants" },
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
@@ -734,7 +734,7 @@ export const additionalBlogPosts: BlogPost[] = [
           {
             question: "Does CRISP work for solo consultants?",
             answer:
-              "Yes. Starter is free and includes a brand profile and limited monthly exports, which gives a solo consultant enough structure to build and test a content rhythm before upgrading.",
+              "Start with one recurring piece of content. Request access if you want to test your existing workflow with the CRISP pilot.",
           },
         ],
       },
@@ -839,11 +839,11 @@ export const additionalBlogPosts: BlogPost[] = [
       { type: "heading", text: "How CRISP supports multi-brand agency workflows", id: "crisp-for-agencies" },
       {
         type: "paragraph",
-        text: "CRISP Content Engine supports separate brand profiles and content queues so agencies can manage multiple clients from one system without losing the context that keeps each brand distinct. Pro supports up to three brands, while Scale is designed for custom brand limits, additional seats and agency-level support.",
+        text: "Evaluate CRISP with one client brief, the relevant brand context and a named reviewer. Agree separately on account boundaries and reviewer permissions before adding client work.",
       },
       {
         type: "paragraph",
-        text: "For agencies exploring how CRISP can fit their client workflow and volume requirements, the team is available to discuss Scale plan options directly.",
+        text: "For agencies evaluating CRISP, bring your client structure, output volume and review responsibilities to the pilot discussion.",
       },
       {
         type: "faq",
@@ -851,7 +851,7 @@ export const additionalBlogPosts: BlogPost[] = [
           {
             question: "How many brands can an agency manage in CRISP?",
             answer:
-              "Pro supports up to three brands. Scale is designed for agencies that need custom brand limits, additional seats and dedicated support. Contact the team to discuss Scale plan requirements.",
+              "Discuss client separation and workspace needs with the CRISP team before committing to an agency pilot.",
           },
           {
             question: "Does CRISP keep each client's content separate?",
@@ -864,14 +864,14 @@ export const additionalBlogPosts: BlogPost[] = [
               "Yes. The review workflow in CRISP keeps drafts in a review state until they are approved. Account managers can check content against the brand profile before it is exported or published.",
           },
           {
-            question: "What is the difference between Pro and Scale for agencies?",
+            question: "What should an agency evaluate during a pilot?",
             answer:
-              "Pro supports up to three brands with higher monthly output limits. Scale is a custom plan for agencies that need more brands, more seats, higher output volume and dedicated support. Contact the team to discuss Scale.",
+              "Compare brand fidelity, review effort and access requirements with one client before expanding the scope.",
           },
           {
             question: "Does CRISP support white-labelled client workflows?",
             answer:
-              "White-labelling is not a standard feature of current plans. For custom agency workflows, contact the team to discuss what is available through Scale.",
+              "If client-facing branding is a requirement, raise it with the CRISP team during evaluation.",
           },
         ],
       },

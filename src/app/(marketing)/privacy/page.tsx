@@ -2,11 +2,12 @@ import { createMetadata } from "@/lib/metadata";
 import { privacyPolicyPage } from "@/content/legal-pages";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { Section } from "@/components/marketing/Section";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
 
 export const metadata = createMetadata({
-  title: privacyPolicyPage.seoTitle,
+  title: "Privacy Policy | CRISP",
   description: privacyPolicyPage.description,
   path: privacyPolicyPage.path,
 });
@@ -20,14 +21,18 @@ export default function PrivacyPage() {
           { name: "Privacy Policy", path: "/privacy" },
         ])}
       />
-      <Section className="pt-12 sm:pt-16">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {privacyPolicyPage.title}
-        </h1>
-        <p className="mt-3 text-sm text-muted">{privacyPolicyPage.updated}</p>
-        <div className="mt-10">
-          <LegalPageRenderer page={privacyPolicyPage} />
-        </div>
+      <PageHero
+        eyebrow="Legal & Privacy"
+        heading={privacyPolicyPage.title}
+        body={`${privacyPolicyPage.updated}. Preserved factual privacy commitments for crisp.you and app.crispdigital.io.`}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Trust", href: "/trust" },
+          { label: "Privacy Policy" },
+        ]}
+      />
+      <Section tone="alpine" compact>
+        <LegalPageRenderer page={privacyPolicyPage} />
       </Section>
     </>
   );

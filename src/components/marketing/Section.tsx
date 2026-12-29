@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { PlatformText } from "./PlatformText";
 
 type SectionTone = "default" | "warm" | "deep";
 
@@ -90,7 +91,7 @@ export function SectionHeader({
             i === 0 ? "mt-5" : "mt-3",
           )}
         >
-          {paragraph}
+          <PlatformText as="span">{paragraph}</PlatformText>
         </p>
       ))}
     </div>

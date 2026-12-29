@@ -11,6 +11,7 @@ import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Button } from "./Button";
 import { Section, SectionHeader } from "./Section";
+import { PlatformText } from "./PlatformText";
 
 function tierHref(tier: PricingTier): string {
   if (tier.ctaHref === "start") return site.startUrl;
@@ -115,7 +116,7 @@ export function PricingSection({ showHeading = true, id }: PricingSectionProps) 
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
-                    {item}
+                    <PlatformText>{item}</PlatformText>
                   </li>
                 ))}
               </ul>
@@ -145,7 +146,9 @@ export function PricingSection({ showHeading = true, id }: PricingSectionProps) 
         </p>
         <div className="mt-3 grid gap-2 text-xs leading-relaxed text-muted-foreground sm:grid-cols-2">
           {pricingContent.notes.map((note) => (
-            <p key={note}>{note}</p>
+            <p key={note}>
+              <PlatformText as="span">{note}</PlatformText>
+            </p>
           ))}
         </div>
       </div>
