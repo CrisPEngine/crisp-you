@@ -25,7 +25,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
             ["Brand context", "Supplied by the user each time", "Stored in the system"],
             ["Content queue", "Managed elsewhere", "Built into the workflow"],
             ["Review", "Happens outside the tool", "Part of the content process"],
-            ["Publishing", "Managed elsewhere", "Export and auto-publishing paths where supported"],
+            ["Publishing", "Managed elsewhere", "Draft-only Payload pilot, with publication in the destination"],
             ["Best fit", "General thinking and drafting", "Consistent visibility across channels"],
           ],
         },
@@ -88,7 +88,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     ],
     finalCtaHeading: "Build a content system around your brand",
     finalCtaCopy:
-      "Start free and see how a workflow built for consistency compares to starting from a prompt each time.",
+      "Request pilot access with an example of work you currently start from a fresh prompt.",
     finalCta: "Start free",
     finalCtaHref: "start",
     finalCtaEvent: "cce_start_free_click",
@@ -174,7 +174,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       {
         question: "Does CRISP have a calendar view?",
         answer:
-          "CRISP includes a content queue with scheduling support. The focus is on the creation and review workflow rather than a visual calendar interface.",
+          "Keep the calendar your team already uses for dates. The CRISP pilot focuses on brand context, research, drafting and review.",
       },
       {
         question: "What is the main advantage of a content engine over a calendar?",
@@ -184,7 +184,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     ],
     finalCtaHeading: "Build your content engine",
     finalCtaCopy:
-      "Start free and move from planning in a calendar to running a connected content workflow.",
+      "Request pilot access to discuss how your editorial workflow fits alongside your calendar.",
     finalCta: "Start free",
     finalCtaHref: "start",
     finalCtaEvent: "cce_start_free_click",

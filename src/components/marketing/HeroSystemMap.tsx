@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { channelDisplayName } from "@/config/channels";
 
 function Chip({
   label,
@@ -33,8 +34,9 @@ function ChannelDot({ name }: { name: "LinkedIn" | "X" | "Meta" | "Blog" }) {
         "inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-semibold",
         styles[name],
       )}
+      {...(name === "X" ? { "aria-label": "X" } : {})}
     >
-      {name}
+      {channelDisplayName(name)}
     </span>
   );
 }

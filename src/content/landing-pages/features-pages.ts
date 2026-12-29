@@ -3,118 +3,38 @@ import type { LandingPageContent } from "@/content/landing-page";
 export const featureLandingPages: readonly LandingPageContent[] = [
   {
     path: "/features/linkedin-content-system",
-    seoTitle: "LinkedIn Content System | CRISP Content Engine",
-    description:
-      "Build a LinkedIn content system with brand profiles, strategy-led drafts, review workflows and auto-publishing on supported CRISP plans.",
-    eyebrow: "LinkedIn Content System",
-    headline: "A LinkedIn content system built around your brand",
-    heroCopy:
-      "LinkedIn works best when content is consistent, specific and connected to a clear point of view. CRISP Content Engine helps users create LinkedIn drafts from brand context, review them before publishing and use auto-publishing on supported paid plans.",
-    primaryCta: "Start free",
-    primaryCtaHref: "start",
-    primaryCtaEvent: "cce_start_free_click",
+    seoTitle: "LinkedIn Editorial Workflow | CRISP",
+    description: "Plan LinkedIn posts around your voice, expertise and audience, then review them before your team publishes.",
+    eyebrow: "LinkedIn editorial workflow",
+    headline: "Give your LinkedIn posts a point of view",
+    heroCopy: "Start with the topics your audience cares about, the facts you can share and the language you actually use. Explore how the CRISP editorial pilot can help prepare and review LinkedIn drafts.",
+    primaryCta: "Request access",
+    primaryCtaHref: "contact",
+    primaryCtaEvent: "cce_contact_sales_click",
     sections: [
       {
-        type: "cards",
-        heading: "What a LinkedIn content system includes",
-        cards: [
-          { title: "Brand profile", body: "Tone, audience, offers and content rules guide every draft." },
-          { title: "Founder or consultant voice", body: "Content sounds like the person behind the business." },
-          { title: "Content themes", body: "Repeatable topics reduce the weekly restart." },
-          { title: "LinkedIn drafts", body: "Channel-ready posts generated from strategy." },
-          { title: "Review workflow", body: "Approve or edit before anything moves forward." },
-          {
-            title: "Auto-publishing on supported plans",
-            body: "Creator, Growth and Pro include LinkedIn auto-publishing where connected.",
-          },
-        ],
-      },
-      {
-        type: "table",
-        heading: "How the system solves the real problems",
-        table: {
-          headers: ["Problem", "CRISP response", "Result"],
-          rows: [
-            [
-              "Starting from scratch each week",
-              "Brand profile and reusable themes",
-              "Faster drafting with less friction",
-            ],
-            [
-              "Generic posts that miss the brand",
-              "Tone, audience and offer context",
-              "Content that sounds like the business",
-            ],
-            [
-              "Missed publishing rhythm",
-              "Draft queue and review flow",
-              "Consistent presence without manual effort",
-            ],
-            [
-              "Manual publishing friction",
-              "Auto-publishing on Creator, Growth and Pro where connected",
-              "Less time spent on logistics",
-            ],
-            [
-              "No connection to broader strategy",
-              "LinkedIn content sits alongside X, Meta and blog workflows",
-              "Aligned output across channels",
-            ],
-          ],
-        },
-      },
-      {
-        type: "cards",
-        heading: "Which plan fits your LinkedIn needs",
-        body: "CRISP plans scale with the volume and automation you need for LinkedIn.",
-        cards: [
-          {
-            title: "Free",
-            body: "Four LinkedIn posts per month with export. Build your rhythm without a credit card.",
-          },
-          {
-            title: "Creator",
-            body: "More volume and LinkedIn auto-publishing where connected.",
-          },
-          {
-            title: "Growth",
-            body: "Expanded channel support including Meta and higher content volume.",
-          },
-          {
-            title: "Pro",
-            body: "Full volume, multiple brands and all publishing paths.",
-          },
+        type: "steps",
+        heading: "From a useful idea to a reviewed post",
+        steps: [
+          { title: "Define the voice", body: "Give the writer a clear audience, approved facts, examples and topics to avoid." },
+          { title: "Draft around a theme", body: "Turn one point of view into a post with a specific example or lesson your audience can use." },
+          { title: "Review before sharing", body: "Check the factual claims, tone and any client details. Your team publishes the reviewed post from its own tools." },
         ],
       },
     ],
-    faq: [
-      {
-        question: "Does CRISP auto-publish directly to LinkedIn?",
-        answer:
-          "LinkedIn auto-publishing is available on Creator, Growth and Pro plans where a LinkedIn connection is active. Free plan users can export and publish manually.",
-      },
-      {
-        question: "How does CRISP use my brand profile for LinkedIn?",
-        answer:
-          "The brand profile stores your tone, target audience, offers and content rules. Every LinkedIn draft is generated using this context so the output sounds like your business rather than a generic post.",
-      },
-      {
-        question: "Can I review posts before they are published?",
-        answer:
-          "Yes. Every draft goes through a review workflow before anything is exported or published. You can approve, edit or discard each post before it moves forward.",
-      },
-    ],
-    finalCtaHeading: "Start building your LinkedIn content system",
-    finalCtaCopy:
-      "Create a brand profile, generate your first drafts and build a publishing rhythm that holds over time.",
-    finalCta: "Start free",
-    finalCtaHref: "start",
-    finalCtaEvent: "cce_start_free_click",
+    faq: [{
+      question: "Can I publish directly to LinkedIn?",
+      answer: "This pilot evaluation covers editorial preparation and review. Publish approved posts from LinkedIn or your existing publishing tools.",
+    }],
+    finalCtaHeading: "Try the workflow with a LinkedIn brief",
+    finalCtaCopy: "Tell us who you write for and what needs to happen between an idea and a reviewed post.",
+    finalCta: "Request access",
+    finalCtaHref: "contact",
+    finalCtaEvent: "cce_contact_sales_click",
     relatedLinks: [
       { label: "LinkedIn consistency guide", href: "/blog/how-to-stay-consistent-on-linkedin" },
       { label: "Founders use case", href: "/use-cases/founders" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Pricing", href: "/pricing" },
     ],
   },
   {

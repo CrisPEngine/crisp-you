@@ -1,0 +1,35 @@
+.light {
+  background: var(--color-alpine);
+  color: var(--color-obsidian);
+  border-color: color-mix(in srgb, var(--color-obsidian) 19%, transparent);
+}
+
+.light > div:first-of-type {
+  max-width: 1360px;
+}
+
+.light > div > nav a,
+.light [data-review-signin],
+.light [data-review-toggle] {
+  color: var(--color-obsidian);
+}
+
+.light [data-review-toggle] {
+  border-color: color-mix(in srgb, var(--color-obsidian) 45%, transparent);
+}
+
+.light [data-review-access] {
+  background: transparent;
+  border: 1px solid var(--color-obsidian);
+  color: var(--color-obsidian);
+  border-radius: 0;
+}
+
+.light [data-review-access]:hover {
+  background: var(--color-obsidian);
+  color: var(--color-snow);
+}
+
+.light > div:first-of-type :focus-visible {
+  outline-color: var(--color-obsidian);
+}

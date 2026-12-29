@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { channelDisplayName } from "@/config/channels";
 
 export type ChannelName = "LinkedIn" | "X" | "Meta" | "Blog";
 
@@ -18,7 +19,7 @@ export function ChannelChip({ channel, className }: ChannelChipProps) {
   return (
     <span className={cn("channel-chip", channelClass[channel], className)}>
       <span className="channel-chip-dot" aria-hidden="true" />
-      {channel}
+      <span {...(channel === "X" ? { "aria-label": "X" } : {})}>{channelDisplayName(channel)}</span>
     </span>
   );
 }

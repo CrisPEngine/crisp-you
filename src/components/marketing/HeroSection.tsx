@@ -2,6 +2,7 @@ import { hero, cta } from "@/content/marketing";
 import { site } from "@/config/site";
 import { Button } from "./Button";
 import { HeroSystemMap } from "./HeroSystemMap";
+import { PlatformText } from "./PlatformText";
 
 export function HeroSection() {
   return (
@@ -24,7 +25,7 @@ export function HeroSection() {
               {hero.headline}
             </h1>
             <p className="mt-5 max-w-prose text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
-              {hero.subheadline}
+              <PlatformText as="span">{hero.subheadline}</PlatformText>
             </p>
             <p className="mt-3 max-w-prose text-sm leading-relaxed text-charcoal sm:mt-4 sm:text-base">
               {hero.supporting}

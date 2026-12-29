@@ -39,7 +39,7 @@ const coreBlogPosts: BlogPost[] = [
     excerpt:
       "Founders usually do not have a shortage of ideas. The harder problem is turning those ideas into a steady publishing rhythm while running the business.",
     publishedAt: "2026-05-01",
-    cta: "Start free and build your founder content rhythm",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "Founders use case", href: "/use-cases/founders" },
       { label: "Brand profile", href: "/features/brand-profile" },
@@ -108,12 +108,12 @@ const coreBlogPosts: BlogPost[] = [
           {
             question: "Can founders start without a credit card?",
             answer:
-              "Yes. CRISP Starter is free forever and includes a brand profile, limited monthly exports and AI image prompts with no credit card required.",
+              "Request access to discuss current pilot availability and terms.",
           },
           {
             question: "Does CRISP auto-publish LinkedIn for founders?",
             answer:
-              "LinkedIn auto-publishing is available on Creator, Growth and Pro where the account connection and plan support it. Starter uses export workflows.",
+              "The editorial pilot is for preparing and reviewing drafts. Your team can publish approved posts through LinkedIn or its existing publishing tools.",
           },
         ],
       },
@@ -129,7 +129,7 @@ const coreBlogPosts: BlogPost[] = [
     excerpt:
       "AI content generators can be useful for isolated drafts. A content system solves a different problem: consistency across weeks, channels and campaigns.",
     publishedAt: "2026-05-08",
-    cta: "Start free and build a content system around your brand",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "ChatGPT vs CRISP", href: "/compare/chatgpt-vs-crisp-content-engine" },
       { label: "Content queue", href: "/features/content-queue" },
@@ -189,7 +189,7 @@ const coreBlogPosts: BlogPost[] = [
           { title: "Content queue", body: "Drafts, statuses and next steps stay visible." },
           { title: "Channel adaptation", body: "One idea can become LinkedIn, X, Meta and blog outputs." },
           { title: "Review workflow", body: "Human judgement stays in the process." },
-          { title: "Publishing path", body: "Export and auto-publish match the plan and platform." },
+          { title: "Publishing path", body: "Plan who will publish the final reviewed piece and where it will go." },
         ],
       },
       { type: "heading", text: "Where CRISP fits" },
@@ -228,7 +228,7 @@ const coreBlogPosts: BlogPost[] = [
     excerpt:
       "LinkedIn consistency is difficult because it asks for more than writing. It asks for a point of view, a rhythm and a set of repeatable themes.",
     publishedAt: "2026-05-15",
-    cta: "Start free and build your LinkedIn content rhythm",
+    cta: "Request access to CRISP",
     relatedLinks: [
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
       { label: "Turn one idea into a month", href: "/blog/turn-one-idea-into-a-month-of-content" },
@@ -264,7 +264,7 @@ const coreBlogPosts: BlogPost[] = [
           ["Content pillars", "Choose recurring themes", "Ideas become easier to find"],
           ["Weekly queue", "Prepare drafts in batches", "Publishing depends less on mood"],
           ["Review window", "Edit before the week starts", "Quality improves without daily pressure"],
-          ["Publishing path", "Export or auto-publish where supported", "Content moves forward reliably"],
+          ["Publishing path", "Hand approved copy to your publisher", "Content moves forward reliably"],
         ],
       },
       { type: "heading", text: "Turn one idea into several posts" },
@@ -285,7 +285,7 @@ const coreBlogPosts: BlogPost[] = [
       { type: "heading", text: "How CRISP helps LinkedIn consistency" },
       {
         type: "paragraph",
-        text: "CRISP Content Engine helps users build a brand profile, generate LinkedIn drafts from strategy and move approved work into a practical publishing rhythm. Creator, Growth and Pro plans include LinkedIn auto-publishing where the account connection and plan support it.",
+        text: "The CRISP editorial pilot brings a brand brief and human review into LinkedIn draft preparation. Use your existing publishing tools for approved work.",
       },
       {
         type: "paragraph",
@@ -302,7 +302,7 @@ const coreBlogPosts: BlogPost[] = [
           {
             question: "Does CRISP write LinkedIn posts automatically without review?",
             answer:
-              "No. CRISP supports human review before export or auto-publishing. The user approves what fits the brand and the channel.",
+              "Review is a deliberate step in the editorial pilot. Your team chooses what to approve and what to publish.",
           },
         ],
       },

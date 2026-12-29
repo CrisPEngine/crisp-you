@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { PlatformText } from "./PlatformText";
 
 type ResponsiveDataTableProps = {
   headers: readonly string[];
@@ -20,7 +21,9 @@ export function ResponsiveDataTable({
       <div className="space-y-3 md:hidden">
         {rows.map((row, rowIndex) => (
           <article key={rowIndex} className="glass-panel p-4">
-            <p className="text-sm font-semibold leading-snug text-navy">{row[0]}</p>
+            <p className="text-sm font-semibold leading-snug text-navy">
+              <PlatformText>{row[0]}</PlatformText>
+            </p>
             {valueHeaders.length > 0 ? (
               <dl className="mt-3 space-y-3 border-t border-border-subtle pt-3">
                 {valueHeaders.map((header, headerIndex) => (
@@ -29,7 +32,7 @@ export function ResponsiveDataTable({
                       {header}
                     </dt>
                     <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {row[headerIndex + 1]}
+                      <PlatformText>{row[headerIndex + 1]}</PlatformText>
                     </dd>
                   </div>
                 ))}
@@ -45,7 +48,7 @@ export function ResponsiveDataTable({
             <tr className="border-b border-border-subtle">
               {headers.map((header) => (
                 <th key={header} className="px-4 py-3 font-semibold text-navy">
-                  {header}
+                  <PlatformText>{header}</PlatformText>
                 </th>
               ))}
             </tr>
@@ -61,7 +64,7 @@ export function ResponsiveDataTable({
                       cellIndex === 0 && "font-medium text-charcoal",
                     )}
                   >
-                    {cell}
+                    <PlatformText>{cell}</PlatformText>
                   </td>
                 ))}
               </tr>

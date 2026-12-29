@@ -1,5 +1,7 @@
 import type { Capability } from "@/content/capabilities";
 import { cn } from "@/lib/utils";
+import { PlatformText } from "./PlatformText";
+import { channelDisplayName } from "@/config/channels";
 
 type CapabilityDetailPanelProps = {
   capability: Capability;
@@ -41,7 +43,7 @@ export function CapabilityDetailPanel({
         </p>
         <h3 className="mt-2 text-2xl font-semibold text-navy">{capability.title}</h3>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          {capability.detailParagraph}
+          <PlatformText as="span">{capability.detailParagraph}</PlatformText>
         </p>
 
         <div className="mt-6 rounded-xl border border-border-subtle bg-surface/60 p-4 backdrop-blur-sm">
@@ -54,9 +56,11 @@ export function CapabilityDetailPanel({
                 key={row.label}
                 className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-surface px-3 py-2"
               >
-                <span className="shrink-0 text-[11px] text-muted">{row.label}</span>
+                <span className="shrink-0 text-[11px] text-muted">
+                  {channelDisplayName(row.label)}
+                </span>
                 <span className="text-right text-[11px] font-medium leading-snug text-navy">
-                  {row.value}
+                  <PlatformText>{row.value}</PlatformText>
                 </span>
               </div>
             ))}

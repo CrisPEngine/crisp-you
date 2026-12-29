@@ -1,6 +1,4 @@
 import { site, brand, socialLinks } from "@/config/site";
-import { faq } from "@/content/marketing";
-import { pricingContent } from "@/config/pricing";
 import type { BlogPost } from "@/content/blog";
 
 export function organizationSchema() {
@@ -8,9 +6,12 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: site.name,
+    alternateName: site.legacyName,
     legalName: site.legalName,
     url: site.url,
+    logo: `${site.url}${brand.icon512}`,
     email: site.contactEmail,
+    slogan: site.tagline,
     parentOrganization: {
       "@type": "Organization",
       name: site.creator,
@@ -24,9 +25,10 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
+    alternateName: site.legacyName,
     url: site.url,
     description:
-      "A content operating system for founders, consultants and lean teams.",
+      "CRISP is a marketing intelligence and editorial orchestration workflow for brand-led drafts, human review and controlled CMS handoff.",
     publisher: {
       "@type": "Organization",
       name: site.creator,
@@ -41,77 +43,17 @@ export function softwareApplicationSchema() {
     name: site.name,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    url: site.startUrl,
-    offers: pricingContent.tiers
-      .filter((t) => t.id !== "scale")
-      .map((tier) => ({
-        "@type": "Offer",
-        name: tier.name,
-        price: tier.monthlyPrice === 0 ? "0" : String(tier.monthlyPrice ?? 0),
-        priceCurrency: "USD",
-        url: site.billingUrl,
-        availability: "https://schema.org/InStock",
-      })),
+    url: site.url,
     description:
-      "Turn brand strategy into consistent content across LinkedIn, X, Meta and blog.",
+      "Pilot marketing intelligence and orchestration workflow connecting brand context, researched drafts, human review and controlled CMS draft handoff.",
   };
 }
 
-export function pricingProductSchema() {
-  const offers: Record<string, unknown>[] = [];
-
-  for (const tier of pricingContent.tiers) {
-    if (tier.id === "scale") {
-      offers.push({
-        "@type": "Offer",
-        name: `${tier.name} Plan`,
-        price: "0",
-        priceCurrency: "USD",
-        url: site.contactUrl,
-        availability: "https://schema.org/PreOrder",
-        description: "Custom pricing. Contact sales.",
-      });
-      continue;
-    }
-    offers.push({
-      "@type": "Offer",
-      name: `${tier.name} Monthly`,
-      price: String(tier.monthlyPrice ?? 0),
-      priceCurrency: "USD",
-      url: site.billingUrl,
-      availability: "https://schema.org/InStock",
-    });
-    if (tier.annualPrice != null && tier.annualPrice > 0) {
-      offers.push({
-        "@type": "Offer",
-        name: `${tier.name} Annual`,
-        price: String(tier.annualPrice),
-        priceCurrency: "USD",
-        url: site.billingUrl,
-        availability: "https://schema.org/InStock",
-      });
-    }
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: site.name,
-    description: "Content operating system with tiered plans for founders and teams.",
-    brand: {
-      "@type": "Brand",
-      name: site.name,
-    },
-    offers,
-  };
-}
-
-export function faqPageSchema(items?: readonly { question: string; answer: string }[]) {
-  const faqItems = items ?? faq.items;
+export function faqPageSchema(items: readonly { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -138,6 +80,10 @@ export function articleSchema(post: BlogPost) {
       "@type": "Organization",
       name: site.name,
       url: site.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${site.url}${brand.icon512}`,
+      },
     },
     mainEntityOfPage: `${site.url}/blog/${post.slug}`,
     image: `${site.url}${brand.ogImage}`,
@@ -152,7 +98,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${site.url}${item.path}`,
+      item: `${site.url}${item.path === "/" ? "" : item.path}`,
     })),
   };
 }
@@ -161,7 +107,7 @@ export function blogSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Content Systems Blog",
+    name: "CRISP Insights",
     url: `${site.url}/blog`,
     publisher: {
       "@type": "Organization",

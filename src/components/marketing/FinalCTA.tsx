@@ -1,6 +1,7 @@
 import { finalCta } from "@/content/marketing";
 import { site } from "@/config/site";
 import { Button } from "./Button";
+import { PlatformText } from "./PlatformText";
 
 export function FinalCTA() {
   return (
@@ -23,7 +24,9 @@ export function FinalCTA() {
         <h2 className="mt-6 text-3xl font-semibold tracking-tight text-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
           {finalCta.heading}
         </h2>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{finalCta.body}</p>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <PlatformText as="span">{finalCta.body}</PlatformText>
+        </p>
         <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
           <Button href={site.startUrl} size="lg" className="w-full sm:w-auto" event="cce_start_free_click">
             Start free, no card required
