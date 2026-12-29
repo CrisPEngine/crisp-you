@@ -120,13 +120,20 @@
   .plateArt { grid-area: plate; }
   .excerpt { grid-area: excerpt; border-inline-start: 0; border-top: 1px solid var(--color-line); }
   .caption { padding-inline: var(--space-4); font-size: .77rem; }
-  .actions { gap: .18rem var(--space-2); }
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-2);
+    max-width: 24rem;
+  }
+  .actions a { min-width: 0; padding-inline: .5rem; white-space: normal; }
+  .actions a span { display: none; }
   .masthead { gap: var(--space-3); }
 }
 
 @media (max-width: 355px) {
-  .actions a { min-width: 0; padding-inline: .55rem; font-size: .82rem; }
-  .actions a span { display: none; }
+  .actions a { font-size: .82rem; }
   .hero { padding-top: 1.8rem; }
   .evidence { grid-template-columns: minmax(0,1fr); grid-template-areas: "brief" "excerpt"; }
   .plateArt { display: none; }
