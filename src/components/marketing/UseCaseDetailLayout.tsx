@@ -23,7 +23,7 @@ export function UseCaseDetailLayout({ detail }: UseCaseDetailLayoutProps) {
           event: "cce_start_free_click",
         }}
         secondaryCta={{
-          label: "View pricing",
+          label: "View pilot access",
           href: "/pricing",
           event: "cce_pricing_cta_click",
         }}

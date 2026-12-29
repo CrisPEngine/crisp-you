@@ -20,12 +20,12 @@ export type FeaturePageContent = {
 export const extraFeaturePages: readonly FeaturePageContent[] = [
   {
     slug: "linkedin-content-system",
-    seoTitle: "LinkedIn Content System | CRISP Content Engine",
+    seoTitle: "LinkedIn Content System | CRISP",
     description:
       "Build a LinkedIn content system with brand profiles, strategy-led drafts, review workflows and auto-publishing on supported CRISP plans.",
     headline: "A LinkedIn content system built around your brand",
     subheadline:
-      "LinkedIn works best when content is consistent, specific and connected to a clear point of view. CRISP Content Engine helps users create LinkedIn drafts from brand context, review them before publishing and use auto-publishing on supported paid plans.",
+      "LinkedIn works best when content is consistent, specific and connected to a clear point of view. CRISP helps users create LinkedIn drafts from brand context, review them before publishing and use auto-publishing on supported paid plans.",
     includesHeading: "What a LinkedIn content system includes",
     includesCards: [
       { title: "Brand profile", body: "Tone, audience, offers and content rules guide every draft." },
@@ -53,17 +53,17 @@ export const extraFeaturePages: readonly FeaturePageContent[] = [
       { label: "LinkedIn consistency guide", href: "/blog/how-to-stay-consistent-on-linkedin" },
       { label: "Founders use case", href: "/use-cases/founders" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
   {
     slug: "ai-image-prompts",
-    seoTitle: "AI Image Prompts for Brand Content | CRISP Content Engine",
+    seoTitle: "AI Image Prompts for Brand Content | CRISP",
     description:
       "Create AI image prompts and visual direction that match your post, platform and brand instead of relying on generic stock-style creative.",
     headline: "AI image prompts that support the message, not generic decoration",
     subheadline:
-      "Visual content works better when the image direction is connected to the post, platform and brand. CRISP Content Engine includes AI image prompts to help users move from written content to stronger creative direction without relying on generic stock visuals.",
+      "Visual content works better when the image direction is connected to the post, platform and brand. CRISP includes AI image prompts to help users move from written content to stronger creative direction without relying on generic stock visuals.",
     includesHeading: "What the prompt layer considers",
     includesCards: [
       { title: "Post topic", body: "The prompt reflects what the content is actually about." },
@@ -91,7 +91,7 @@ export const extraFeaturePages: readonly FeaturePageContent[] = [
       { label: "Free content planner", href: "/free-ai-content-planner" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
 ] as const;

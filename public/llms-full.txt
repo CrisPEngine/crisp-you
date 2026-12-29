@@ -1,91 +1,92 @@
-# CRISP Content Engine, extended reference
+# CRISP: Intelligence. Orchestrated. (Full reference)
 
-See https://crisp.you/llms.txt for the primary summary.
+CRISP is an AI-powered marketing intelligence and orchestration platform. It learns what a business sells and who it serves, recommends the next marketing opportunity with its evidence, prepares the work and keeps approval with a person. It works with the website and CMS a business already has. It was previously called CRISP Content Engine.
+
+It is made for established small businesses and lean marketing teams. Consultants and agencies can also apply.
+
+CRISP is created and developed by CrisP Digital, trading as ABL International FZE (Dubai, UAE).
+
+## What is available
+
+CRISP is available by pilot access. There is no public pricing, free plan or self-serve signup.
+
+In the pilot:
+- Brand Brain: services, customers, voice and rules
+- Opportunity recommendations with evidence and confidence
+- Research and article drafting, search titles and descriptions, social drafts
+- Editorial checks and human approval of an exact revision
+- Payload CMS delivery, as drafts only
+- Inbox answers about work in progress, read-only
+- MCP connection, within agreed permissions
+
+Planned, not available:
+- WordPress and Webflow delivery
+- Wider competitor tracking
+- Search and AI answer visibility monitoring
+
+CRISP does not publish to a live website or social channel on its own. Examples on the site that feature Northline Interiors are illustrative, and Northline Interiors is a fictional business.
+
+## How it works
+
+1. Understand: CRISP records services, customers, goals, voice and rules. The team confirms them.
+2. Find: it recommends an opportunity and shows evidence and confidence. The team decides whether to pursue it.
+3. Create: approved research becomes an article, search details and a social draft. The team edits it.
+4. Approve: checks run, then a person approves one exact revision. Any later edit needs a new approval.
+5. Deliver: the approved revision goes to Payload CMS as a draft. An editor publishes it. The Inbox reports what happened.
+
+## Contact
+
+- Enquiries: enquiries@crispdigital.io
+- Privacy: privacy@abl.international
+- Legal: legal@abl.international
+- Sign in: https://app.crispdigital.io
 
 ## Core pages
 
-Homepage: https://crisp.you/
-Pricing: https://crisp.you/pricing
-How it works: https://crisp.you/how-it-works
-Use cases hub: https://crisp.you/use-cases
-Blog: https://crisp.you/blog
-Contact: https://crisp.you/contact
+- Homepage: https://crisp.you/
+- Product overview: https://crisp.you/product
+- Demo: one opportunity from start to finish: https://crisp.you/demo
+- Integrations: https://crisp.you/integrations
+- Trust & governance: https://crisp.you/trust
+- Pilot access: https://crisp.you/pricing
+- How CRISP works: https://crisp.you/how-it-works
+- Solutions: https://crisp.you/use-cases
+- Insights & blog: https://crisp.you/blog
+- About CRISP: https://crisp.you/about
+- Request access: https://crisp.you/contact
+- Brand Brain: https://crisp.you/features/brand-profile
+- Editorial review: https://crisp.you/features/content-queue
+- LinkedIn drafts: https://crisp.you/features/linkedin-content-system
+- Visual direction: https://crisp.you/features/ai-image-prompts
 
-## Homepage
+## Use case pages
 
-CRISP Content Engine helps founders, consultants, agencies and lean teams build consistent visibility without burning out. The homepage explains the content system stack: brand profile, strategy-led generation, content queue, human review, export and auto-publishing paths, AI image prompts and future reporting.
+- Small businesses and founders: https://crisp.you/use-cases/founders
+- Consultants: https://crisp.you/use-cases/consultants
+- Agencies: https://crisp.you/use-cases/agencies
+- Lean teams: https://crisp.you/use-cases/lean-teams
 
-Start free at https://app.crispdigital.io with no credit card required.
+## Comparisons & guides
 
-## Pricing
+- ChatGPT vs CRISP: https://crisp.you/compare/chatgpt-vs-crisp-content-engine
+- Content calendar vs CRISP: https://crisp.you/compare/content-calendar-vs-content-engine
+- Planning guide: https://crisp.you/free-ai-content-planner
 
-- Starter: Free forever, export workflows, manual posting, no credit card
-- Creator: $15/month, LinkedIn auto-publish where connected, X export, blog articles
-- Growth: $29/month, LinkedIn and Meta auto-publish where connected, higher volume
-- Pro: $49/month, up to 3 brands, higher volume
-- Scale: Custom limits, seats and onboarding via enquiries@crispdigital.io
+## Insights articles
 
-Billing: https://app.crispdigital.io/billing
+- A content system for founders: https://crisp.you/blog/content-system-for-founders
+- AI content generator vs content system: https://crisp.you/blog/ai-content-generator-vs-content-system
+- How to stay consistent on LinkedIn: https://crisp.you/blog/how-to-stay-consistent-on-linkedin
+- How to build a content system for your business: https://crisp.you/blog/how-to-build-a-content-system-for-your-business
+- Content calendar vs content engine: https://crisp.you/blog/content-calendar-vs-content-engine
+- Best AI content tools for founders: https://crisp.you/blog/best-ai-content-tools-for-founders
+- Turn one idea into a month of content: https://crisp.you/blog/turn-one-idea-into-a-month-of-content
+- AI content with brand voice: https://crisp.you/blog/ai-content-with-brand-voice
+- Content workflow for consultants: https://crisp.you/blog/content-workflow-for-consultants
+- Multi-brand content management for agencies: https://crisp.you/blog/multi-brand-content-management-for-agencies
 
-## Features
+## Legal & compliance
 
-Brand profile: https://crisp.you/features/brand-profile
-Content queue: https://crisp.you/features/content-queue
-LinkedIn content system: https://crisp.you/features/linkedin-content-system
-AI image prompts: https://crisp.you/features/ai-image-prompts
-
-## Use cases
-
-Founders: https://crisp.you/use-cases/founders
-Consultants: https://crisp.you/use-cases/consultants
-Agencies: https://crisp.you/use-cases/agencies
-Lean teams: https://crisp.you/use-cases/lean-teams
-
-## Comparisons
-
-ChatGPT vs CRISP: https://crisp.you/compare/chatgpt-vs-crisp-content-engine
-Content calendar vs content engine: https://crisp.you/compare/content-calendar-vs-content-engine
-
-## Free entry
-
-https://crisp.you/free-ai-content-planner
-
-## Articles
-
-How to build a content system for your business:
-https://crisp.you/blog/how-to-build-a-content-system-for-your-business
-
-A content system for founders who need to stay visible:
-https://crisp.you/blog/content-system-for-founders
-
-AI content generator vs content system:
-https://crisp.you/blog/ai-content-generator-vs-content-system
-
-How to stay consistent on LinkedIn:
-https://crisp.you/blog/how-to-stay-consistent-on-linkedin
-
-Content calendar vs content engine:
-https://crisp.you/blog/content-calendar-vs-content-engine
-
-Best AI content tools for founders:
-https://crisp.you/blog/best-ai-content-tools-for-founders
-
-How to turn one idea into a month of content:
-https://crisp.you/blog/turn-one-idea-into-a-month-of-content
-
-AI content with brand voice:
-https://crisp.you/blog/ai-content-with-brand-voice
-
-Content workflow for consultants:
-https://crisp.you/blog/content-workflow-for-consultants
-
-Multi-brand content management for agencies:
-https://crisp.you/blog/multi-brand-content-management-for-agencies
-
-## Legal
-
-Privacy Policy: https://crisp.you/privacy
-Cookies Policy: https://crisp.you/cookies
-Terms of Service: https://crisp.you/terms
-Contact: https://crisp.you/contact
-Product enquiries: enquiries@crispdigital.io
+- Privacy Policy: https://crisp.you/privacy
+- Cookies Policy: https://crisp.you/cookies
+- Terms of Service: https://crisp.you/terms

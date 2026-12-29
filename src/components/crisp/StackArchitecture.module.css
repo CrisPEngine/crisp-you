@@ -1,0 +1,37 @@
+.section { scroll-margin-top: var(--site-header-size); padding-block: var(--section-space); background: var(--color-snow); }
+.head { display: grid; gap: var(--space-3) var(--space-7); }
+.head p { max-width: 50ch; color: var(--color-muted); }
+
+.diagram { display: grid; margin-top: var(--space-7); }
+.diagram h3 { font: 600 1rem/1.3 var(--font-display); color: var(--color-muted); }
+.side { padding: var(--space-5); background: var(--color-alpine); }
+.side ul { list-style: none; margin-top: var(--space-2); }
+.side ul + h3 { margin-top: var(--space-5); }
+.side li { padding-block: .5rem; border-top: 1px solid var(--color-line); font-weight: 600; }
+
+.core { padding: var(--space-6) var(--space-5); background: var(--color-mineral); color: var(--color-alpine); }
+.core h3 { color: var(--color-glacier); }
+.core dl { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.core dt { font: 700 clamp(1.7rem, 2.7vw, 2.5rem)/1.05 var(--font-display); letter-spacing: var(--tracking-section); }
+.core dd { margin-top: .2rem; color: var(--color-glacier); max-width: 34ch; }
+
+.destinations li { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; align-items: center; padding-block: .7rem; }
+.destinations strong { font: 600 1.15rem/1.25 var(--font-display); }
+.destinations li > span:last-child { grid-column: 1 / -1; font-size: var(--font-size-ui); font-weight: 400; color: var(--color-muted); line-height: 1.4; }
+.destinations [data-planned] strong { font-weight: 500; }
+
+/* Human control is the ground everything else stands on. */
+.gate { display: grid; gap: .3rem var(--space-6); padding: var(--space-5); background: var(--color-summit); line-height: 1.45; }
+.gate strong { font: 700 clamp(1.4rem, 2.2vw, 2rem)/1.1 var(--font-display); letter-spacing: var(--tracking-section); }
+.links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-4); }
+
+@media (min-width: 900px) {
+  .head { grid-template-columns: 1.1fr .9fr; align-items: end; }
+  .diagram { grid-template-columns: 1fr 1.35fr 1.1fr; }
+  .side { padding: var(--space-6); }
+  /* Cut on the brand diagonal, overlapping both sides it connects. */
+  .core { margin-inline: calc(var(--space-6) * -1); padding: var(--space-7) calc(var(--space-6) * 2); clip-path: polygon(var(--space-6) 0, 100% 0, calc(100% - var(--space-6)) 100%, 0 100%); z-index: 1; }
+  .side:first-child { padding-right: var(--space-7); }
+  .side:nth-child(3) { padding-left: var(--space-7); }
+  .gate { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; padding: var(--space-5) var(--space-6); }
+}

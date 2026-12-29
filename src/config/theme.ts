@@ -1,5 +1,5 @@
 /**
- * CRISP Content Engine design tokens.
+ * CRISP design tokens.
  * Sourced from app.crispdigital.io production CSS.
  * Update here when the app theme changes.
  */

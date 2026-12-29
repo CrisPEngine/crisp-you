@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 import { SocialLinks } from "./SocialLinks";
 
 const footerBrand = {
-  title: "CRISP Content Engine",
+  title: "CRISP",
   description:
     "A structured content system for founders, consultants, agencies and lean teams.",
   legalLine:
@@ -52,7 +52,7 @@ export function MarketingFooter() {
           <div className="min-w-0 space-y-2">
             <p className="max-w-xl text-sm leading-relaxed text-muted">{footerBrand.legalLine}</p>
             <p className="text-sm text-muted/80">
-              &copy; {new Date().getFullYear()} CRISP Content Engine. All rights reserved.
+              &copy; {new Date().getFullYear()} CRISP. All rights reserved.
             </p>
           </div>
           <a

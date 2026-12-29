@@ -1,0 +1,68 @@
+{
+  "status": "illustrative",
+  "disclosure": "Illustrative. Our team wrote both drafts to show the difference. Neither is recorded CRISP output.",
+  "claimIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "recordedEvidence": null,
+  "presets": [
+    {
+      "id": "professional-services",
+      "label": "Professional services",
+      "stake": "An accountancy practice wants more advisory work from owners who plan to sell.",
+      "brief": "Write the opening of a web page about preparing a business for sale.",
+      "brandContext": [
+        "Specialism: owner-managed firms, not corporate deals",
+        "Research: buyers ask for three years of accounts early on",
+        "Offer: a first review that ends with a written list of gaps",
+        "Rule: never promise a valuation or a sale"
+      ],
+      "generic": "Selling your business is a major decision, and good preparation makes it easier. Organise your accounts, review your contracts and understand your tax position early. Our experienced team can guide you through each stage.",
+      "brand": "Thinking of selling in the next few years? Buyers will ask for three years of accounts early on, so find the gaps now, while you still have time to fix them. Start with a review built for owner-managed firms. You’ll leave with a written list of what to put right first.",
+      "difference": [
+        "Speaks to owners early, while there is still advisory work to do",
+        "Uses what the practice knows about how buyers behave",
+        "Leads to the service it wants to sell"
+      ]
+    },
+    {
+      "id": "b2b-software",
+      "label": "B2B software",
+      "brief": "Write the opening of an article that helps a marketing lead decide which campaign reports to keep.",
+      "brandContext": [
+        "Reader: marketing leads at small software firms",
+        "Voice: start with something to do, in plain words",
+        "Rule: no performance claims without a source"
+      ],
+      "generic": "Marketing teams often collect more reports than they can use. Reviewing them regularly makes it easier to focus on the numbers that support decisions, and to retire the ones nobody reads.",
+      "brand": "Open last month’s reports and write the decision each one changed beside it. If a report has no decision next to it, pause it for one cycle and see who asks for it back.",
+      "stake": "A reporting tool wants marketing leads to see why fewer reports would help them.",
+      "difference": [
+        "Gives the reader something to do today",
+        "Shows the product’s point of view without a pitch",
+        "Avoids a claim nobody could source"
+      ]
+    },
+    {
+      "id": "specialty-retail",
+      "label": "Specialty retail",
+      "brief": "Write the opening of a buying guide for an everyday canvas bag.",
+      "brandContext": [
+        "Reader: shoppers replacing something they use daily",
+        "Voice: helpful and unhurried",
+        "Rule: known material facts only, no durability promises"
+      ],
+      "generic": "A good canvas bag should be comfortable, practical and suited to how you plan to use it. Think about size, strap length and fabric weight before you choose.",
+      "brand": "Pack the bag the way you would on a weekday, then look at the parts you touch most: the strap, the handles and the base seam. Read the care label before you decide.",
+      "stake": "An independent shop wants to win buyers who are comparing bags on bigger sites.",
+      "difference": [
+        "Helps the buyer choose, not just browse",
+        "Points to details the shop can show in person",
+        "Makes no durability promise it can’t prove"
+      ]
+    }
+  ]
+}

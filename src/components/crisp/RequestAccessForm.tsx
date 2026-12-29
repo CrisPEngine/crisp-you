@@ -1,0 +1,151 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { site } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
+import { CrispButton } from "./Button";
+
+const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+
+export function RequestAccessForm({ serverDelivery = false, preview = false }: { serverDelivery?: boolean; preview?: boolean }) {
+  const [workflow, setWorkflow] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [replyTo, setReplyTo] = useState("");
+  const [website, setWebsite] = useState("");
+  const [pending, setPending] = useState(false);
+  const [result, setResult] = useState<{ status: "accepted" | "error"; message: string }>();
+  const [emailError, setEmailError] = useState("");
+  const emailField = useRef<HTMLInputElement>(null);
+  const confirmation = useRef<HTMLHeadingElement>(null);
+  const attempt = useRef<{ requestId: string; email: string; workflow: string }>(null);
+  const subject = "CRISP pilot access";
+  const address = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}`;
+  const draft = workflow.trim();
+  const email = draft ? `${address}&body=${encodeURIComponent(draft)}` : address;
+
+  function trackStart() {
+    trackEvent("access_request_start", { page: "/contact" }, { onceKey: "access_request_start:/contact" });
+  }
+
+  function openEmail(location: "open_email" | "email_address") {
+    trackStart();
+    trackEvent("access_request_email_open", { page: "/contact", location });
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setFeedback("Note copied. Paste it into your email to the CRISP team.");
+    } catch {
+      setFeedback("Clipboard unavailable. Select the text in the field to copy it.");
+    }
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!serverDelivery || pending) return;
+    const emailValue = replyTo.trim();
+    if (!EMAIL.test(emailValue)) {
+      setEmailError(emailValue ? "Enter an email address in the format name@example.com." : "Enter an email address so we can reply.");
+      emailField.current?.focus();
+      return;
+    }
+    if (attempt.current?.email !== emailValue || attempt.current.workflow !== draft) {
+      attempt.current = { requestId: crypto.randomUUID(), email: emailValue, workflow: draft };
+    }
+    trackStart();
+    setPending(true);
+    setResult(undefined);
+    try {
+      const receipt = await fetch("/api/access-request", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(website ? { ...attempt.current, website } : attempt.current),
+        // Longer than the server’s own limit, so a slow answer is never reported as a success.
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (receipt.status === 422 || receipt.status === 413) {
+        setResult({ status: "error", message: "Check your email address and keep the note under 1,200 characters, then send it again." });
+        return;
+      }
+      if (receipt.status === 429) {
+        setResult({ status: "error", message: "Too many requests just now. Wait a minute and send it again, or email us using the link below." });
+        return;
+      }
+      if (receipt.status !== 202 || (await receipt.json()).ok !== true) throw new Error("Delivery unconfirmed");
+      trackEvent("access_request_accepted", { page: "/contact" });
+      setResult({ status: "accepted", message: "The CRISP team will reply to the address you gave." });
+    } catch {
+      setResult({ status: "error", message: "We couldn’t confirm your request was accepted. Send it again: a repeat won’t create a second request. Or email us using the link below." });
+    } finally {
+      setPending(false);
+    }
+  }
+
+  useEffect(() => {
+    if (result?.status === "accepted") confirmation.current?.focus();
+  }, [result]);
+
+  const accepted = result?.status === "accepted";
+  const field = "mt-2 block w-full rounded-[2px] border border-[var(--color-muted)] bg-[var(--color-alpine)] px-3 py-2.5 text-base transition-colors duration-150 hover:border-[var(--color-mineral)] aria-invalid:border-2 aria-invalid:border-[var(--color-mineral)]";
+
+  return (
+    <section id="request-access" aria-labelledby="request-heading" className="relative scroll-mt-24 border-t-4 border-[var(--color-summit)] bg-[var(--color-snow)] p-5 sm:p-8">
+      {accepted ? (
+        <div className="crisp-confirm">
+          <h2 id="request-heading" ref={confirmation} tabIndex={-1} className="crisp-h2 outline-none">Request accepted for delivery.</h2>
+          <p role="status" className="crisp-body mt-4 max-w-[46ch]">{result.message}</p>
+          <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">This confirms our delivery service took the request. It isn’t confirmation that someone has read it yet.</p>
+          <div className="mt-6"><CrispButton href="/demo" variant="secondary">Look through the demo</CrispButton></div>
+        </div>
+      ) : (
+        <>
+          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Request pilot access" : "Email a pilot request"}</h2>
+          {preview && !serverDelivery && (
+            <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>This is a preview of the site.</strong> The request form is switched off here. The button below opens your own email app instead.</p>
+          )}
+          {preview && serverDelivery && (
+            <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>Test mode.</strong> Requests sent from this preview are delivered and marked as tests.</p>
+          )}
+          <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">{serverDelivery ? "We only need an address to reply to. A sentence about your business helps us answer usefully." : "Add a note if you like, then open it in your email app. Nothing is sent until you send it."}</p>
+          <form onSubmit={submit} noValidate>
+            {serverDelivery && (
+              <>
+                <label htmlFor="access-email" className="mt-5 block text-sm font-bold">Email address</label>
+                <input ref={emailField} id="access-email" type="email" autoComplete="email" required maxLength={254} value={replyTo} disabled={pending}
+                  aria-invalid={emailError ? true : undefined} aria-describedby={emailError ? "access-email-error" : undefined}
+                  onChange={(event) => { setReplyTo(event.target.value); setEmailError(""); setResult(undefined); }} className={field} />
+                {emailError && <p id="access-email-error" role="alert" className="mt-2 text-sm font-bold">{emailError}</p>}
+              </>
+            )}
+            <label htmlFor="access-workflow" className="mt-5 block text-sm font-bold">What do you want more of? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
+            <p id="access-workflow-hint" className="mt-1 text-sm text-[var(--color-muted)]">For example: more kitchen enquiries. We’re a 20-person renovation firm with a website we rarely update.</p>
+            <textarea id="access-workflow" rows={4} maxLength={1200} aria-describedby="access-workflow-hint" className={field} value={workflow} disabled={pending}
+              onChange={(event) => {
+                const value = event.target.value;
+                setWorkflow(value);
+                setFeedback("");
+                setResult(undefined);
+                if (value.trim()) trackStart();
+              }} />
+            {serverDelivery && (
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="access-website">Leave this empty</label>
+                <input id="access-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+              </div>
+            )}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {serverDelivery ? (
+                <CrispButton type="submit" disabled={pending} aria-busy={pending || undefined}>{pending ? "Sending request…" : "Send request"}</CrispButton>
+              ) : <CrispButton href={email} onClick={() => openEmail("open_email")}>Open email</CrispButton>}
+              {!serverDelivery && <CrispButton variant="secondary" disabled={!draft} onClick={copy}>Copy note</CrispButton>}
+            </div>
+            {result && <p role="alert" className="mt-4 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6">{result.message}</p>}
+          </form>
+          <p role="status" className={feedback ? "mt-2 text-sm" : "sr-only"}>{feedback}</p>
+          <p className="mt-5 text-sm text-[var(--color-muted)]">Prefer email? <a href={serverDelivery ? email : address} onClick={() => openEmail("email_address")} className="inline-block break-all py-1 text-[var(--color-mineral)] underline underline-offset-4">{site.contactEmail}</a></p>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">We use these details to answer your request. <Link href="/privacy" className="inline-block py-1 underline underline-offset-4">Privacy Policy</Link></p>
+        </>
+      )}
+    </section>
+  );
+}

@@ -18,13 +18,13 @@ export type ComparePageContent = {
 export const comparePages: readonly ComparePageContent[] = [
   {
     slug: "chatgpt-vs-crisp-content-engine",
-    seoTitle: "ChatGPT vs CRISP Content Engine | Which Is Better for Consistent Content?",
+    seoTitle: "ChatGPT vs CRISP | Which Is Better for Consistent Content?",
     description:
-      "Compare ChatGPT and CRISP Content Engine for founders, consultants and teams that need brand context, content queues, review workflows and consistent publishing.",
-    headline: "ChatGPT vs CRISP Content Engine",
+      "Compare ChatGPT and CRISP for founders, consultants and teams that need brand context, content queues, review workflows and consistent publishing.",
+    headline: "ChatGPT vs CRISP",
     subheadline:
-      "ChatGPT is useful for many individual tasks, including drafting, rewriting and exploring ideas. CRISP Content Engine is built for a different job, helping a brand keep its content context, queue, review process and publishing rhythm connected over time.",
-    tableHeaders: ["Category", "ChatGPT", "CRISP Content Engine"],
+      "ChatGPT is useful for many individual tasks, including drafting, rewriting and exploring ideas. CRISP is built for a different job, helping a brand keep its content context, queue, review process and publishing rhythm connected over time.",
+    tableHeaders: ["Category", "ChatGPT", "CRISP"],
     tableRows: [
       ["Starting point", "A prompt", "A brand profile"],
       ["Best use", "Flexible one-off assistance", "Repeatable content workflow"],
@@ -44,12 +44,12 @@ export const comparePages: readonly ComparePageContent[] = [
     relatedLinks: [
       { label: "AI generator vs content system", href: "/blog/ai-content-generator-vs-content-system" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
   {
     slug: "content-calendar-vs-content-engine",
-    seoTitle: "Content Calendar vs Content Engine | CRISP Content Engine",
+    seoTitle: "Content Calendar vs Content Engine | CRISP",
     description:
       "Learn the difference between planning content in a calendar and using a content engine to create, review, export and publish brand-aligned content.",
     headline: "Content calendar vs content engine",

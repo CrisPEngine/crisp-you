@@ -2,12 +2,12 @@
 import { cta } from "@/config/site";
 
 export const freePlannerPage = {
-  seoTitle: "Free AI Content Planner for Founders | CRISP Content Engine",
+  seoTitle: "Free AI Content Planner for Founders | CRISP",
   description:
-    "Start free with CRISP Content Engine and build a structured content planner for LinkedIn, X and blog workflows without a credit card.",
+    "Start free with CRISP and build a structured content planner for LinkedIn, X and blog workflows without a credit card.",
   headline: "Free AI content planner for founders and consultants",
   subheadline:
-    "Start with a free content system that helps you create structure before you upgrade. CRISP Content Engine gives you a brand profile, limited monthly exports, AI image prompts and a practical way to begin turning ideas into a content rhythm.",
+    "Start with a free content system that helps you create structure before you upgrade. CRISP gives you a brand profile, limited monthly exports, AI image prompts and a practical way to begin turning ideas into a content rhythm.",
   primaryCta: cta.primary,
   includesHeading: "What the free plan includes",
   includesCards: [
@@ -34,7 +34,7 @@ export const freePlannerPage = {
     { need: "Custom limits and onboarding", plan: "Scale" },
   ],
   relatedLinks: [
-    { label: "Pricing", href: "/pricing" },
+    { label: "Pilot access", href: "/pricing" },
     { label: "Brand profile", href: "/features/brand-profile" },
     { label: "Founders use case", href: "/use-cases/founders" },
     { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },

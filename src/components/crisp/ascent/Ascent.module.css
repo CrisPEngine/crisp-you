@@ -1,0 +1,157 @@
+/*
+ * One mountain, one camera, one route.
+ *
+ * This file alone decides the layout. The default is a complete static story; the pinned
+ * stage applies only when scripting, motion and height allow it. JavaScript never changes
+ * the size of anything, so hydration, images and fonts cannot move the page.
+ */
+.ascent {
+  --stage-top: var(--site-header-size);
+  background: var(--color-mineral);
+  color: var(--color-alpine);
+}
+
+.intro {
+  display: grid;
+  gap: .35rem var(--space-6);
+  align-items: baseline;
+  padding-block: clamp(2.5rem, 4.5vw, 4.25rem) var(--space-5);
+}
+.intro p { color: var(--color-glacier); max-width: 46ch; }
+.skip { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font: 600 1rem/1.3 var(--font-display); justify-self: start; }
+.skip:hover, .more:hover { text-decoration: underline; text-underline-offset: .28em; }
+@media (min-width: 768px) {
+  .intro { grid-template-columns: auto 1fr auto; }
+}
+
+/* ---------- Static story: reduced motion, no JavaScript, short windows ---------- */
+.art { display: none; }
+.steps { list-style: none; }
+.still { position: relative; overflow: clip; border-bottom: 1px solid var(--color-dark-line); }
+.still img { display: block; width: 100%; height: auto; margin-left: auto; }
+.still svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.still circle { fill: var(--color-summit); stroke: var(--color-mineral); stroke-width: 5; }
+.still text { fill: var(--color-alpine); font: 600 30px var(--font-display); }
+.still .ink { stroke-width: 6; }
+.still .casing { stroke-width: 13; }
+@media (min-width: 1024px) { .still img, .still svg { width: 78%; margin-left: 22%; } .still svg { inset: 0 auto 0 0; } }
+
+.step { border-bottom: 1px solid var(--color-dark-line); scroll-margin-top: calc(var(--stage-top) + 1rem); }
+.caption { display: grid; gap: var(--space-3) var(--space-7); padding-block: var(--space-7); }
+.caption h3 { font: 700 clamp(2.4rem, 5.2vw, 4.4rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.payoff { font: 500 clamp(1.1rem, 1.7vw, 1.4rem)/1.38 var(--font-display); max-width: 30ch; text-wrap: pretty; }
+.evidence { max-width: 38rem; }
+.count { font: 600 1rem/1 var(--font-display); color: var(--color-glacier); font-variant-numeric: tabular-nums; }
+.count strong { color: var(--color-summit); }
+.more { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font: 600 1rem/1.3 var(--font-display); text-decoration: underline; text-decoration-color: var(--color-stone); text-underline-offset: .28em; }
+.more:hover { text-decoration-color: var(--color-summit); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+
+.rail { border-block: 1px solid var(--color-dark-line); }
+.rail ol { display: flex; flex-wrap: wrap; justify-content: space-between; list-style: none; }
+.rail a {
+  position: relative; display: flex; align-items: center; min-height: 48px;
+  font: 600 clamp(.78rem, 1.15vw, 1rem)/1 var(--font-display); color: var(--color-glacier);
+  transition: color var(--motion-fast) var(--ease-crisp);
+}
+.rail a::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--rail-pad) * -1); background: var(--color-summit);
+  transform: scaleY(0); transform-origin: bottom; transition: transform var(--motion-standard) var(--ease-crisp);
+}
+.rail li { --rail-pad: clamp(.4rem, 1.4vw, 1.25rem); isolation: isolate; }
+.rail a:hover { color: var(--color-alpine); }
+.rail a[aria-current] { color: var(--color-mineral); }
+.rail a:active { color: var(--color-summit); }
+.rail a[aria-current]::before { transform: scaleY(1); }
+
+@media (min-width: 900px) {
+  .caption { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
+  .caption > figure { grid-column: 2; grid-row: 1 / span 5; }
+}
+
+.guide, .ink, .casing { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.guide { stroke: var(--color-alpine); stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 1 7; }
+.casing { stroke: var(--color-mineral); stroke-width: 9; }
+.ink { stroke: var(--color-summit); stroke-width: 4; }
+
+/* ---------- The pinned climb ---------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .track {
+    /* lvh: a collapsing mobile toolbar must not change the length of the story. */
+    --stage: calc(100vh - var(--stage-top));
+    --stage: calc(100lvh - var(--stage-top));
+    --beat: calc(var(--stage) * .5);
+    position: relative;
+  }
+  .still { display: none; }
+
+  .stage { position: sticky; top: var(--stage-top); height: var(--stage); overflow: clip; }
+  /* The overlap belongs here: on the sticky stage it would let the art outstay its track. */
+  .steps { margin-top: calc(var(--stage) * -1); }
+  .art { display: block; position: absolute; inset: 0; overflow: clip; contain: strict; }
+  .art > div { position: absolute; will-change: transform; }
+
+  .range { inset: auto auto -3% -4%; width: max(74%, 46rem); aspect-ratio: 3 / 2; background: url("/brand/imagery/alpine/range-1152.webp") left bottom / 100% auto no-repeat; }
+  .ridge { left: 0; top: 0; width: 160%; aspect-ratio: 3 / 2; transform-origin: 0 0; background: url("/brand/imagery/alpine/ridge-1536.webp") 0 0 / 100% 100% no-repeat; }
+  .slate { inset: auto -30% -1px -4%; aspect-ratio: 1536 / 205; background: url("/brand/imagery/alpine/slate-1536.webp") left bottom / 100% auto no-repeat; }
+  /* Flat Summit Lime field, cut on the brand diagonal. It rises once, behind the peak. */
+  .plane { inset: 0 0 0 46%; overflow: clip; will-change: auto; clip-path: polygon(100% 0, 100% 100%, 0 100%, 66.7% 0); }
+  .plane > div { height: 100%; background: var(--color-summit); transform: translate3d(0, 101%, 0); }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .marker { position: absolute; left: 0; top: 0; width: 0; height: 0; color: var(--color-alpine); will-change: transform; }
+  .marker::before {
+    content: ""; position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%;
+    background: var(--color-mineral); border: 2px solid var(--color-alpine); box-shadow: 0 0 0 3px var(--color-mineral);
+    transition: background-color var(--motion-fast) var(--ease-crisp), border-color var(--motion-fast) var(--ease-crisp), scale var(--motion-standard) var(--ease-crisp);
+  }
+  .marker[data-reached]::before { background: var(--color-summit); border-color: var(--color-summit); }
+  .marker[data-active]::before { scale: 1.45; }
+  .marker span {
+    position: absolute; right: 12px; bottom: 14px; padding: .35rem .5rem; white-space: nowrap; text-align: right;
+    font: 600 1.05rem/1.1 var(--font-display);
+    /* A solid tag, so a name stays whole wherever the lime field crosses it. */
+    background: var(--color-mineral);
+  }
+  .marker[data-active] span { background: var(--color-alpine); color: var(--color-mineral); }
+  .marker[data-active] small { color: var(--color-muted); }
+  .marker small { margin-right: .35rem; font: 400 .85rem/1.2 var(--font-body); color: var(--color-glacier); }
+  .marker:hover span { text-decoration: underline; text-underline-offset: .25em; }
+  .marker:hover::before { border-color: var(--color-summit); }
+
+  .rail { position: absolute; inset: auto 0 0; background: var(--color-mineral); border-bottom: 0; }
+
+  .step {
+    height: calc(var(--beat) + var(--stage)); margin-bottom: calc(var(--stage) * -1); border: 0; pointer-events: none;
+    /* Anchors land in the middle of their beat, where the caption is fully settled. */
+    scroll-margin-top: calc(var(--stage-top) - var(--beat) * .5);
+  }
+  .step:last-child { margin-bottom: 0; }
+  .pin { position: sticky; top: var(--stage-top); height: calc(100svh - var(--stage-top)); }
+  .frame { height: 100%; padding-top: clamp(1rem, 7vh, 5rem); }
+  .caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: min(100%, 33rem); padding: 0; will-change: opacity, transform, filter; }
+  .track:not([data-ready]) .caption { background: var(--color-mineral); }
+  .caption[data-active], .track:not([data-ready]) .caption { pointer-events: auto; }
+  .evidence { width: 100%; }
+
+  @media (max-width: 819px) {
+    .range { width: 58rem; left: -22rem; }
+    .slate { width: 60rem; inset-inline: -8rem auto; }
+    .plane { inset: max(49%, 25.75rem) 0 0 40%; clip-path: polygon(100% 0, 100% 100%, 0 100%, 56.7% 0); }
+    .track { --beat: calc(var(--stage) * .44); }
+    .frame { padding-top: var(--space-4); }
+    .caption { gap: var(--space-2); width: 100%; max-width: 30rem; }
+    .caption h3 { font-size: 2.35rem; }
+    .payoff { font-size: 1.06rem; }
+    .marker span { font-size: .95rem; }
+    .marker:not([data-active]) span { visibility: hidden; }
+  }
+  /* On tablets the summit settles higher, so the field starts higher to stay behind it. */
+  @media (min-width: 600px) and (max-width: 819px) { .plane { top: 37%; left: 34%; } }
+  /* On phones the rail follows the visible bottom edge, not the hidden toolbar area. */
+  .rail { bottom: calc(100lvh - 100svh); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 820px) and (min-resolution: 1.3dppx),
+  (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1280px) {
+  .ridge { background-image: url("/brand/imagery/alpine/ridge-2304.webp"); }
+}

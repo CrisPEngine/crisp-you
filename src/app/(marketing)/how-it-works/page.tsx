@@ -1,105 +1,40 @@
 import { createMetadata } from "@/lib/metadata";
-import { howItWorksPage } from "@/content/pages";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
+import { JourneyLinks } from "@/components/crisp/JourneyLinks";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { journeySteps } from "@/content/northline";
 import { site } from "@/config/site";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
-import { PageHero } from "@/components/marketing/PageHero";
-import { Section, SectionHeader } from "@/components/marketing/Section";
-import { Button } from "@/components/marketing/Button";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
 
-export const metadata = createMetadata({
-  title: "How It Works | CRISP Content Engine",
-  description:
-    "See how CRISP Content Engine turns brand strategy into a content queue, review workflow and channel-ready drafts for LinkedIn, X, Meta and blog.",
-  path: "/how-it-works",
-});
+export const metadata = createMetadata({ title: "How It Works | CRISP", description: "Who does what in CRISP: the preparation it takes on, and the decisions that stay with your team.", path: "/how-it-works" });
+
+const crispDoes: Record<string, string> = {
+  understand: "Organises your services, customers, goals, voice and rules in Brand Brain.",
+  find: "Recommends the next piece of work and shows the evidence and confidence behind it.",
+  create: "Gathers research, then prepares the article, search details and a social draft.",
+  approve: "Runs its checks and puts one exact revision in front of the reviewer.",
+  deliver: "Sends the approved revision to Payload CMS as a draft and answers questions about it.",
+};
 
 export default function HowItWorksPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "How it works", path: "/how-it-works" },
-        ])}
-      />
-      <PageHero
-        eyebrow="How it works"
-        heading={howItWorksPage.headline}
-        body={howItWorksPage.subheadline}
-        primaryCta={{
-          label: howItWorksPage.primaryCta,
-          href: site.startUrl,
-          event: "cce_start_free_click",
-        }}
-        secondaryCta={{
-          label: howItWorksPage.secondaryCta,
-          href: howItWorksPage.secondaryHref,
-          event: "cce_pricing_cta_click",
-        }}
-      />
-
-      <Section>
-        <SectionHeader eyebrow="The flow" heading={howItWorksPage.flowHeading} />
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {howItWorksPage.steps.map((step, i) => (
-            <li key={step.title} className="glass-panel glass-panel-interactive p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                Step {i + 1}
-              </p>
-              <h3 className="mt-2 text-lg font-semibold text-navy">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.copy}</p>
-            </li>
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing needs groundwork and judgement. CRISP takes on the first so your team has time for the second." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
+      <Section tone="snow">
+        <h2 className="sr-only">Who does what</h2>
+        <div className="crisp-duties" role="table" aria-label="Who does what at each step">
+          <div role="row"><span role="columnheader">Step</span><span role="columnheader">CRISP</span><span role="columnheader">Your team</span></div>
+          {journeySteps.map((step) => (
+            <div role="row" key={step.id}>
+              <span role="rowheader">{step.name}</span>
+              <span role="cell"><b>CRISP</b>{crispDoes[step.id]}</span>
+              <span role="cell"><b>Your team</b>{step.person}</span>
+            </div>
           ))}
-        </ol>
-      </Section>
-
-      <Section tone="deep">
-        <SectionHeader
-          eyebrow="The difference"
-          heading={howItWorksPage.differenceHeading}
-        />
-        <div className="grid overflow-hidden rounded-2xl border border-border lg:grid-cols-2">
-          <div className="glass-panel border-0 rounded-none p-8 lg:border-r lg:border-border-subtle">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
-              {howItWorksPage.oldWay.label}
-            </p>
-            <ul className="mt-5 space-y-3">
-              {howItWorksPage.oldWay.items.map((item) => (
-                <li key={item} className="text-sm text-muted-foreground">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="cce-panel-highlight rounded-none p-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-              {howItWorksPage.crispWay.label}
-            </p>
-            <ul className="mt-5 space-y-3">
-              {howItWorksPage.crispWay.items.map((item) => (
-                <li key={item} className="text-sm font-medium text-navy">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button href={site.startUrl} size="lg" event="cce_start_free_click">
-            {howItWorksPage.ctaHeading}
-          </Button>
-          <Button href="/features/brand-profile" variant="secondary" size="lg" event="cce_feature_cta_click">
-            Explore brand profile
-          </Button>
-          <Button href="/features/content-queue" variant="secondary" size="lg" event="cce_feature_cta_click">
-            Explore content queue
-          </Button>
         </div>
       </Section>
-
-      <FinalCTA />
+      <JourneyLinks page="/how-it-works" routes={["product", "trust", "pricing"]} />
+      <FinalCtaBand />
     </>
   );
 }

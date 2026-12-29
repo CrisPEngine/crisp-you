@@ -1,20 +1,38 @@
-import { ResponsiveDataTable } from "@/components/marketing/ResponsiveDataTable";
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { contentQueuePage } from "@/content/pages";
-import { site } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { PageHero } from "@/components/marketing/PageHero";
-import { Section, SectionHeader } from "@/components/marketing/Section";
-import { Button } from "@/components/marketing/Button";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section, SectionHeader } from "@/components/crisp/Section";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { ProductShot } from "@/components/crisp/product/ProductShot";
+import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
-  title: "Content Queue | CRISP Content Engine",
+  title: "Editorial Queue & Human Review | CRISP",
   description:
-    "Use CRISP Content Engine to keep drafts, channels, review statuses and publishing paths visible in one practical content queue.",
+    "Manage drafts, exact-revision human approval and controlled CMS draft handoff in CRISP's structured editorial queue in the pilot.",
   path: "/features/content-queue",
 });
+
+const QUEUE_CONTROLS = [
+  {
+    title: "Visible editorial status",
+    body: "Track every draft from initial brief through review and approved handoff without hunting through email threads or chat histories.",
+  },
+  {
+    title: "Exact-revision approval",
+    body: "Reviewers sign off on the exact text revision. If copy changes after approval, prior signoff is invalidated automatically until re-reviewed.",
+  },
+  {
+    title: "Revocation & audit clarity",
+    body: "Approvals can be revoked before handoff, keeping human accountability explicit at every step of the workflow.",
+  },
+  {
+    title: "Draft-only CMS transfer",
+    body: "Approved revisions move to connected destinations such as Payload CMS as drafts, in the pilot. Publishing stays with your editor.",
+  },
+] as const;
 
 export default function ContentQueuePage() {
   return (
@@ -22,54 +40,65 @@ export default function ContentQueuePage() {
       <StructuredData
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
+          { name: "Product", path: "/product" },
           { name: "Content queue", path: "/features/content-queue" },
         ])}
       />
+
       <PageHero
-        eyebrow="Content queue"
-        heading={contentQueuePage.headline}
-        body={contentQueuePage.subheadline}
+        status="Pilot"
+        aside={<ProductShot id="review" eager />}
+        heading="Review the work, not the paperwork."
+        body="Checks are done before you open a draft. You see what passed, what changed and which exact revision you’re approving."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Product", href: "/product" },
+          { label: "Content queue" },
+        ]}
         primaryCta={{
-          label: contentQueuePage.primaryCta,
-          href: site.startUrl,
+          label: cta.primary,
+          href: site.requestAccessHref,
           event: "cce_feature_cta_click",
         }}
-        secondaryCta={{
-          label: contentQueuePage.secondaryCta,
-          href: contentQueuePage.secondaryHref,
-          event: "cce_feature_cta_click",
-        }}
+        secondaryCta={{ label: "Inspect integrations", href: "/integrations" }}
       />
 
-      <Section>
-        <SectionHeader heading={contentQueuePage.organiseHeading} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {contentQueuePage.organise.map((item) => (
-            <div key={item.title} className="glass-panel p-4">
-              <h3 className="text-sm font-semibold text-navy">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </div>
+      <Section tone="snow">
+        <SectionHeader
+          heading="Built for a careful yes."
+        />
+
+        <div className="mt-8 grid gap-x-16 md:grid-cols-2">
+          {QUEUE_CONTROLS.map((item) => (
+            <article
+              key={item.title}
+              className="border-t border-[var(--color-mineral)] py-6"
+            >
+              <h3 className="crisp-h3 text-[#172522]">{item.title}</h3>
+              <p className="mt-3 text-base leading-7 text-[#52655C]">
+                {item.body}
+              </p>
+            </article>
           ))}
         </div>
-        <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          {contentQueuePage.organiseCopy}
-        </p>
-      </Section>
 
-      <Section tone="warm">
-        <SectionHeader heading={contentQueuePage.workflowHeading} />
-        <ResponsiveDataTable
-          headers={["Stage", "What happens", "Why it matters"]}
-          rows={contentQueuePage.workflowStages.map((row) => [row.stage, row.happens, row.matters])}
-        />
-        <div className="mt-8">
-          <Button href={site.startUrl} size="lg" event="cce_feature_cta_click">
-            {contentQueuePage.ctaHeading}
-          </Button>
+        <div className="mt-10 flex flex-wrap gap-6 border-t border-[#D9DED5] pt-8 text-sm">
+          <Link
+            href="/integrations"
+            className="font-display font-semibold text-[#172522] underline underline-offset-4"
+          >
+            Next: Integrations
+          </Link>
+          <Link
+            href="/trust"
+            className="font-display font-semibold text-[#52655C] underline underline-offset-4 hover:text-[#172522]"
+          >
+            Read trust &amp; governance
+          </Link>
         </div>
       </Section>
 
-      <FinalCTA />
+      <FinalCtaBand />
     </>
   );
 }

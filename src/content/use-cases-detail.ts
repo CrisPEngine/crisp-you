@@ -17,12 +17,12 @@ export type UseCaseDetail = {
 export const useCaseDetails: readonly UseCaseDetail[] = [
   {
     slug: "founders",
-    seoTitle: "Content System for Founders | CRISP Content Engine",
+    seoTitle: "Content System for Founders | CRISP",
     description:
       "A practical content system for founders who need to stay visible on LinkedIn, X, Meta and blog without starting from scratch every week.",
     headline: "A content system for founders who need visibility to keep moving",
     subheadline:
-      "Founders usually have the clearest point of view in the business, but the least time to turn it into consistent content. CRISP Content Engine helps capture the brand, offer and expertise, then turns those inputs into a workflow that supports regular publishing without making content a second full-time job.",
+      "Founders usually have the clearest point of view in the business, but the least time to turn it into consistent content. CRISP helps capture the brand, offer and expertise, then turns those inputs into a workflow that supports regular publishing without making content a second full-time job.",
     problemHeading: "Why founder content breaks",
     problemCopy:
       "A founder content process often depends on memory, spare time and the energy to open another blank document. That makes content inconsistent, even when the business has strong ideas and a clear market point of view.",
@@ -67,17 +67,17 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
       { label: "Founder content article", href: "/blog/content-system-for-founders" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
   {
     slug: "consultants",
-    seoTitle: "Content System for Consultants | CRISP Content Engine",
+    seoTitle: "Content System for Consultants | CRISP",
     description:
-      "CRISP Content Engine helps consultants turn expertise into consistent thought leadership, LinkedIn posts, X drafts and blog content.",
+      "CRISP helps consultants turn expertise into consistent thought leadership, LinkedIn posts, X drafts and blog content.",
     headline: "A content workflow for consultants who sell expertise",
     subheadline:
-      "Consultants win trust before they win the work. CRISP Content Engine helps turn experience, opinions, client lessons and practical frameworks into consistent content that supports authority without sounding generic.",
+      "Consultants win trust before they win the work. CRISP helps turn experience, opinions, client lessons and practical frameworks into consistent content that supports authority without sounding generic.",
     problemHeading: "Why consultant content needs structure",
     problemCopy:
       "Consultant content works best when it is specific, useful and connected to a clear point of view. Without a system, strong ideas stay inside client calls, proposals and private notes instead of becoming public proof of expertise.",
@@ -122,17 +122,17 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "LinkedIn consistency guide", href: "/blog/how-to-stay-consistent-on-linkedin" },
       { label: "Content queue", href: "/features/content-queue" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
   {
     slug: "agencies",
-    seoTitle: "Content Workflow for Agencies | CRISP Content Engine",
+    seoTitle: "Content Workflow for Agencies | CRISP",
     description:
-      "Manage multi-brand content workflows with brand profiles, content queues, review paths and custom Scale support in CRISP Content Engine.",
+      "Manage multi-brand content workflows with brand profiles, content queues, review paths and custom Scale support in CRISP.",
     headline: "A content workflow for agencies and multi-brand operators",
     subheadline:
-      "Agencies need repeatable production without flattening every client into the same voice. CRISP Content Engine gives operators a clearer way to manage brand context, draft queues, review stages and publishing paths across multiple brands.",
+      "Agencies need repeatable production without flattening every client into the same voice. CRISP gives operators a clearer way to manage brand context, draft queues, review stages and publishing paths across multiple brands.",
     problemHeading: "The agency problem",
     problemCopy:
       "Multi-brand content gets messy when brand context, draft production, approvals and publishing live across disconnected tools. The work may be repeatable, but the quality drops if every client starts from the same generic process.",
@@ -177,17 +177,17 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Content queue", href: "/features/content-queue" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Contact for Scale", href: "/contact" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
   {
     slug: "lean-teams",
-    seoTitle: "Content Workflow for Lean Marketing Teams | CRISP Content Engine",
+    seoTitle: "Content Workflow for Lean Marketing Teams | CRISP",
     description:
-      "CRISP Content Engine helps lean marketing teams organise strategy, drafts, approvals and publishing across LinkedIn, X, Meta and blog.",
+      "CRISP helps lean marketing teams organise strategy, drafts, approvals and publishing across LinkedIn, X, Meta and blog.",
     headline: "A shared content workflow for lean marketing teams",
     subheadline:
-      "Small teams often know what needs to be published, but the process gets split across documents, chats, spreadsheets and publishing tools. CRISP Content Engine gives the team one structured workflow for brand context, drafts, review and channel outputs.",
+      "Small teams often know what needs to be published, but the process gets split across documents, chats, spreadsheets and publishing tools. CRISP gives the team one structured workflow for brand context, drafts, review and channel outputs.",
     problemHeading: "Why small teams need a visible queue",
     problemCopy:
       "When content work is scattered, the team loses time finding the latest draft, checking the right brand direction and deciding what is ready to publish. A visible queue gives each draft a channel, status and next step.",
@@ -232,7 +232,7 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Content queue", href: "/features/content-queue" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
 ] as const;

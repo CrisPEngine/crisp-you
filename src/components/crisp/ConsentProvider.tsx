@@ -1,0 +1,172 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import Link from "next/link";
+import {
+  getStoredConsent,
+  setStoredConsent,
+  type ConsentState,
+} from "@/lib/analytics";
+
+type ConsentContextValue = {
+  consent: ConsentState;
+  acceptAll: () => void;
+  rejectNonEssential: () => void;
+  openPreferences: () => void;
+};
+
+const ConsentContext = createContext<ConsentContextValue>({
+  consent: "unset",
+  acceptAll: () => {},
+  rejectNonEssential: () => {},
+  openPreferences: () => {},
+});
+
+export function useConsent() {
+  return useContext(ConsentContext);
+}
+
+/** Both choices carry equal weight. */
+const consentButton = "min-h-11 flex-1 whitespace-nowrap rounded-[4px] border border-[#A8B9C4]/60 px-4 font-display text-sm font-semibold text-[#F5F4ED] transition-colors duration-150 hover:bg-[#F5F4ED] hover:text-[#172522] active:bg-[#D4F53C] md:flex-none";
+
+const emptySubscribe = () => () => {};
+
+function useIsMounted() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+}
+
+export function ConsentProvider({
+  children,
+  gaMeasurementId,
+  analyticsEnabled = true,
+}: {
+  children: React.ReactNode;
+  gaMeasurementId?: string;
+  analyticsEnabled?: boolean;
+}) {
+  const mounted = useIsMounted();
+  const [consent, setConsent] = useState<ConsentState>(() => getStoredConsent());
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const preferenceButton = useRef<HTMLElement | null>(null);
+  const essentialButton = useRef<HTMLButtonElement>(null);
+
+  const closePreferences = useCallback(() => {
+    setDrawerOpen(false);
+    preferenceButton.current?.focus();
+    preferenceButton.current = null;
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    essentialButton.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closePreferences();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [closePreferences, drawerOpen]);
+
+  // Sync from storage once on client mount if SSR initialized to "unset"
+  useEffect(() => {
+    const stored = getStoredConsent();
+    if (stored !== consent) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setConsent(stored);
+    }
+  }, [consent]);
+
+  const acceptAll = useCallback(() => {
+    setStoredConsent("accepted");
+    if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: false });
+    setConsent("accepted");
+    closePreferences();
+  }, [closePreferences, gaMeasurementId]);
+
+  const rejectNonEssential = useCallback(() => {
+    setStoredConsent("rejected");
+    if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: true });
+    setConsent("rejected");
+    closePreferences();
+  }, [closePreferences, gaMeasurementId]);
+
+  const openPreferences = useCallback(() => {
+    preferenceButton.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setDrawerOpen(true);
+  }, []);
+
+  const showBanner = mounted && (consent === "unset" || drawerOpen);
+
+  return (
+    <ConsentContext.Provider
+      value={{ consent, acceptAll, rejectNonEssential, openPreferences }}
+    >
+      {children}
+
+      {/* Non-essential analytics only mount after explicit consent */}
+      {analyticsEnabled && mounted && consent === "accepted" ? (
+        <>
+          <Analytics beforeSend={(event) => getStoredConsent() === "accepted" ? event : null} />
+          <SpeedInsights beforeSend={(event) => getStoredConsent() === "accepted" ? event : null} />
+          {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
+        </>
+      ) : null}
+
+      {showBanner ? (
+        <>
+          {/* Keeps the end of the page reachable above the notice. */}
+          <div aria-hidden="true" className="h-32 bg-[#172522] md:h-16" />
+          <aside
+            data-consent=""
+            aria-label="Cookie preferences"
+            role="region"
+            className="fixed inset-x-0 bottom-0 z-50 border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
+          >
+            <div className="crisp-container flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between">
+              <p className="text-sm leading-5 text-[#A8B9C4]">
+                <strong className="text-[#F5F4ED]">Optional analytics?</strong> They show us how the site is used.{" "}
+                <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies Policy</Link>
+              </p>
+              <div className="flex items-center gap-2">
+                <button type="button" ref={essentialButton} onClick={rejectNonEssential} className={consentButton}>Essential only</button>
+                <button type="button" onClick={acceptAll} className={consentButton}>Accept analytics</button>
+                {drawerOpen && consent !== "unset" ? (
+                  <button type="button" onClick={closePreferences} aria-label="Close cookie preferences" className="min-h-11 px-3 font-display text-sm font-semibold text-[#A8B9C4] hover:text-[#F5F4ED]">Close</button>
+                ) : null}
+              </div>
+            </div>
+          </aside>
+        </>
+      ) : null}
+    </ConsentContext.Provider>
+  );
+}
+
+export function CookiePreferencesTrigger({
+  className,
+  label = "Cookie preferences",
+}: {
+  className?: string;
+  label?: string;
+}) {
+  const { openPreferences } = useConsent();
+  return (
+    <button type="button" onClick={openPreferences} className={className}>
+      {label}
+    </button>
+  );
+}

@@ -19,7 +19,7 @@ export function FeatureExtraLayout({ page }: { page: FeaturePageContent }) {
           event: "cce_feature_cta_click",
         }}
         secondaryCta={{
-          label: "View pricing",
+          label: "View pilot access",
           href: "/pricing",
           event: "cce_pricing_cta_click",
         }}

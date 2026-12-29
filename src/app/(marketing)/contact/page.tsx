@@ -1,57 +1,44 @@
+import { JourneyLinks } from "@/components/crisp/JourneyLinks";
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { contactPage } from "@/content/pages";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
-import { PageHero } from "@/components/marketing/PageHero";
-import { Section } from "@/components/marketing/Section";
-import { Button } from "@/components/marketing/Button";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
-import type { AnalyticsEvent } from "@/lib/analytics";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
+import { RequestAccessForm } from "@/components/crisp/RequestAccessForm";
+import { isHostedPreview } from "@/config/deployment";
+import { accessDeliveryEnabled } from "@/lib/access-request";
 
-export const metadata = createMetadata({
-  title: "Contact | CRISP Content Engine",
-  description:
-    "Contact CRISP Content Engine for Scale plans, partnerships, support or product enquiries.",
-  path: "/contact",
-});
+export const dynamic = "force-dynamic";
+
+export const metadata = createMetadata({ title: "Request access | CRISP", description: "Request CRISP pilot access, ask whether it fits your business or get help with an existing account.", path: "/contact" });
+
+const next = [
+  ["We read it", "Your request goes to the CRISP team, not a mailing list."],
+  ["We reply by email", "We’ll ask a few questions, or tell you honestly if the pilot isn’t right for you yet."],
+  ["You decide", "Scope and terms come before any commitment."],
+] as const;
 
 export default function ContactPage() {
+  const delivery = accessDeliveryEnabled();
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
-      />
-      <PageHero
-        eyebrow="Contact"
-        heading={contactPage.headline}
-        body={contactPage.subheadline}
-      />
-
-      <Section tone="warm">
-        <div className="grid gap-4 md:grid-cols-3">
-          {contactPage.cards.map((card) => (
-            <article key={card.title} className="glass-panel flex flex-col p-6">
-              <h2 className="text-lg font-semibold text-navy">{card.title}</h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {card.copy}
-              </p>
-              <Button
-                href={card.href}
-                className="mt-6 w-full"
-                external={card.href.startsWith("http") || card.href.startsWith("mailto:")}
-                event={card.event as AnalyticsEvent}
-              >
-                {card.cta}
-              </Button>
-            </article>
-          ))}
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Request access" }]} heading="Find your next marketing opportunity." body="Tell us what your business sells and what you want more of. We’ll reply about whether the CRISP pilot fits." />
+      <Section tone="alpine" compact>
+        <div className="grid gap-10 md:grid-cols-[1.25fr_.75fr] md:gap-16">
+          <RequestAccessForm serverDelivery={delivery} preview={isHostedPreview() || process.env.VERCEL_ENV !== "production"} />
+          <div>
+            <h2 className="crisp-h3">What happens next</h2>
+            <ol className="mt-4">
+              {next.map(([title, detail]) => <li key={title} className="border-t border-[var(--color-line)] py-3"><strong className="font-display text-lg font-semibold">{title}</strong><p className="mt-1 text-[var(--color-muted)]">{detail}</p></li>)}
+            </ol>
+            <h2 className="crisp-h3 mt-8">Already using CRISP?</h2>
+            <p className="mt-2 text-[var(--color-muted)]">You don’t need to request access again.</p>
+            <Link href="/login" className="crisp-arrow-link">Sign in</Link>
+            <h2 className="crisp-h3 mt-6">Privacy and legal</h2>
+            <a className="crisp-arrow-link break-all" href="mailto:privacy@abl.international">privacy@abl.international</a><br /><a className="crisp-arrow-link break-all" href="mailto:legal@abl.international">legal@abl.international</a>
+          </div>
         </div>
       </Section>
-
-      <FinalCTA />
+      <JourneyLinks page="/contact" routes={["demo", "pricing"]} />
     </>
   );
 }

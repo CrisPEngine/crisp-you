@@ -4,6 +4,7 @@ import { forwardRef } from "react";
 import type { Capability } from "@/content/capabilities";
 import { layerAccentClasses } from "@/config/theme";
 import { cn } from "@/lib/utils";
+import { PlatformText } from "./PlatformText";
 
 type CapabilitySelectorCardProps = {
   capability: Capability;
@@ -69,7 +70,7 @@ export const CapabilitySelectorCard = forwardRef<HTMLButtonElement, CapabilitySe
           </div>
           <h3 className="mt-1 text-base font-semibold text-navy">{capability.title}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {capability.shortDescription}
+            <PlatformText as="span">{capability.shortDescription}</PlatformText>
           </p>
         </div>
       </button>

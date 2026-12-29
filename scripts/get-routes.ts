@@ -3,6 +3,7 @@
  * Run: npx tsx scripts/get-routes.ts
  */
 import { blogSlugs } from "../src/content/blog";
+import { site } from "../src/config/site";
 import {
   buildLlmsPagePaths,
   buildSitemapPaths,
@@ -14,6 +15,7 @@ import {
 } from "../src/content/routes";
 
 const payload = {
+  canonicalOrigin: site.url,
   blogSlugs,
   blogCount: blogSlugs.length,
   sitemapPaths: buildSitemapPaths(),

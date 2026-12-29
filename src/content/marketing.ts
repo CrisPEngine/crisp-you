@@ -22,7 +22,7 @@ export { navLinks, cta } from "@/config/site";
 export { productLinks, footerColumns } from "@/content/navigation";
 
 export const hero = {
-  eyebrow: "CRISP Content Engine",
+  eyebrow: "CRISP",
   headline: "Build consistent visibility without burning out",
   subheadline:
     "CRISP turns your ideas, offers and expertise into a structured content system for LinkedIn, X, Meta and blog, so you can keep showing up without starting from scratch every week.",
@@ -235,7 +235,7 @@ export const differentiation = {
     ],
   },
   crisp: {
-    label: "CRISP Content Engine",
+    label: "CRISP",
     items: [
       "Brand profile first",
       "Connected content queue",
@@ -351,16 +351,16 @@ export const finalCta = {
 
 export const footer = {
   tagline:
-    "CRISP Content Engine is a structured content system for founders, consultants, agencies and lean teams.",
+    "CRISP is a structured content system for founders, consultants, agencies and lean teams.",
   legalLine:
-    "CRISP Content Engine is created and developed by CrisP Digital trading as ABL International FZE.",
+    "CRISP is created and developed by CrisP Digital trading as ABL International FZE.",
   columns: [
     {
       title: "Product",
       links: [
         { label: "How it works", href: "/how-it-works" },
         { label: "Use cases", href: "/use-cases" },
-        { label: "Pricing", href: "/pricing" },
+        { label: "Pilot access", href: "/pricing" },
         { label: "Blog", href: "/blog" },
       ],
     },
@@ -479,12 +479,12 @@ export const legalPages = {
   },
   contact: {
     title: "Contact",
-    description: "Get in touch with the CRISP Content Engine team.",
-    body: "Questions about CRISP Content Engine, pricing or getting started? Email enquiries@crispdigital.io and we will get back to you.",
+    description: "Get in touch with CRISP team.",
+    body: "Questions about CRISP, pricing or getting started? Email enquiries@crispdigital.io and we will get back to you.",
   },
   about: {
     title: "About",
-    description: "About CRISP Content Engine.",
-    body: "CRISP Content Engine is a structured content system built for founders, consultants, agencies and lean marketing teams who need to stay consistently visible without burning out or restarting from zero every week.",
+    description: "About CRISP.",
+    body: "CRISP is a structured content system built for founders, consultants, agencies and lean marketing teams who need to stay consistently visible without burning out or restarting from zero every week.",
   },
 } as const;

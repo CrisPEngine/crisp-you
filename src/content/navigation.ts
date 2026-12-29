@@ -11,7 +11,7 @@ export const mobileNavGroups = [
     title: "Product",
     links: [
       { label: "How it works", href: "/how-it-works" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
@@ -47,7 +47,7 @@ export const mobileNavGroups = [
 export const navLinks = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Use cases", href: "/use-cases" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Pilot access", href: "/pricing" },
   { label: "Blog", href: "/blog" },
 ] as const;
 
@@ -56,7 +56,7 @@ export const footerColumns = [
     title: "Product",
     links: [
       { label: "How it works", href: "/how-it-works" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
       { label: "LinkedIn system", href: "/features/linkedin-content-system" },

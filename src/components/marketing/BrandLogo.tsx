@@ -13,7 +13,7 @@ export function BrandLogo({ variant, className, priority = false }: BrandLogoPro
     return (
       <Image
         src={brand.wordmark}
-        alt="CRISP Content Engine"
+        alt="CRISP"
         width={1080}
         height={200}
         className={cn("shrink-0 object-contain", className)}
@@ -25,7 +25,7 @@ export function BrandLogo({ variant, className, priority = false }: BrandLogoPro
   return (
     <Image
       src={brand.logo}
-      alt="CRISP Content Engine"
+      alt="CRISP"
       width={1200}
       height={627}
       className={cn("shrink-0 object-contain", className)}

@@ -4,7 +4,7 @@ import { privacyPolicyPage, termsOfServicePage } from "@/content/legal-pages";
 export const pricingPage = {
   headline: "Pricing built around a practical content rhythm",
   subheadline:
-    "Start free, build the habit and upgrade when the workflow is ready to do more. CRISP Content Engine gives founders, consultants, agencies and lean teams a structured way to plan, generate, review and publish content across LinkedIn, X, Meta and blog.",
+    "Start free, build the habit and upgrade when the workflow is ready to do more. CRISP gives founders, consultants, agencies and lean teams a structured way to plan, generate, review and publish content across LinkedIn, X, Meta and blog.",
   primaryCta: cta.primary,
   secondaryCta: "Compare plans",
   secondaryHref: "#compare-plans",
@@ -64,7 +64,7 @@ export const pricingFaq = {
 export const howItWorksPage = {
   headline: "How CRISP turns ideas into a repeatable content rhythm",
   subheadline:
-    "CRISP Content Engine gives content a clear path from brand context to channel-ready drafts. The process starts with the brand profile, then moves through strategy, content generation, review and publishing, so the work is easier to sustain when the business gets busy.",
+    "CRISP gives content a clear path from brand context to channel-ready drafts. The process starts with the brand profile, then moves through strategy, content generation, review and publishing, so the work is easier to sustain when the business gets busy.",
   primaryCta: cta.primary,
   secondaryCta: cta.pricing,
   secondaryHref: "/pricing",
@@ -122,7 +122,7 @@ export const howItWorksPage = {
 export const useCasesPage = {
   headline: "Content workflows for people who need visibility to keep moving",
   subheadline:
-    "CRISP Content Engine is built for people who understand that content matters, but cannot let content take over the business. Whether you are a founder, consultant, agency or lean marketing team, the product gives strategy, drafting, review and publishing a structure that is easier to maintain.",
+    "CRISP is built for people who understand that content matters, but cannot let content take over the business. Whether you are a founder, consultant, agency or lean marketing team, the product gives strategy, drafting, review and publishing a structure that is easier to maintain.",
   primaryCta: cta.primary,
   secondaryCta: "Compare plans",
   secondaryHref: "/pricing",
@@ -287,7 +287,7 @@ export const blogPage = {
 } as const;
 
 export const contactPage = {
-  headline: "Contact CRISP Content Engine",
+  headline: "Contact CRISP",
   subheadline:
     "For Scale plans, agency workflows, partnerships or product enquiries, contact the CRISP team and we will point you in the right direction.",
   cards: [
