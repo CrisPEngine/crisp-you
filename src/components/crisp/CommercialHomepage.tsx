@@ -23,10 +23,11 @@ export function CommercialHero() {
             </CrispButton>
           </div>
         </div>
-        <div
-          className={styles.plate}
-          style={{ "--ridge": `url(${brand.ridgeline768})`, "--ridge-wide": `url(${brand.ridgeline1536})` } as React.CSSProperties}
-        >
+        <div className={styles.plate}>
+          <picture className={styles.plateArt}>
+            <source media="(max-width: 660px)" srcSet={brand.ridgeline768} />
+            <img src={brand.ridgeline1536} alt="" fetchPriority="high" />
+          </picture>
           <figure className={styles.draft}>
             <figcaption><strong>Editorial draft</strong><span>Illustrative pilot example</span></figcaption>
             <div className={styles.manuscript}>

@@ -48,16 +48,22 @@
 
 .plate { position: relative; isolation: isolate; min-width: 0; padding: 1rem 0 2.4rem; }
 
-.plate::before {
-  content: "";
+.plateArt {
   position: absolute;
   z-index: -1;
   inset: -10% -23% -26% -14%;
-  background:
-    linear-gradient(138deg, transparent 44%, color-mix(in srgb, var(--color-obsidian) 8%, transparent)),
-    var(--ridge-wide, var(--ridge)) center / cover;
+  pointer-events: none;
   filter: grayscale(1);
   clip-path: polygon(0 100%, 62% 0, 100% 54%, 100% 100%);
+}
+
+.plateArt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.plateArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(138deg, transparent 44%, color-mix(in srgb, var(--color-obsidian) 8%, transparent));
 }
 
 .draft {
@@ -128,12 +134,7 @@
   .heroLayout { min-height: 0; padding-top: 2.9rem; padding-bottom: 2.5rem; gap: 1.8rem; }
   .proposition h1 { font-size: clamp(2.65rem, 11.8vw, 4.25rem); }
   .plate { padding-block: .45rem 1.45rem; }
-  .plate::before {
-    inset: -8% -18% -5% -12%;
-    background:
-      linear-gradient(138deg, transparent 44%, color-mix(in srgb, var(--color-obsidian) 8%, transparent)),
-      var(--ridge) center / cover;
-  }
+  .plateArt { inset: -8% -18% -5% -12%; }
   .draft { margin-inline: 0 .45rem; }
   .actions { gap: .35rem .9rem; margin-top: 1.15rem; }
 }
