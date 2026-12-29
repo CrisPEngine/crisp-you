@@ -22,7 +22,7 @@ export default function PricingPage() {
     <>
       <PageViewTracker event="pricing_view" props={{ page: "/pricing" }} />
       <StructuredData data={faqPageSchema(faq)} />
-      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]} heading="Start with one workflow." body="CRISP is currently offered through pilot access. Tell us what you want to evaluate and we’ll discuss scope, availability and pricing before you commit." primaryCta={{ label: "Request access", href: site.requestAccessHref, event: "pricing_intent" }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]} heading="Start with one workflow." body="CRISP is currently offered through pilot access. Tell us what you want to evaluate and we’ll discuss scope, availability and pricing before you commit." primaryCta={{ label: "Request access", href: site.requestAccessHref, event: "pricing_intent" }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} />
       <Section tone="snow">
         <div className="grid gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-16">
           <div><h2 className="crisp-h2">Choose work you already do.</h2><p className="crisp-body mt-4 max-w-[38ch]">A pilot can start with one recurring article, one client brief or one handoff your team handles by hand.</p></div>

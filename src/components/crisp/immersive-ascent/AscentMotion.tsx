@@ -38,6 +38,7 @@ export function AscentMotion({ landscape, children, className }: { landscape: Re
     const scene = root.querySelector<HTMLElement>("[data-ascent-landscape]");
     if (!scene || chapters.length !== wide.length) return;
     const perspectives = Array.from(scene.querySelectorAll<HTMLElement>("[data-ascent-perspective]"));
+    const compact = scene.hasAttribute("data-compact-stage");
     const loaded = new Set<string>();
     const pending = new Set<string>();
     let alive = true;
@@ -66,20 +67,33 @@ export function AscentMotion({ landscape, children, className }: { landscape: Re
       if (loaded.has(select(perspectives[index]))) lastVisible = index;
       if (lastVisible < 0 && loaded.has(select(perspectives[next]))) lastVisible = next;
       if (lastVisible < 0) return;
-      const transition = Math.min(1, Math.max(0, (progress - .73) / .27));
+      const transition = Math.min(1, Math.max(0, (progress - .77) / .23));
       const mix = transition * transition * (3 - 2 * transition);
       const nextReady = loaded.has(select(perspectives[next]));
       perspectives.forEach((element, position) => {
         const source = select(element);
         if (loaded.has(source)) element.style.setProperty("--shot", `url("${source}")`);
         const outgoing = index !== next && nextReady && lastVisible === index;
-        const opacity = position === lastVisible ? 1 : (outgoing && position === next ? mix : 0);
+        const incoming = outgoing && position === next;
+        const opacity = position === lastVisible ? 1 : (incoming ? mix : 0);
         element.style.setProperty("--opacity", opacity.toFixed(4));
+        if (compact) {
+          element.style.setProperty("--reveal", opacity.toFixed(4));
+          element.style.setProperty("--route-opacity", (position === lastVisible ? 1 - mix : 0).toFixed(4));
+        }
         element.style.setProperty("--segment", position === index ? (next === index ? 1 : .12 + .88 * progress).toFixed(4) : "0");
       });
-      scene.dataset.activeScene = String(lastVisible);
+      if (scene.dataset.activeScene !== String(lastVisible)) {
+        scene.dataset.activeScene = String(lastVisible);
+        chapters.forEach((chapter, position) => {
+          chapter.toggleAttribute("data-ascent-current", position === lastVisible);
+        });
+      }
       scene.style.setProperty("--journey-depth", (progress * 2.8).toFixed(3));
-      root.dataset.sceneReady = "true";
+      if (!root.dataset.sceneReady) {
+        root.dataset.sceneReady = "true";
+        measure();
+      }
     };
 
     const render = () => {
@@ -127,7 +141,9 @@ export function AscentMotion({ landscape, children, className }: { landscape: Re
     const measure = () => {
       if (!enabled) return;
       const position = window.scrollY;
-      const stickyTop = Number.parseFloat(getComputedStyle(scene).top) || 0;
+      const stickyTop = compact
+        ? Number.parseFloat(getComputedStyle(chapters[0]).scrollMarginTop) || 0
+        : Number.parseFloat(getComputedStyle(scene).top) || 0;
       anchors = chapters.map((chapter) => chapter.getBoundingClientRect().top + position - stickyTop);
       lastPosition = -1;
       schedule();
@@ -142,6 +158,8 @@ export function AscentMotion({ landscape, children, className }: { landscape: Re
       } else {
         delete root.dataset.motion;
         delete root.dataset.sceneReady;
+        delete scene.dataset.activeScene;
+        chapters.forEach((chapter) => chapter.removeAttribute("data-ascent-current"));
         cancelAnimationFrame(frame);
         frame = 0;
       }

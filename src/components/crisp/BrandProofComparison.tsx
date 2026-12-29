@@ -62,13 +62,13 @@ export function BrandProofComparison({ analyticsPage = "/" }: { analyticsPage?: 
   };
 
   return (
-    <section id="proof" ref={sectionRef} aria-labelledby="proof-heading" className="scroll-mt-20 bg-[var(--color-snow)] py-16 md:py-24">
+    <section id="proof" ref={sectionRef} aria-labelledby="proof-heading" className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-snow)] py-[var(--section-space)]">
       <div className="crisp-container">
-        <div className="grid items-end gap-4 md:grid-cols-[1.2fr_.8fr] md:gap-12">
-          <h2 id="proof-heading" className="crisp-h2">Same brief.<br />Different draft.</h2>
-          <p className="crisp-body max-w-[36ch] text-[var(--color-muted)]">Choose an industry to see what changes when the writer has a brand’s voice, audience and rules to work with.</p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="proof-heading" className="crisp-h2">Same brief. Different draft.</h2>
+          <p className="crisp-body max-w-[36ch] text-[var(--color-muted)]">Choose an industry and compare drafts from the same brief.</p>
         </div>
-        <div role="tablist" aria-label="Industry comparison presets" className="proof-tabs mt-8 md:mt-12">
+        <div role="tablist" aria-label="Industry comparison presets" className="proof-tabs mt-6 md:mt-8">
           {presets.map((preset, index) => (
             <button
               key={preset.id}
@@ -103,7 +103,7 @@ export function BrandProofComparison({ analyticsPage = "/" }: { analyticsPage?: 
           </div>
         ))}
         <p id="proof-disclosure" className="mt-4 text-sm text-[var(--color-muted)]">{proofData.disclosure}</p>
-        <CrispButton href={site.requestAccessHref} variant="ghost" className="mt-4" event="proof_cta_click" eventProps={{ page: analyticsPage, preset: activePreset.id }}>
+        <CrispButton href={site.requestAccessHref} variant="ghost" className="mt-2 -ml-2" event="proof_cta_click" eventProps={{ page: analyticsPage, preset: activePreset.id }}>
           {cta.primary} <span aria-hidden="true">↗</span>
         </CrispButton>
       </div>

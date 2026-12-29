@@ -22,7 +22,7 @@ export default async function IntegrationsPage() {
   return (
     <>
       <PageViewTracker event="integration_detail_view" props={{ page: "/integrations" }} />
-      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="A draft in the right place." body="Connect editorial preparation to the systems your team already uses. The Payload pilot is designed to send a human-reviewed revision into your CMS as a draft." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See the handoff", href: "/#workflow" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="A draft in the right place." body="Connect editorial preparation to the systems your team already uses. The Payload pilot is designed to send a human-reviewed revision into your CMS as a draft." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See the handoff", href: "/#workflow" }} />
       <Section tone="snow">
         <div className="grid gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-16">
           <h2 className="crisp-h2">Destinations and availability</h2>

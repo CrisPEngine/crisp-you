@@ -22,30 +22,27 @@ export function FinalCtaBand({
   return (
     <section
       data-crisp-theme="mineral"
-      className="relative overflow-hidden border-t border-[#35483F] bg-[#172522] py-16 text-[#F5F4ED] md:py-24"
+      className="relative overflow-hidden border-t border-[var(--color-dark-line)] bg-[var(--color-mineral)] py-[var(--section-space)] text-[var(--color-alpine)]"
     >
       {/* Oversized low-contrast architectural C2 monogram crop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[9%] top-1/2 hidden w-[clamp(9rem,18vw,17rem)] -translate-y-1/2 opacity-[0.20] lg:block"
+        className="pointer-events-none absolute right-[10%] top-1/2 hidden w-[clamp(8rem,14vw,13rem)] -translate-y-1/2 opacity-[0.16] lg:block"
       >
-        <BrandMark variant="vertical" tone="alpine" decorative className="w-full" />
+        <BrandMark variant="monogram" tone="alpine" decorative className="w-full" />
       </div>
 
       {/* Restrained Summit Lime vertical architectural bar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-[#D4F53C]"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-[var(--color-summit)]"
       />
 
       <div className="crisp-container relative z-10">
         <div className="max-w-3xl">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#D4F53C]">
-            {site.tagline}
-          </p>
-          <h2 className="crisp-h2 mt-3 text-[#F5F4ED]">{heading}</h2>
+          <h2 className="crisp-h2">{heading}</h2>
           <p className="crisp-body mt-4 max-w-[60ch] text-[#A8B9C4]">{body}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <CrispButton
               href={primaryHref}
               variant="primary"
@@ -55,7 +52,7 @@ export function FinalCtaBand({
             >
               {primaryLabel}
             </CrispButton>
-            <CrispButton href={secondaryHref} variant="dark-secondary" size="lg">
+            <CrispButton href={secondaryHref} variant="dark-ghost" size="lg">
               {secondaryLabel}
             </CrispButton>
           </div>

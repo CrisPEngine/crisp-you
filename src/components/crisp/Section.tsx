@@ -13,9 +13,9 @@ type SectionProps = {
 };
 
 const TONE_CLASSES: Record<SectionTone, string> = {
-  alpine: "bg-[#F5F4ED] text-[#172522]",
-  snow: "bg-[#FFFFFF] text-[#172522]",
-  mineral: "bg-[#172522] text-[#F5F4ED]",
+  alpine: "bg-[var(--color-alpine)] text-[var(--color-mineral)]",
+  snow: "bg-[var(--color-snow)] text-[var(--color-mineral)]",
+  mineral: "bg-[var(--color-mineral)] text-[var(--color-alpine)]",
 };
 
 export function Section({
@@ -33,8 +33,8 @@ export function Section({
       data-crisp-theme={tone === "mineral" ? "mineral" : undefined}
       className={cn(
         TONE_CLASSES[tone],
-        borderTop && (tone === "mineral" ? "border-t border-[#35483F]" : "border-t border-[#D9DED5]"),
-        compact ? "py-12 md:py-16" : "py-16 md:py-24",
+        borderTop && (tone === "mineral" ? "border-t border-[var(--color-dark-line)]" : "border-t border-[var(--color-line)]"),
+        compact ? "py-[var(--section-compact)]" : "py-[var(--section-space)]",
         className,
       )}
     >

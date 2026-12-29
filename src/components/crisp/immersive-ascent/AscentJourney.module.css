@@ -1,107 +1,143 @@
 .journey {
-  scroll-margin-top: 72px;
+  --stage-gap: 16px;
+  --stage-top: calc(var(--site-header-size) + var(--stage-gap));
+  --stage-height: clamp(19rem, 53svh, 33rem);
+  scroll-margin-top: var(--stage-top);
   background: var(--color-alpine);
-  color: var(--color-obsidian);
+  color: var(--color-mineral);
+  border-block: 1px solid var(--color-line);
+  padding-block: var(--section-compact);
 }
 
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: end;
-  gap: 1rem 3rem;
-  padding-block: clamp(2.8rem, 6vw, 5rem) clamp(1.6rem, 3vw, 2.65rem);
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-mineral);
 }
 
-.intro h2 { font-size: clamp(3.1rem, 6vw, 6.25rem); }
-.intro p { margin-top: .55rem; max-width: 42ch; }
-.exits { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; justify-content: end; }
+.intro p { margin-top: .4rem; max-width: 52ch; color: var(--color-muted); }
+.exits { display: flex; flex-wrap: wrap; gap: .25rem var(--space-4); align-items: center; }
 .exits a { min-height: 2.75rem; }
 
-.track { --viewport: calc(100svh - 72px); }
+.track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding-top: var(--space-5);
+}
+.track > :last-child { grid-area: 1 / 1; min-width: 0; }
+
 .stage {
   display: none;
-  grid-area: 1 / 1;
-  align-self: start;
   position: sticky;
-  top: 72px;
-  min-height: 0;
-  height: var(--viewport);
+  top: var(--stage-top);
+  height: var(--stage-height);
+  min-width: 0;
   overflow: clip;
   isolation: isolate;
   pointer-events: none;
-  background: var(--color-stone);
+  background: var(--color-alpine);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.6rem), calc(100% - 1.6rem) 100%, 0 100%);
 }
-.track[data-motion] .stage { display: block; }
-.shot, .far, .massif, .near, .route {
-  position: absolute;
-  inset: 0;
+
+.track[data-motion] .stage { display: block; visibility: hidden; }
+.track[data-scene-ready] .stage { visibility: visible; }
+
+.shot, .far, .massif, .near, .route { position: absolute; inset: 0; }
+.shot {
+  opacity: min(1, calc(var(--opacity, 0) * 25));
+  clip-path: polygon(0 0, calc(var(--reveal, 0) * 114% - 14%) 0, calc(var(--reveal, 0) * 114%) 100%, 0 100%);
+  overflow: clip;
+  contain: paint;
 }
-.shot { opacity: var(--opacity, 0); overflow: clip; contain: paint; }
-.far, .massif, .near { background: var(--shot) center / cover; }
-.far { transform: translateY(calc(var(--journey-depth, 0) * -.7%)) scale(1.06); }
+.far, .massif, .near { background: var(--shot) center var(--photo-focus, 50%) / cover; }
+.far { transform: translateY(calc(var(--journey-depth, 0) * -.82%)) scale(1.06); }
 .massif {
-  transform: translateY(calc(var(--journey-depth, 0) * .32%)) scale(1.025);
+  transform: translateY(calc(var(--journey-depth, 0) * .33%)) scale(1.04);
   clip-path: polygon(0 70%, 31% 48%, 63% 17%, 100% 25%, 100% 100%, 0 100%);
 }
 .near {
   clip-path: var(--edge);
-  transform: translateY(calc(var(--journey-depth, 0) * -.45%)) scale(1.035);
+  transform: translateY(calc(var(--journey-depth, 0) * -.45%)) scale(1.055);
 }
-.route { width: 100%; height: 100%; }
+.route { width: 100%; height: 100%; opacity: var(--route-opacity, 1); }
 .guide, .ink { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-.guide { stroke: var(--color-obsidian); stroke-width: 1.2px; stroke-dasharray: 3 7; opacity: .68; }
+.guide { stroke: var(--color-obsidian); stroke-width: 1px; stroke-dasharray: 3 7; opacity: .42; }
 .ink {
   stroke: var(--color-summit);
-  stroke-width: 2.5px;
+  stroke-width: 2px;
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--segment, 0));
 }
+
 .chapter {
-  position: relative;
-  isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: max(30rem, var(--viewport));
-  scroll-margin-top: 72px;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  scroll-margin-top: var(--stage-top);
 }
-.still { position: absolute; inset: 0; z-index: -1; background: var(--color-alpine); }
-.still img { width: 100%; height: 100%; object-fit: cover; }
-.track[data-scene-ready] .still { visibility: hidden; }
-.sceneCopy { display: grid; grid-template-columns: 1fr 1fr; padding-block: 2.25rem; }
-.chapter:nth-child(3) .copy,
-.chapter:last-child .copy { grid-column: 2; justify-self: end; }
-.copy {
-  width: min(100%, 29rem);
-  padding: clamp(1.25rem, 2.4vw, 2.45rem);
-  background: var(--color-alpine);
-  border-top: .3rem solid var(--color-summit);
+.chapter + .chapter { border-top: 1px solid var(--color-line); }
+
+.still {
+  display: block;
+  overflow: clip;
+  aspect-ratio: 16 / 9;
+  background: var(--color-snow);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - .8rem), calc(100% - .8rem) 100%, 0 100%);
 }
-.chapter:last-child .copy { border-top-color: var(--color-obsidian); }
+.still img { width: 100%; height: 100%; object-fit: cover; object-position: center var(--photo-focus, 50%); }
+.track[data-scene-ready] .still { display: none; }
+.copy { max-width: 36ch; }
 .place {
-  margin-bottom: .7rem;
-  font-size: .76rem;
-  font-weight: 700;
-  letter-spacing: .1em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font: 700 .82rem/1.2 var(--font-display);
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
-.copy h3 { margin-bottom: .72rem; font-size: clamp(2.05rem, 3.55vw, 3.85rem); line-height: .97; font-weight: 700; letter-spacing: -.045em; }
-.copy p { max-width: 37ch; }
-.artifact { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--color-obsidian); font-size: .87rem; }
-.mark { width: 2.75rem; margin-bottom: .7rem; }
+.place::before { content: ""; width: .52rem; height: .52rem; background: var(--color-mineral); transform: rotate(-45deg); }
+.chapter[data-ascent-current] .place::before,
+.chapter:last-child .place::before { background: var(--color-summit); border: 1px solid var(--color-mineral); }
+.copy h3 { margin-bottom: var(--space-2); font: 600 clamp(1.65rem, 2.65vw, 2.8rem)/1.03 var(--font-display); letter-spacing: -.038em; text-wrap: balance; }
+.copy > p:last-of-type { color: var(--color-muted); }
+.mark { width: 2.5rem; margin-bottom: var(--space-2); }
 
-@media (max-width: 820px) {
-  .intro { grid-template-columns: 1fr; }
-  .exits { justify-content: start; }
-  .chapter { min-height: max(36rem, var(--viewport)); align-items: end; }
-  .sceneCopy { grid-template-columns: 1fr; padding-block: 1.25rem; }
-  .chapter:nth-child(3) .copy,
-  .chapter:last-child .copy { grid-column: 1; justify-self: start; }
-  .copy { width: min(100%, 28rem); }
-  .route { inset: 0 0 auto; height: 72%; }
+@media (min-width: 821px) {
+  .track[data-motion] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(1.6rem, 4vw, 4.2rem);
+  }
+  .track[data-motion] .stage { grid-area: 1 / 2; }
+  .track:not([data-scene-ready]) .chapter { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+  .track[data-motion] .chapter { min-height: 13.5rem; }
+  .track[data-motion] .chapter:last-child { min-height: var(--stage-height); align-items: start; padding-top: var(--space-6); }
+  .track[data-motion]:not([data-scene-ready]) .chapter { grid-template-columns: 1fr; }
 }
 
-@media (prefers-reduced-motion: reduce), (max-height: 619px) {
-  .track[data-motion] .stage { display: none; }
-  .track[data-scene-ready] .still { visibility: visible; }
-  .chapter { min-height: 31rem; }
+@media (max-width: 820px) {
+  .journey { --stage-height: clamp(10rem, 27svh, 15.5rem); --stage-gap: 0px; }
+  .track[data-motion] .stage { grid-area: 1 / 1; z-index: 2; }
+  .track[data-scene-ready] > :last-child { padding-top: calc(var(--stage-height) + var(--space-2)); }
+  .track[data-scene-ready] .chapter {
+    min-height: 11.25rem;
+    padding-block: var(--space-4) var(--space-5);
+    scroll-margin-top: calc(var(--stage-top) + var(--stage-height));
+  }
+  .track[data-scene-ready] .chapter:last-child { min-height: 15rem; }
+  .chapter { gap: var(--space-3); }
+  .copy { max-width: 44ch; }
+  .still { aspect-ratio: 2 / 1; }
+}
+
+@media (max-width: 365px) {
+  .intro { gap: var(--space-2); }
+  .exits { gap: .1rem var(--space-3); }
 }

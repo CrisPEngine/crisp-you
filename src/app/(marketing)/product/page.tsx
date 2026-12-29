@@ -26,7 +26,7 @@ export default async function ProductPage() {
   if (document) return <ManagedPage document={document} label="Product" />;
   return (
     <>
-      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="From what your brand knows to what your team makes." body="The CRISP editorial pilot combines brand context, research and human review in one workflow, with controlled draft delivery to a supported CMS." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See the proof", href: "/#proof" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="From brand knowledge to approved drafts." body="The CRISP editorial pilot combines brand context, research and human review in one workflow, with controlled draft delivery to a supported CMS." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} />
       <Section tone="snow">
         <div className="grid gap-9 md:grid-cols-[.8fr_1.2fr] md:gap-16">
           <h2 className="crisp-h2">Three jobs the pilot brings together.</h2>

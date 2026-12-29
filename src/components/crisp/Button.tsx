@@ -25,15 +25,15 @@ type CrispButtonProps = {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   // Mineral text on Summit Lime: 12.78:1 WCAG AAA
   primary:
-    "bg-[#D4F53C] text-[#172522] border border-[#D4F53C] hover:bg-[#c5e62f] hover:border-[#c5e62f] focus-visible:outline-[#172522]",
+    "bg-[var(--color-summit)] text-[var(--color-mineral)] border border-[var(--color-summit)] hover:brightness-95 active:brightness-90 focus-visible:outline-[var(--color-focus)]",
   // Mineral on Alpine light surface
   secondary:
-    "bg-transparent text-[#172522] border border-[#172522] hover:bg-[#172522] hover:text-[#F5F4ED] focus-visible:outline-[#172522]",
+    "bg-transparent text-[var(--color-mineral)] border border-[var(--color-mineral)] hover:bg-[var(--color-mineral)] hover:text-[var(--color-alpine)] focus-visible:outline-[var(--color-focus)]",
   // Alpine on Mineral dark surface
   "dark-secondary":
     "bg-transparent text-[#F5F4ED] border border-[#A8B9C4]/50 hover:border-[#F5F4ED] hover:bg-[#F5F4ED]/10 focus-visible:outline-[#D4F53C]",
   ghost:
-    "bg-transparent text-[#172522] underline-offset-4 hover:underline focus-visible:outline-[#172522]",
+    "bg-transparent text-[var(--color-mineral)] underline-offset-4 hover:underline focus-visible:outline-[var(--color-focus)]",
   "dark-ghost":
     "bg-transparent text-[#F5F4ED] underline-offset-4 hover:underline focus-visible:outline-[#D4F53C]",
 };
@@ -58,7 +58,7 @@ export function CrispButton({
   "aria-busy": ariaBusy,
 }: CrispButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 rounded-[4px] font-display font-semibold tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-display font-semibold tracking-[-0.01em] transition duration-[var(--motion-fast)] ease-[var(--ease-crisp)] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none",
     VARIANT_CLASSES[variant],
     variant === "ghost" || variant === "dark-ghost" ? "min-h-11 px-2 py-2 text-[15px]" : SIZE_CLASSES[size],
     className,

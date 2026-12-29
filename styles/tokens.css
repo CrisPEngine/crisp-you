@@ -19,7 +19,7 @@
   --color-focus: var(--color-mineral);
   --font-display: "Instrument Sans", Arial, sans-serif;
   --font-body: "Inter", Arial, sans-serif;
-  --font-size-hero: clamp(2.875rem, 5.3vw, 4.75rem);
+  --font-size-hero: clamp(2.45rem, 5.2vw, 4.75rem);
   --line-height-hero: 1.055;
   --font-size-h2: clamp(2rem, 3.35vw, 3rem);
   --line-height-h2: 1.085;
@@ -40,9 +40,12 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
-  --container-max: 1280px;
+  --container-max: 1320px;
+  --section-space: clamp(3rem, 6vw, 6rem);
+  --section-compact: clamp(2.25rem, 4vw, 3.85rem);
+  --site-header-size: 64px;
   --grid-gap: 24px;
-  --page-gutter: clamp(20px, 3vw, 48px);
+  --page-gutter: clamp(18px, 3.5vw, 48px);
   --radius-control: 4px;
   --radius-panel: 2px;
   --motion-fast: 150ms;

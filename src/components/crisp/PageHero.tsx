@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrandMark } from "./BrandMark";
 import { CrispButton } from "./Button";
 import { StatusTag, type ClaimStatus } from "./StatusTag";
 import type { AnalyticsEvent } from "@/lib/analytics";
@@ -34,14 +33,13 @@ export function PageHero({
       data-crisp-theme={isDark ? "mineral" : undefined}
       className={
         isDark
-          ? "crisp-page-hero border-b border-[#35483F] bg-[#172522] py-14 text-[#F5F4ED] md:py-20"
-          : "crisp-page-hero border-b border-[#D9DED5] bg-[#F5F4ED] py-14 text-[#172522] md:py-20"
+          ? "crisp-page-hero border-b border-[#35483F] bg-[#172522] py-[var(--section-compact)] text-[#F5F4ED]"
+          : "crisp-page-hero border-b border-[#D9DED5] bg-[#F5F4ED] py-[var(--section-compact)] text-[#172522]"
       }
     >
-      <BrandMark variant="monogram" tone={isDark ? "alpine" : "mineral"} decorative className="crisp-page-mark" />
       <div className="crisp-container relative">
         {breadcrumbs && breadcrumbs.length > 0 ? (
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="flex flex-wrap items-center gap-2 text-xs">
               {breadcrumbs.map((crumb, index) => (
                 <li key={crumb.label} className="flex items-center gap-2">
@@ -102,8 +100,8 @@ export function PageHero({
           <h1
             className={
               isDark
-                ? "crisp-h1 text-[#F5F4ED]"
-                : "crisp-h1 text-[#172522]"
+                ? "crisp-h1 max-w-[23ch] text-balance text-[#F5F4ED]"
+                : "crisp-h1 max-w-[23ch] text-balance text-[#172522]"
             }
           >
             {heading}
@@ -112,20 +110,20 @@ export function PageHero({
           <p
             className={
               isDark
-                ? "crisp-body mt-5 max-w-[64ch] text-[#A8B9C4]"
-                : "crisp-body mt-5 max-w-[64ch] text-[#52655C]"
+                ? "crisp-body mt-4 max-w-[60ch] text-[#A8B9C4]"
+                : "crisp-body mt-4 max-w-[60ch] text-[#52655C]"
             }
           >
             {body}
           </p>
 
           {primaryCta || secondaryCta ? (
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               {primaryCta ? (
                 <CrispButton
                   href={primaryCta.href}
                   variant="primary"
-                  size="lg"
+                  size="md"
                   event={primaryCta.event}
                 >
                   {primaryCta.label}
@@ -135,7 +133,7 @@ export function PageHero({
                 <CrispButton
                   href={secondaryCta.href}
                   variant={isDark ? "dark-secondary" : "secondary"}
-                  size="lg"
+                  size="md"
                 >
                   {secondaryCta.label}
                 </CrispButton>

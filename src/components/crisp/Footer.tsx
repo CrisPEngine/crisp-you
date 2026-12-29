@@ -58,7 +58,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
       data-crisp-theme="mineral"
       className="border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
     >
-      <div className="crisp-container py-16">
+      <div className="crisp-container py-[var(--section-compact)]">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
@@ -93,7 +93,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
           </div>
 
           {/* Navigation columns */}
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-7 lg:col-span-8 lg:grid-cols-4">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
                 <h2 className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#D4F53C]">

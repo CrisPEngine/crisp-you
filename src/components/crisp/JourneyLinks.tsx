@@ -18,7 +18,7 @@ export function JourneyLinks({ page, routes }: { page: string; routes: readonly 
             const { href, label, event } = evaluationLinks[route];
             return (
               <li key={route}>
-                <CrispButton href={href} variant="secondary" event={event} eventProps={{ page, location: "evaluation_links" }}>
+                <CrispButton href={href} variant="ghost" className="-ml-2" event={event} eventProps={{ page, location: "evaluation_links" }}>
                   {label} <span aria-hidden="true">↗</span>
                 </CrispButton>
               </li>

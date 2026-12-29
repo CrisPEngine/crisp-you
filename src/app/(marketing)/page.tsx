@@ -2,7 +2,7 @@ import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { faqPageSchema, organizationSchema, softwareApplicationSchema, websiteSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { CommercialHero, ProductShowcase } from "@/components/crisp/CommercialHomepage";
+import { CommercialHero } from "@/components/crisp/CommercialHomepage";
 import { AscentJourney } from "@/components/crisp/immersive-ascent/AscentJourney";
 import { CrispButton } from "@/components/crisp/Button";
 import { BrandProofComparison } from "@/components/crisp/BrandProofComparison";
@@ -52,17 +52,15 @@ export default function HomePage() {
       <CommercialHero />
       <ProductMedia slot="intro" />
       <WorkflowWalkthrough page="/" />
-      <AscentJourney />
       <BrandProofComparison />
-      <ProductShowcase />
+      <AscentJourney />
       <ControlledHandoff />
-      <Section tone="alpine">
-        <div className="grid gap-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+      <Section id="solutions" tone="alpine" borderTop>
+        <div className="grid gap-6">
           <div>
-            <h2 className="crisp-h2 max-w-[15ch]">Where CRISP fits.</h2>
-            <p className="crisp-body mt-5 max-w-[40ch] text-[var(--color-muted)]">Editorial work is the first CRISP workflow. Our broader direction is to connect the knowledge teams rely on with the work they do and the tools they already use.</p>
+            <h2 className="crisp-h2">Where CRISP fits.</h2>
           </div>
-          <ul className="crisp-editorial-list">
+          <ul className="crisp-editorial-list md:grid md:grid-cols-2 md:gap-x-12">
             {audiences.map(([who, detail, href]) => (
               <li key={href}>
                 <Link href={href} className="crisp-editorial-link">
@@ -74,17 +72,17 @@ export default function HomePage() {
           </ul>
         </div>
       </Section>
-      <Section tone="mineral" compact>
-        <div className="grid items-end gap-5 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
+      <Section id="governance" tone="snow" borderTop compact>
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <h2 className="crisp-h2">Your team decides what goes live.</h2>
-            <p className="crisp-body mt-4 max-w-[49ch] text-[#BBC8CB]">An editor reviews the draft before handoff. In the Payload pilot, that revision arrives as a draft. Publication stays with an authorised editor in your CMS.</p>
+            <p className="crisp-body mt-3 max-w-[54ch] text-[var(--color-muted)]">An editor approves the revision. Payload receives it as a draft in the pilot, and an authorised editor decides when to publish.</p>
           </div>
-          <CrispButton href="/trust" variant="dark-secondary" className="justify-self-start">Explore controls and governance <span aria-hidden="true">↗</span></CrispButton>
+          <Link href="/trust" className="crisp-arrow-link">Explore controls and governance <span aria-hidden="true">↗</span></Link>
         </div>
       </Section>
-      <Section tone="alpine" borderTop compact>
-        <div className="grid gap-7 lg:grid-cols-[.65fr_1.35fr] lg:gap-16">
+      <Section id="featured-insights" tone="alpine" borderTop compact>
+        <div className="grid gap-5 md:grid-cols-[.7fr_1.3fr] md:gap-12">
           <div>
             <h2 className="crisp-h2">Insights.</h2>
             <Link href="/blog" className="crisp-arrow-link mt-4">Browse all insights <span aria-hidden="true">↗</span></Link>
@@ -93,7 +91,7 @@ export default function HomePage() {
             {featuredInsights.map((post) => (
               <li key={post.slug}>
                 <Link href={`/blog/${post.slug}`} className="crisp-editorial-link">
-                  <span><strong>{post.title}</strong><span>{post.excerpt}</span></span>
+                  <span><strong>{post.title}</strong></span>
                   <span aria-hidden="true">↗</span>
                 </Link>
               </li>
@@ -111,7 +109,7 @@ export default function HomePage() {
           <FaqAccordion items={faq} />
         </div>
       </Section>
-      <FinalCtaBand heading="Bring your own brief." body="Tell us what your team needs to produce, who reviews it and where it goes. We’ll discuss where the CRISP pilot fits." secondaryLabel="Explore the product" />
+      <FinalCtaBand heading="Bring your own brief." body="Tell us what your team needs to produce, who reviews it and where it goes. We’ll discuss where the CRISP pilot fits." secondaryLabel="Revisit the demo" secondaryHref="/demo" />
     </>
   );
 }
