@@ -8,7 +8,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "LinkedIn drafts",
     seoTitle: "LinkedIn Drafts That Support Your Articles | CRISP",
-    description: "Prepare LinkedIn posts from work your team has already researched and approved, then publish them yourself.",
+    description: "Prepare LinkedIn posts from work your team has already researched and approved, then approve one exact version. Direct publishing is in final checks.",
     headline: "Give your LinkedIn posts something to say",
     heroCopy: "The best posts come from work you’ve already done. CRISP drafts a supporting post alongside each article, using the same research and the same rules.",
     sections: [
@@ -18,7 +18,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
         steps: [
           { title: "Do the thinking once", body: "The article settles the facts, the point of view and what you won’t claim." },
           { title: "Pull out one useful point", body: "The social draft makes a single point well. It doesn’t squeeze in the whole article." },
-          { title: "Post it yourself", body: "Edit it, add your own aside and publish from LinkedIn or the tool you already use." },
+          { title: "Post it yourself", body: "Edit it, add your own aside and publish from LinkedIn. Direct publishing from CRISP is in final checks." },
         ],
       },
       {
@@ -46,7 +46,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can CRISP publish to LinkedIn?", answer: "No. The pilot covers preparation and review. You publish approved posts from LinkedIn or your existing tools." },
+      { question: "Can CRISP publish to LinkedIn?", answer: "Not as an available feature yet. Direct publishing is built, and we’re repeating the live delivery test before we offer it. Until then, you publish approved posts from LinkedIn or your existing tools." },
       { question: "How often should we post?", answer: "As often as you have something useful to say. A steady pace you can keep is better than a busy fortnight followed by silence." },
     ],
     relatedLinks: [
@@ -98,12 +98,12 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Does CRISP make images?", answer: "Images aren’t part of the standard pilot. If visual direction matters to your work, tell us when you request access and we’ll confirm what’s in scope." },
+      { question: "Does CRISP make images?", answer: "Tell us what you need. If visual direction matters to your work, tell us when you request access and we’ll confirm what’s in scope." },
     ],
     relatedLinks: [
       { label: "Explore the product", href: "/product" },
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
-      { label: "What pilot access includes", href: "/pricing" },
+      { label: "See access & plans", href: "/pricing" },
     ],
   },
 ];

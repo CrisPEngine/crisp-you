@@ -39,7 +39,7 @@ export function LightGraphicAlpine() {
           <div className={styles.lightMessage}>
             <p className={styles.signature}>{site.tagline}</p>
             <h1><span>Put brand</span> <span>intelligence</span> <span>to work.</span></h1>
-            <p className={styles.lede}>CRISP brings what your brand knows into the work you publish. The editorial pilot connects research, brand-led drafts and human review in one workflow.</p>
+            <p className={styles.lede}>CRISP brings what your brand knows into the work you publish. The editorial workflow connects research, brand-led drafts and human review in one workflow.</p>
             <HeroActions direction="light" />
           </div>
           <div className={styles.alpineFigure}>
@@ -51,7 +51,7 @@ export function LightGraphicAlpine() {
               />
             </div>
             <figure className={styles.alpineEvidence}>
-              <figcaption><span>From brief to draft</span><span>Illustrative pilot workflow</span></figcaption>
+              <figcaption><span>From brief to draft</span><span>Illustrative workflow</span></figcaption>
               <div className={styles.contextSlip}>
                 <span>Brand brief</span>
                 <p>Plainspoken. Practical. One clear owner.</p>
@@ -79,11 +79,11 @@ export function PrecisionEditorial() {
           <div className={styles.precisionMessage}>
             <p className={styles.signature}>{site.tagline}</p>
             <h1><span>From brand knowledge</span> <span>to coordinated work.</span></h1>
-            <p className={styles.lede}>Start with the editorial pilot. Give researchers, writers and reviewers a shared brand brief and bring a reviewed draft to your publishing team.</p>
+            <p className={styles.lede}>Start with the editorial workflow. Give researchers, writers and reviewers a shared brand brief and bring a reviewed draft to your publishing team.</p>
             <HeroActions direction="precision" />
           </div>
           <figure className={styles.workbench}>
-            <figcaption><span>The editorial workbench</span><span>Illustrative pilot workflow</span></figcaption>
+            <figcaption><span>The editorial workbench</span><span>Illustrative workflow</span></figcaption>
             <div className={styles.workbenchInner}>
               <div className={styles.workbenchContext}>
                 <p className={styles.artLabel}>Brand brief</p>

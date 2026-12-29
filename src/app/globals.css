@@ -504,7 +504,41 @@
 .crisp-safeguards p:nth-of-type(2) { padding-left: 1rem; border-left: 4px solid var(--color-summit); }
 @media (min-width: 900px) { .crisp-safeguards > li { grid-template-columns: .9fr 1fr 1.35fr; } }
 
-/* Pilot starting points */
+/* Access & plans: forthcoming plans, outlined so they never look like something on sale. */
+.crisp-plans { display: grid; gap: var(--space-4); }
+.crisp-plans > div { padding: var(--space-5); border: 1px dashed var(--color-muted); }
+.crisp-plans dt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; font: 700 clamp(1.9rem, 3.2vw, 2.8rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.crisp-plans dt span { font: 600 .9rem/1.4 var(--font-display); letter-spacing: 0; color: var(--color-muted); }
+.crisp-plans dd { margin-top: var(--space-4); color: var(--color-muted); max-width: 44ch; }
+.crisp-plans dd strong { display: block; margin-bottom: .4rem; font: 600 1.15rem/1.35 var(--font-display); color: var(--color-mineral); }
+@media (min-width: 900px) { .crisp-plans { grid-template-columns: repeat(3, 1fr); } .crisp-plans > div { padding: var(--space-6); } }
+
+/* Two ways to bring AI, side by side. */
+.crisp-funding { display: grid; gap: 2px; margin-top: var(--space-6); }
+.crisp-funding > div { display: grid; align-content: start; justify-items: start; gap: var(--space-3); padding: var(--space-5); background: var(--color-snow); }
+.crisp-funding > div:first-child { background: var(--color-mineral); color: var(--color-alpine); }
+.crisp-funding h3 { font: 700 clamp(1.5rem, 2.3vw, 2.05rem)/1.08 var(--font-display); letter-spacing: var(--tracking-section); text-wrap: balance; }
+.crisp-funding dl { width: 100%; }
+.crisp-funding dl > div { padding-block: .7rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.crisp-funding dt { font: 600 .95rem/1.4 var(--font-display); color: var(--color-muted); }
+.crisp-funding > div:first-child dt { color: var(--color-glacier); }
+@media (min-width: 900px) { .crisp-funding { grid-template-columns: 1.2fr 1fr 1fr; } .crisp-funding > div { padding: var(--space-6); } }
+
+/* Request form: sending, problem and receipt. */
+.crisp-request :is(input, textarea) { transition: opacity var(--motion-standard) var(--ease-crisp), border-color var(--motion-fast) var(--ease-crisp), box-shadow var(--motion-fast) var(--ease-crisp); }
+.crisp-request[data-sending] :is(input, textarea) { opacity: .7; }
+.crisp-request-problem { margin-top: 1.25rem; padding: 1rem 1.15rem 1rem 1.25rem; border: 1px solid var(--color-mineral); border-left-width: 6px; background: var(--color-alpine); font-size: .95rem; line-height: 1.55; }
+.crisp-request-problem a { display: inline-flex; align-items: center; min-height: 44px; font: 600 1rem/1.3 var(--font-display); text-decoration: underline; text-underline-offset: .28em; }
+.crisp-receipt-mark { display: grid; place-items: center; width: 4.5rem; height: 3.25rem; margin-bottom: 1.4rem; background: var(--color-summit); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%); }
+.crisp-receipt-mark svg { width: 1.9rem; fill: none; stroke: var(--color-mineral); stroke-width: 3.4; stroke-dasharray: 26; animation: crisp-tick 380ms var(--ease-glide) 120ms both; }
+@keyframes crisp-tick { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .crisp-receipt-mark svg { animation: none; } }
+.crisp-receipt dl { margin-top: 1.5rem; }
+.crisp-receipt dl > div { padding-block: .8rem; border-top: 1px solid var(--color-line); }
+.crisp-receipt dt { font: 600 1rem/1.4 var(--font-display); }
+.crisp-receipt dd { max-width: 52ch; color: var(--color-muted); font-size: .95rem; line-height: 1.55; }
+
+/* Starting points */
 .crisp-start { display: grid; gap: 2px; margin-top: 1.5rem; }
 .crisp-start > div { padding: var(--space-5); background: var(--color-alpine); }
 .crisp-start h3 { font: 600 1rem/1.3 var(--font-display); color: var(--color-muted); }

@@ -44,7 +44,7 @@ export const comparePages: readonly ComparePageContent[] = [
     relatedLinks: [
       { label: "AI generator vs content system", href: "/blog/ai-content-generator-vs-content-system" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
   {

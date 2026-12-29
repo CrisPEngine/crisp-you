@@ -21,7 +21,7 @@ export function ProductMedia({ slot }: { slot: MediaSlot }) {
       <figure className="max-w-4xl">
         <figcaption className="mb-4">
           <h2 className="crisp-h2">{recording.title}</h2>
-          <p className="mt-2 text-sm">Recorded in the CRISP pilot · Release {recording.release}</p>
+          <p className="mt-2 text-sm">Recorded in CRISP · Release {recording.release}</p>
         </figcaption>
         <video controls playsInline preload="none" poster={recording.poster} className="aspect-video w-full bg-[var(--color-obsidian)]" aria-label={recording.title}>
           <source src={recording.src} type="video/mp4" />

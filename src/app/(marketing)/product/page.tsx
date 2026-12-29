@@ -7,13 +7,15 @@ import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { StatusTag } from "@/components/crisp/StatusTag";
+import { CrispButton } from "@/components/crisp/Button";
 import { Disclosure } from "@/components/crisp/Disclosure";
 import { Rail } from "@/components/crisp/Rail";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import type { ShotId } from "@/content/northline";
+import { modules, planned } from "@/content/roadmap";
 import { site } from "@/config/site";
 
-const staticMetadata = createMetadata({ title: "Product | CRISP", description: "How the CRISP platform fits together: Brand Brain, the Idea Engine, research and content, editorial review, the Inbox and connections to the tools you use.", path: "/product" });
+const staticMetadata = createMetadata({ title: "Product | CRISP", description: "One intelligence layer between your tools, your AI and your marketing: Brand Brain, opportunities, campaign planning, review, the Inbox and connections.", path: "/product" });
 
 type Chapter = {
   id: string; name: string; from: string; gives: string;
@@ -43,13 +45,13 @@ const chapters: readonly Chapter[] = [
     link: ["Follow this decision in the demo", "/demo#discover"],
   },
   {
-    id: "content", name: "Research and content", shot: "article",
-    from: "An opportunity you chose and sources you accepted", gives: "An article, its search details and a social draft",
-    problem: "The research, the draft, the search listing and the social post are usually four separate jobs.",
-    answer: "CRISP gathers research for the opportunity you chose and shows you the sources. Once you’ve accepted them, it prepares the article with its search title, description and a supporting post. They share the same facts, so they don’t contradict one another.",
-    decisions: ["Which sources are good enough to rely on", "What needs your own expertise added", "Whether the angle is right before time goes into wording"],
-    example: "Northline’s guide needed to say how long a kitchen takes. No reliable source was found, so the claim was left out and the team was told.",
-    limits: "Social posts are drafts for you to publish yourself. Images aren’t part of the standard pilot.",
+    id: "content", name: "Planning and content", shot: "article",
+    from: "An opportunity you chose and sources you accepted", gives: "A plan, and each piece of it prepared for review",
+    problem: "A good idea usually turns into five jobs, done by different people from different briefs.",
+    answer: "CRISP turns the opportunity you chose into a plan of related work with one goal behind it. It gathers research and shows you the sources. Then it prepares each piece, from a clearer page to an article or a post. They share the same facts, so they don’t contradict one another.",
+    decisions: ["What belongs in the plan, and what can wait", "Which sources are good enough to rely on", "What needs your own expertise added", "Whether the angle is right before time goes into wording"],
+    example: "Northline’s plan has three parts: a budget guide, a clearer kitchen page that links to it and a Facebook post. All three follow the same rule about prices. A claim about timescales had no reliable source, so it was left out everywhere.",
+    limits: "It prepares the work. It doesn’t replace your designer or photographer, and it won’t invent a fact to fill a gap.",
     link: ["See the work take shape", "/demo#execute"],
   },
   {
@@ -74,24 +76,17 @@ const chapters: readonly Chapter[] = [
   },
   {
     id: "connections", name: "Connections", shot: "delivery",
-    from: "An approved revision and a destination you authorised", gives: "A draft in your CMS and a record of its arrival",
-    problem: "Work that’s approved in one place still has to be moved, checked and tracked in another.",
-    answer: "CRISP sends the approved revision to an authorised CMS as a draft and waits for the CMS to confirm it. A permission-scoped MCP connection lets an approved assistant work with your CRISP workspace too.",
-    decisions: ["Which destinations CRISP may use", "What a connected assistant is allowed to see and do", "When a draft goes live"],
-    example: "Northline authorises its Payload CMS. The approved guide arrives there as a draft, the CMS confirms it, and the editor decides when to publish.",
-    limits: "Payload CMS and MCP are in the pilot. WordPress and Webflow are planned. CRISP doesn’t publish to your live site.",
+    from: "Your tools, your AI assistant and the permissions you grant", gives: "Work where it belongs, and a record of its arrival",
+    problem: "Your tools and your AI each know a little. None of them knows what the others are doing.",
+    answer: "Connect a supported assistant, such as Claude or ChatGPT, and it can work with Brand Brain and your opportunities within the permissions you grant. Connect an eligible Facebook Page or Instagram account, and approved posts can be published there. CRISP records what each system confirms.",
+    decisions: ["Which accounts and destinations CRISP may use", "What a connected assistant is allowed to see and do", "When website work goes live"],
+    example: "Northline’s owner asks their AI assistant what needs deciding this week. It reads the answer from CRISP: the budget guide is ready for approval, and the post that supports it is ready to follow.",
+    limits: "LinkedIn publishing and Payload CMS drafts are in final checks. WordPress is planned. CRISP doesn’t publish to your live website.",
     link: ["See what connects today", "/integrations"],
   },
 ];
 
-const planned = [
-  ["Reviews and reputation", "Notice what customers praise or question, and use it when choosing what to say next."],
-  ["Competitive monitoring", "Follow changes in your market continuously. Today’s research looks at competitors when an opportunity needs it."],
-  ["Search and AI discovery", "See how you appear in search results and in AI answers, and where an improvement would matter."],
-  ["Performance insight", "Bring results back to the opportunity that prompted the work, so the next decision is better informed."],
-  ["Growth intelligence", "Look across services, customers and results to suggest where to concentrate."],
-  ["Campaign coordination", "Plan several related pieces around one goal, with the same reasons and approvals."],
-] as const;
+const next = [...modules.map(({ id, name, outcome, status }) => ({ id, name, outcome, status })), ...planned.filter(({ id }) => ["insights", "competitors", "scheduled", "wordpress"].includes(id))];
 
 export async function generateMetadata() {
   const document = await getPublishedPage("/product");
@@ -103,7 +98,7 @@ export default async function ProductPage() {
   if (document) return <ManagedPage document={document} label="Product" />;
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="One platform, from business knowledge to finished work." body="CRISP is the intelligence and orchestration layer for your marketing. Six parts share one understanding of your business, so what you learn in one place is used in the next." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="One intelligence layer for the tools and AI you already use." body="Keep your technology. Keep your AI. CRISP sits between them with one understanding of your business, finds what’s worth doing and coordinates it through to a result you can check." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
       <Section tone="snow">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">How it fits together.</h2>
@@ -140,15 +135,16 @@ export default async function ProductPage() {
       </div>
       <Section tone="mineral" id="status">
         <div className="crisp-split-head">
-          <h2 className="crisp-h2">What’s next for the platform.</h2>
-          <p className="crisp-body text-[var(--color-glacier)]">All six parts above are in the pilot. The areas below are where CRISP is heading. They’re planned, they aren’t available, and we won’t put dates on them until they’ve been tested.</p>
+          <h2 className="crisp-h2">What’s next.</h2>
+          <p className="crisp-body text-[var(--color-glacier)]">New capabilities are released regularly. The ones below are planned and aren’t available yet. The roadmap shows everything, including what’s in final checks.</p>
         </div>
         <dl className="crisp-direction mt-9">
-          {planned.map(([title, detail]) => <div key={title}><dt>{title}<StatusTag status="Planned" surface="dark" /></dt><dd>{detail}</dd></div>)}
+          {next.map(({ id, name, outcome, status }) => <div key={id}><dt>{name}<StatusTag status={status} surface="dark" /></dt><dd>{outcome}</dd></div>)}
         </dl>
+        <CrispButton href="/roadmap" variant="dark-secondary" className="mt-8">See the full roadmap</CrispButton>
       </Section>
-      <JourneyLinks page="/product" routes={["demo", "integrations", "pricing"]} />
-      <FinalCtaBand heading="See where CRISP would start." body="Tell us what your business sells and what you want more of. We’ll reply by email about whether the pilot fits." />
+      <JourneyLinks page="/product" routes={["demo", "integrations", "roadmap", "pricing"]} />
+      <FinalCtaBand heading="See where CRISP would start." body="Tell us what your business sells and what you want more of. We’ll reply by email about what to do first." />
     </>
   );
 }

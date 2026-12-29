@@ -26,7 +26,7 @@ export function websiteSchema() {
     name: site.name,
     url: site.url,
     description:
-      "CRISP is a marketing intelligence and orchestration platform. It learns a business, finds the opportunities worth pursuing and coordinates the work, with people in control.",
+      "Your technology. Your AI. One intelligence layer. CRISP connects the tools and AI assistants a business already uses to what the business knows, then coordinates its marketing from opportunity to verified result.",
     publisher: {
       "@type": "Organization",
       name: site.creator,
@@ -43,7 +43,7 @@ export function softwareApplicationSchema() {
     operatingSystem: "Web",
     url: site.url,
     description:
-      "Marketing intelligence and orchestration platform in pilot. Connects business knowledge, opportunity discovery, research, content, human approval and CMS draft delivery.",
+      "The intelligence layer between a business’s existing technology, its AI assistants and its marketing. Holds business knowledge, finds opportunities, plans campaigns, coordinates research and editorial work, and records approvals and delivery.",
   };
 }
 

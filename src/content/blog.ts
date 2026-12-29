@@ -68,7 +68,7 @@ const coreBlogPosts: BlogPost[] = [
       { type: "paragraph", text: "Plan for the month when a project overruns, because it’s coming. One useful piece that gets finished is worth more than a schedule of eight you feel guilty about." },
       { type: "try", text: "Look at your last ten customer emails. Copy out every question you answered. If two are the same, you’ve found your next article." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "CRISP keeps the page of facts in Brand Brain, compares it with what your website already covers and recommends the next piece of work with its reasons. It prepares the research and the draft. You decide, correct and approve. It’s available by pilot access." },
+      { type: "paragraph", text: "CRISP keeps the page of facts in Brand Brain, compares it with what your website already covers and recommends the next piece of work with its reasons. It prepares the research and the draft. You decide, correct and approve. An AI assistant you connect can work from the same page of facts." },
       { type: "faq", items: [
         { question: "How often should a founder publish?", answer: "As often as you can say something useful and check it properly. Set the pace by your review time. That’s nearly always the real limit." },
         { question: "Can I hand all of it to someone else?", answer: "You can hand over the research, the drafting and the admin. The point of view and the final yes should stay with you." },
@@ -152,7 +152,7 @@ const coreBlogPosts: BlogPost[] = [
       { type: "paragraph", text: "Choose a number you could manage in a week with two deadlines and a sick child. You can always do more. What people notice is the silence after a busy patch." },
       { type: "try", text: "Write down three things you explained to someone this week. Don’t improve them. That’s next week’s material." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "When CRISP prepares an article, it drafts a supporting social post from the same approved research. You edit it, add the part only you could know and publish it yourself. CRISP doesn’t post to LinkedIn." },
+      { type: "paragraph", text: "When CRISP prepares an article, it drafts a supporting social post from the same approved research. You edit it, add the part only you could know and post it. Publishing to LinkedIn directly from CRISP is in final checks." },
       { type: "faq", items: [
         { question: "Do I need to post every day?", answer: "No. Post when you have something useful to say, at a pace you can keep. Most people would do better with fewer posts and more thought." },
         { question: "Should I use AI to write my posts?", answer: "It can help with structure and a first draft. Give it something real to work from, and take out anything you wouldn’t say out loud." },

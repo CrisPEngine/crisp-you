@@ -58,10 +58,10 @@ export function ImmersiveAscent() {
           <div className={styles.contextCopy}>
             <ChapterLabel index={1} />
             <h2 id="understand-title">Start with what your brand knows.</h2>
-            <p>When the brief lives in one place and the voice in another, every prompt starts from scratch. CRISP’s Brand Brain pilot brings that context into the work.</p>
+            <p>When the brief lives in one place and the voice in another, every prompt starts from scratch. CRISP’s Brand Brain brings that context into the work.</p>
           </div>
           <figure className={styles.fieldNote}>
-            <figcaption><span>Brand Brain</span><span>Illustrative pilot brief</span></figcaption>
+            <figcaption><span>Brand Brain</span><span>Illustrative brief</span></figcaption>
             <h3>Improve project handovers.</h3>
             <dl>
               <div><dt>Audience</dt><dd>Operations teams</dd></div>
@@ -84,7 +84,7 @@ export function ImmersiveAscent() {
             <p>A research question carries the brief into a draft. An editor refines the wording and reviews that revision before handoff.</p>
           </div>
           <figure className={styles.manuscript}>
-            <figcaption><span>Editorial workflow</span><span>Illustrative pilot draft</span></figcaption>
+            <figcaption><span>Editorial workflow</span><span>Illustrative draft</span></figcaption>
             <p className={styles.research}><strong>Research prompt</strong> What must the incoming owner know?</p>
             <div className={styles.draft}>
               <h3>A useful project handover</h3>
@@ -100,10 +100,10 @@ export function ImmersiveAscent() {
           <div className={styles.connectCopy}>
             <ChapterLabel index={3} />
             <h2 id="connect-title">Work with the stack you have.</h2>
-            <p>Carry business knowledge through an AI-assisted draft and human review. In the Payload pilot, the reviewed revision arrives in the CMS as a draft.</p>
+            <p>Carry business knowledge through an AI-assisted draft and human review. In the Payload workflow, the reviewed revision arrives in the CMS as a draft.</p>
           </div>
           <figure className={styles.handoff}>
-            <figcaption>Illustrative Payload pilot handoff</figcaption>
+            <figcaption>Illustrative CMS handover</figcaption>
             <ol>
               <li><strong>Brand brief</strong><span>Context for the draft</span></li>
               <li><strong>Human review</strong><span>Approval of this revision</span></li>
@@ -121,7 +121,7 @@ export function ImmersiveAscent() {
             <BrandMark variant="monogram" tone="obsidian" decorative className={styles.summitMark} />
             <ChapterLabel index={4} />
             <h2 id="summit-title">Reach further.</h2>
-            <p>Bring the knowledge your business already has into the work your team does next. Start with the CRISP editorial pilot.</p>
+            <p>Bring the knowledge your business already has into the work your team does next. Start with the CRISP editorial workflow.</p>
             <div className={styles.actions}>
               <Access location="summit" />
               <Link href="/product" className={styles.secondary}>Explore the product <span aria-hidden="true">↗</span></Link>

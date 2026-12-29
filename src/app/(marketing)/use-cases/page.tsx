@@ -11,7 +11,7 @@ import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Solutions & Use Cases | CRISP",
-  description: "The marketing problems CRISP is built for: the wrong enquiries, an out-of-date website, expertise nobody sees, too many requests and slow approvals.",
+  description: "The marketing problems CRISP is built for: the wrong enquiries, an out-of-date website, AI that doesn’t know the business, too many requests and expertise nobody sees.",
   path: "/use-cases",
 });
 
@@ -36,6 +36,13 @@ const problems = [
     does: "Opportunities arrive with evidence and confidence, so you can show a colleague why one comes first. Research and first drafts are prepared, and the Inbox answers the status questions.",
     first: "A shared list of three opportunities, with the reasons for their order.",
     link: ["/use-cases/lean-teams", "For lean marketing teams"],
+  },
+  {
+    says: "Our AI writes well. It just doesn’t know us.",
+    why: "Everyone explains the business to an assistant in their own words, so everyone gets a different answer. Nobody knows which facts were right.",
+    does: "Brand Brain holds one confirmed record. Connect a supported assistant, such as Claude or ChatGPT, and it works from the same facts, limits and opportunities as everyone else, within the permissions you grant.",
+    first: "The question your team asks AI most often, answered again with the right facts behind it.",
+    link: ["/integrations#ai", "How your AI fits in"],
   },
   {
     says: "What we know never makes it into print.",
@@ -87,8 +94,8 @@ export default function UseCasesPage() {
           <p className="crisp-body text-[var(--color-muted)]">We’d rather say so here than after a call.</p>
         </div>
         <dl className="crisp-facts crisp-facts-light mt-8">
-          <div><dt>You need social scheduling</dt><dd>CRISP drafts supporting posts. It doesn’t schedule or publish them, so keep the tool you use.</dd></div>
-          <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong shape for hundreds of pages a week.</dd></div>
+          <div><dt>You need social scheduling</dt><dd>CRISP plans and approves posts, and publishes to eligible Facebook and Instagram accounts. It isn’t a full social media suite, so keep yours if you rely on one.</dd></div>
+          <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong choice for hundreds of pages a week.</dd></div>
           <div><dt>Nobody can review the work</dt><dd>Approval by a person is part of how it works. Someone needs an hour now and then to read and decide.</dd></div>
         </dl>
       </Section>

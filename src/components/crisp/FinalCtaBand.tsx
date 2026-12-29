@@ -12,8 +12,8 @@ type FinalCtaBandProps = {
 };
 
 export function FinalCtaBand({
-  heading = "Find your next marketing opportunity.",
-  body = "Tell us about your business and one thing you want more of. We’ll reply by email about whether the pilot fits.",
+  heading = "Add the layer your marketing is missing.",
+  body = "Tell us which tools you use and one thing you want more of. We’ll reply by email about where CRISP would start.",
   primaryLabel = cta.primary,
   primaryHref = site.requestAccessHref,
   secondaryLabel = "See CRISP in action",

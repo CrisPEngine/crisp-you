@@ -11,7 +11,7 @@ export const mobileNavGroups = [
     title: "Product",
     links: [
       { label: "How it works", href: "/how-it-works" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
@@ -39,7 +39,7 @@ export const mobileNavGroups = [
   {
     title: "Account",
     links: [
-      { label: "Login", href: "https://app.crispdigital.io", external: true },
+      { label: "Sign in", href: "https://app.crispdigital.io/sign-in", external: true },
     ],
   },
 ] as const;
@@ -47,7 +47,7 @@ export const mobileNavGroups = [
 export const navLinks = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Use cases", href: "/use-cases" },
-  { label: "Pilot access", href: "/pricing" },
+  { label: "Access & plans", href: "/pricing" },
   { label: "Blog", href: "/blog" },
 ] as const;
 
@@ -56,7 +56,7 @@ export const footerColumns = [
     title: "Product",
     links: [
       { label: "How it works", href: "/how-it-works" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
       { label: "LinkedIn system", href: "/features/linkedin-content-system" },

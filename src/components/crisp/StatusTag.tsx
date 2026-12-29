@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type ClaimStatus = "Pilot" | "Planned" | "Illustrative" | "Verified";
+export type ClaimStatus = "Available" | "Final checks" | "In development" | "Planned" | "Illustrative" | "Verified";
 
 type StatusTagProps = {
   status: ClaimStatus;
@@ -24,13 +24,17 @@ export function StatusTag({
   const styles: Record<ClaimStatus, string> =
     surface === "dark"
       ? {
-          Pilot: "border-[#D4F53C] text-[#D4F53C] bg-[#101412]",
+          Available: "border-[#D4F53C] text-[#D4F53C] bg-[#101412]",
+          "Final checks": "border-[#D4F53C] text-[#F5F4ED] bg-[#101412]",
+          "In development": "border-[#A8B9C4] text-[#F5F4ED] bg-[#101412]",
           Planned: "border-[#A8B9C4]/50 text-[#A8B9C4] bg-[#101412]",
           Illustrative: "border-[#F5F4ED]/40 text-[#F5F4ED] bg-[#101412]",
           Verified: "border-[#D4F53C] bg-[#D4F53C] text-[#172522]",
         }
       : {
-          Pilot: "border-[#172522] bg-[#172522] text-[#D4F53C]",
+          Available: "border-[#172522] bg-[#172522] text-[#D4F53C]",
+          "Final checks": "border-[#172522] bg-[#D4F53C] text-[#172522]",
+          "In development": "border-[#172522] bg-[#F5F4ED] text-[#172522]",
           Planned: "border-[#52655C] bg-transparent text-[#172522]",
           Illustrative: "border-[#172522]/30 bg-[#F5F4ED] text-[#172522]",
           Verified: "border-[#172522] bg-[#D4F53C] text-[#172522]",

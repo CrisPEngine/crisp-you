@@ -1,48 +1,63 @@
 # CRISP: Intelligence. Orchestrated. (Full reference)
 
-CRISP is the intelligence and orchestration layer for modern marketing. It understands a business, identifies the opportunities that matter, coordinates the work and establishes what actually happened, with people in control of the decisions. It works with the website and CMS a business already has. It was previously called CRISP Content Engine.
+Your technology. Your AI. One intelligence layer.
 
-It is made for established small businesses and lean marketing teams. Consultants and agencies can also apply.
+CRISP is the intelligence and orchestration layer between a business's existing technology, its AI assistants and its marketing. It holds what the business knows, finds the opportunities that matter, coordinates the work and records what actually happened, with people making the decisions. It does not replace a CMS, marketing tools or an AI assistant. It was previously called CRISP Content Engine.
+
+It is made for established businesses and lean marketing teams. Consultants and agencies can also request access.
 
 CRISP is created and developed by CrisP Digital, trading as ABL International FZE (Dubai, UAE).
 
-## What is available
+## Availability
 
-CRISP is available by pilot access. There is no public pricing, free plan or self-serve signup.
+CRISP is in active development, and new capabilities are released regularly. Access is by request. There is no public pricing, free plan or self-serve signup. The current status of every capability is on the roadmap: https://crisp.you/roadmap
 
-In the pilot:
-- Brand Brain: services, customers, voice and rules
-- Idea Engine: prioritised opportunities, with evidence and confidence
-- Research and article drafting, search titles and descriptions, social drafts
-- Editorial review: checks, then human approval of an exact revision
-- Payload CMS delivery, as drafts only
+Available:
+- Brand Brain: services, customers, goals, voice and rules, confirmed by the business
+- Opportunity discovery, with evidence and confidence
+- Research, with sources a person accepts or rejects
+- Campaign planning
+- Editorial workflows: drafts, checks and human approval of an exact revision
+- Authorised MCP tools for supported AI assistants
 - Inbox: answers about work in progress, read-only
-- MCP connection, within agreed permissions
+- Publishing approved posts to eligible, connected Facebook Pages and Instagram business accounts
 
-Planned, not available:
-- WordPress and Webflow delivery
-- Reviews and reputation
-- Continuous competitive monitoring
-- Search and AI discovery monitoring
-- Performance insight and growth intelligence
-- Campaign coordination
+In final checks, not yet offered as available:
+- LinkedIn publishing
+- Delivery of approved drafts to Payload CMS
 
-CRISP does not publish to a live website or social channel on its own. Examples on the site that feature Northline Interiors are illustrative, and Northline Interiors is a fictional business.
+In development:
+- Controlled CMS publishing, which is separate from delivering a draft
+
+Planned, not available, no dates:
+- CRISP Reviews: recurring issues and urgent reviews from authorised review sources, with prepared replies
+- CRISP Growth: opportunities from competitors, search demand and performance
+- CRISP Insights: wider performance reporting
+- Competitor monitoring and scheduled intelligence
+- WordPress and other CMS connections
+- X publishing
+- Bring your own AI key
+
+## Using CRISP with Claude, ChatGPT and other assistants
+
+Supported assistants can work with a CRISP workspace through a permission-scoped MCP connection that the customer authorises. Connecting an assistant does not give it permission to approve or publish. A consumer AI subscription covers conversations in that assistant. It does not power work that CRISP runs by itself. Customer-funded MCP use, AI managed by CRISP and bringing your own key are three separate arrangements, and the last is planned.
+
+CRISP does not publish to live websites. Examples on the site that feature Northline Interiors are illustrative, and Northline Interiors is a fictional business.
 
 ## How it works
 
 1. Understand: Brand Brain records services, customers, goals, voice and rules. The team confirms them.
-2. Discover: the Idea Engine compares customer needs with the business's services and existing pages.
+2. Discover: CRISP compares customer needs with the business's services and what it has already published.
 3. Decide: it recommends an opportunity with its evidence and confidence. The team decides whether to pursue it.
-4. Execute: accepted research becomes an article, search details and a social draft. Checks run, then a person approves one exact revision. Any later edit needs a new approval.
-5. Verify: the approved revision goes to Payload CMS as a draft, the CMS confirms it, and CRISP records that. An editor publishes it.
+4. Execute: CRISP plans related work around the opportunity and prepares each piece from accepted research. Checks run, then a person approves one exact revision. Any later edit needs a new approval.
+5. Verify: approved work goes to the tools the business has authorised, and CRISP records what each one confirms. Making website work live is a separate decision by a person.
 
 ## Contact
 
 - Enquiries: enquiries@crispdigital.io
 - Privacy: privacy@abl.international
 - Legal: legal@abl.international
-- Sign in: https://app.crispdigital.io
+- Sign in: https://app.crispdigital.io/sign-in
 
 ## Core pages
 
@@ -51,7 +66,8 @@ CRISP does not publish to a live website or social channel on its own. Examples 
 - Demo: one opportunity from start to finish: https://crisp.you/demo
 - Integrations: https://crisp.you/integrations
 - Trust: https://crisp.you/trust
-- Pilot access: https://crisp.you/pricing
+- Roadmap: https://crisp.you/roadmap
+- Access & plans: https://crisp.you/pricing
 - How CRISP works: https://crisp.you/how-it-works
 - Solutions: https://crisp.you/use-cases
 - Insights & blog: https://crisp.you/blog

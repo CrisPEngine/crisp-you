@@ -8,15 +8,13 @@ import { trackEvent } from "@/lib/analytics";
 import { CrispButton } from "./Button";
 import { toast } from "./Toaster";
 
-
-
 export function RequestAccessForm({ serverDelivery = false, preview = false }: { serverDelivery?: boolean; preview?: boolean }) {
   const [workflow, setWorkflow] = useState("");
   const [feedback, setFeedback] = useState("");
   const [replyTo, setReplyTo] = useState("");
   const [website, setWebsite] = useState("");
   const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<{ status: "accepted" | "error"; message: string; reference?: string }>();
+  const [result, setResult] = useState<{ status: "accepted" | "error"; title?: string; message: string; reference?: string }>();
   const [emailError, setEmailError] = useState("");
   const emailField = useRef<HTMLInputElement>(null);
   const confirmation = useRef<HTMLHeadingElement>(null);
@@ -66,11 +64,11 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
         signal: AbortSignal.timeout(12_000),
       });
       if (receipt.status === 422 || receipt.status === 413) {
-        setResult({ status: "error", message: "Check your email address and keep the note to 1,200 characters or fewer, then try again." });
+        setResult({ status: "error", title: "Something needs correcting.", message: "Check your email address and keep the note to 1,200 characters or fewer, then try again." });
         return;
       }
       if (receipt.status === 429) {
-        setResult({ status: "error", message: "Too many requests just now. Wait before trying again, or email us using the link below." });
+        setResult({ status: "error", title: "Please wait a few minutes.", message: "Too many requests just now. Wait before trying again, or email us using the link below." });
         return;
       }
       const accepted = receipt.status === 202 ? await receipt.json() : null;
@@ -78,7 +76,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
       trackEvent("access_request_accepted", { page: "/contact" });
       setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave." });
     } catch {
-      setResult({ status: "error", message: "We couldn’t confirm your request was accepted. You can retry here without changing the details. Or email us using the link below." });
+      setResult({ status: "error", title: "We can’t tell whether that arrived.", message: "We couldn’t confirm your request was accepted. You can retry here without changing the details. Or email us instead." });
     } finally {
       setPending(false);
     }
@@ -94,12 +92,16 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
   return (
     <section id="request-access" aria-labelledby="request-heading" className="relative scroll-mt-24 border-t-4 border-[var(--color-summit)] bg-[var(--color-snow)] p-5 sm:p-8">
       {accepted ? (
-        <div className="crisp-confirm">
+        <div className="crisp-confirm crisp-receipt">
+          <p aria-hidden="true" className="crisp-receipt-mark"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12.5 10 18 20 6" /></svg></p>
           <h2 id="request-heading" ref={confirmation} tabIndex={-1} className="crisp-h2 outline-none">Request accepted for delivery.</h2>
           <p role="status" className="crisp-body mt-4 max-w-[46ch]">{result.message}</p>
-          <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">This confirms our delivery service took the request. It isn’t confirmation that someone has read it yet.</p>
-          {result.reference && <p className="mt-2 break-all text-sm text-[var(--color-muted)]">Request reference: {result.reference}</p>}
-          <div className="mt-6"><CrispButton href="/demo" variant="secondary">Look through the demo</CrispButton></div>
+          <dl>
+            <div><dt>What this means</dt><dd>Our delivery service took the request. It isn’t confirmation that someone has read it yet.</dd></div>
+            {preview && <div><dt>Test request</dt><dd>You sent this from a preview, so it’s marked as a test.</dd></div>}
+            {result.reference && <div><dt>Request reference</dt><dd className="break-all">{result.reference}</dd></div>}
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-3"><CrispButton href="/demo" variant="secondary">Look through the demo</CrispButton><CrispButton href="/roadmap" variant="ghost">See the roadmap</CrispButton></div>
         </div>
       ) : (
         <>
@@ -111,7 +113,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
             <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>Test mode.</strong> Requests sent from this preview are delivered and marked as tests.</p>
           )}
           <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">{serverDelivery ? "We only need an address to reply to. A sentence about your business helps us answer usefully." : "Add a note if you like, then open it in your email app. Nothing is sent until you send it."}</p>
-          <form onSubmit={submit} noValidate>
+          <form onSubmit={submit} noValidate data-sending={pending || undefined} className="crisp-request">
             {serverDelivery && (
               <>
                 <label htmlFor="access-email" className="mt-5 block text-sm font-bold">Email address</label>
@@ -137,13 +139,21 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
                 <input id="access-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
               </div>
             )}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            {workflow.length > 1000 && <p id="access-workflow-count" className="mt-1 text-sm text-[var(--color-muted)]">{1200 - workflow.length} characters left</p>}
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
               {serverDelivery ? (
                 <CrispButton type="submit" disabled={pending} aria-busy={pending || undefined}>{pending ? "Sending request…" : "Send request"}</CrispButton>
               ) : <CrispButton href={email} onClick={() => openEmail("open_email")}>Open email</CrispButton>}
               {!serverDelivery && <CrispButton variant="secondary" disabled={!draft} onClick={copy}>Copy note</CrispButton>}
+              {serverDelivery && <p role="status" className="text-sm text-[var(--color-muted)]">{pending ? "Waiting for confirmation. Please keep this page open." : ""}</p>}
             </div>
-            {result && <p role="alert" className="crisp-confirm mt-4 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6">{result.message}</p>}
+            {result && (
+              <div role="alert" className="crisp-confirm crisp-request-problem">
+                <p className="font-display text-lg font-semibold">{result.title}</p>
+                <p className="mt-1">{result.message}</p>
+                <a href={email} onClick={() => openEmail("open_email")}>Email your request instead</a>
+              </div>
+            )}
           </form>
           <p role="status" className={feedback ? "mt-2 text-sm" : "sr-only"}>{feedback}</p>
           <p className="mt-5 text-sm text-[var(--color-muted)]">Prefer email? <a href={serverDelivery ? email : address} onClick={() => openEmail("email_address")} className="inline-block break-all py-1 text-[var(--color-mineral)] underline underline-offset-4">{site.contactEmail}</a></p>

@@ -6,6 +6,7 @@ import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { BrandProofComparison } from "@/components/crisp/BrandProofComparison";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { site, cta } from "@/config/site";
 
@@ -30,10 +31,10 @@ const uses = [
 ] as const;
 
 const faq = [
-  { question: "We don’t have brand guidelines. Is that a problem?", answer: "No. Most of what Brand Brain needs is already in your head: what you sell, who buys it, what they worry about and what you’d be embarrassed to see in print. We go through it with each pilot team." },
-  { question: "Who can change it?", answer: "Your team confirms what’s true. We agree who looks after it as part of the pilot scope, because one careful owner works better than ten occasional ones." },
+  { question: "We don’t have brand guidelines. Is that a problem?", answer: "No. Most of what Brand Brain needs is already in your head: what you sell, who buys it, what they worry about and what you’d be embarrassed to see in print. We go through it with you." },
+  { question: "Who can change it?", answer: "Your team confirms what’s true. We agree who looks after it when we set up your access, because one careful owner works better than ten occasional ones." },
   { question: "What happens to earlier work when something changes?", answer: "New work starts from the updated record. It doesn’t rewrite what you’ve already published. If a change makes an existing page wrong, that’s a good opportunity to improve it." },
-  { question: "Is this the same as a custom prompt?", answer: "A prompt shapes one answer. Brand Brain is a shared record that recommendations, research, drafts and checks all use, and that your team maintains in one place." },
+  { question: "Is this the same as a custom prompt?", answer: "A prompt shapes one answer in one tool. Brand Brain is a shared record. Recommendations, plans, drafts and checks all use it, and so can an AI assistant you’ve authorised." },
 ] as const;
 
 export default function BrandProfilePage() {
@@ -41,15 +42,15 @@ export default function BrandProfilePage() {
     <>
       <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Product", path: "/product" }, { name: "Brand Brain", path: "/features/brand-profile" }])} />
       <PageHero
-        status="Pilot"
+        status="Available"
         aside={<ProductShot id="brand" eager />}
         heading="Teach CRISP your business once."
-        body="Brand Brain is the part of CRISP that knows you. It holds the facts, goals and limits that make marketing yours, and everything else in the platform reads from it."
+        body="Brand Brain is the part of CRISP that knows you. It holds the facts, goals and limits that make marketing yours, and everything else in the platform reads from it. So can the AI assistants you connect."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Brand Brain" }]}
         primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "cce_feature_cta_click" }}
-        secondaryCta={{ label: "Compare two drafts", href: "/#proof" }}
+        secondaryCta={{ label: "Compare two drafts", href: "#proof" }}
       />
-      <Section tone="snow">
+      <Section tone="alpine">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">Specific is what makes it useful.</h2>
           <p className="crisp-body text-[var(--color-muted)]">A vague record produces vague work. These are the five things Brand Brain needs, with an answer that helps and one that doesn’t.</p>
@@ -59,6 +60,7 @@ export default function BrandProfilePage() {
           {holds.map(([ask, good, weak]) => <div role="row" key={ask}><span role="rowheader">{ask}</span><span role="cell" className="text-[var(--color-muted)]"><b aria-hidden="true">Too vague to help</b>{weak}</span><span role="cell"><b aria-hidden="true">Something it can use</b>{good}</span></div>)}
         </div>
       </Section>
+      <BrandProofComparison analyticsPage="/features/brand-profile" />
       <Section tone="mineral">
         <h2 className="crisp-h2 max-w-[20ch]">Written down once, used three times over.</h2>
         <dl className="crisp-facts mt-9">{uses.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>

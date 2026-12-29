@@ -19,7 +19,7 @@ export function CompareLayout({ page }: { page: ComparePageContent }) {
           event: "cce_start_free_click",
         }}
         secondaryCta={{
-          label: "View pilot access",
+          label: "See access & plans",
           href: "/pricing",
           event: "cce_pricing_cta_click",
         }}

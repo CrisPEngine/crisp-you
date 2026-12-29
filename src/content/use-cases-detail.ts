@@ -67,7 +67,7 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
       { label: "Founder content article", href: "/blog/content-system-for-founders" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
   {
@@ -122,7 +122,7 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "LinkedIn consistency guide", href: "/blog/how-to-stay-consistent-on-linkedin" },
       { label: "Content queue", href: "/features/content-queue" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
   {
@@ -177,7 +177,7 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Content queue", href: "/features/content-queue" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Contact for Scale", href: "/contact" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
   {
@@ -232,7 +232,7 @@ export const useCaseDetails: readonly UseCaseDetail[] = [
       { label: "Content queue", href: "/features/content-queue" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
 ] as const;

@@ -18,7 +18,8 @@ const PRIMARY_NAV = [
   { label: "Demo", href: "/demo" },
   { label: "Integrations", href: "/integrations" },
   { label: "Solutions", href: "/use-cases" },
-  { label: "Pilot access", href: "/pricing" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Access & plans", href: "/pricing" },
   { label: "Trust", href: "/trust" },
   { label: "Insights", href: "/blog" },
 ] as const;
@@ -118,7 +119,7 @@ export function Header({ editorialLinks }: { editorialLinks?: EditorialLink[] })
           <div className={styles.menuActions} style={{ "--i": navigation.length } as React.CSSProperties}>
             <CrispButton href={site.requestAccessHref} event="hero_cta_click" eventProps={{ location: "mobile_menu" }}
               onClick={() => setMenuOpen(false)}>{cta.primary}</CrispButton>
-            <CrispButton href={site.signInHref} variant="ghost" event="signin_click" eventProps={{ location: "mobile_menu" }}
+            <CrispButton href={site.signInHref} external={false} variant="ghost" event="signin_click" eventProps={{ location: "mobile_menu" }}
               onClick={() => setMenuOpen(false)}>{cta.signIn}</CrispButton>
           </div>
         </nav>

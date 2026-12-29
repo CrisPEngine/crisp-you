@@ -44,12 +44,12 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     ],
     faq: [
       { question: "Do I need to be good at writing?", answer: "No. You need to know your business. CRISP prepares the draft, and you correct anything that isn’t right before it goes further." },
-      { question: "How much do I have to set up?", answer: "Start with what you sell, who you serve and what you never want to say. We set up Brand Brain with each pilot team, and you can add to it later." },
+      { question: "How much do I have to set up?", answer: "Start with what you sell, who you serve and what you never want to say. We set up Brand Brain with you, and you can add to it later." },
       { question: "We already use an agency. Is this still useful?", answer: "It can be. CRISP gives you and your agency the same brief and a clear record of what was approved. Tell us how you work together when you request access." },
     ],
     relatedLinks: [
       { label: "See a full example", href: "/demo" },
-      { label: "What pilot access includes", href: "/pricing" },
+      { label: "See access & plans", href: "/pricing" },
       { label: "Read: a content system for founders", href: "/blog/content-system-for-founders" },
     ],
   },
@@ -90,15 +90,15 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         heading: "What stays yours.",
         cards: [
           { title: "Your calendar", body: "Keep planning dates wherever you plan them now." },
-          { title: "Your channels", body: "Social posts are prepared as drafts. You publish them with the tools you already use." },
+          { title: "Your channels", body: "Connect an eligible Facebook Page or Instagram account and approved posts can go straight there. Use your existing tools for the rest." },
           { title: "Your judgement", body: "CRISP recommends. The team decides, and can always set a recommendation aside." },
         ],
       },
     ],
     faq: [
-      { question: "Can several of us use it?", answer: "Tell us who writes, who reviews and who approves. We confirm workspace access and roles as part of the pilot scope." },
-      { question: "Does it replace our scheduling or analytics tools?", answer: "No. Keep them. CRISP covers deciding, researching, drafting and reviewing." },
-      { question: "Can the Inbox change or publish anything?", answer: "No. It’s read-only. It answers questions from your workspace’s records, and it’s part of the pilot." },
+      { question: "Can several of us use it?", answer: "Tell us who writes, who reviews and who approves. We confirm workspace access and roles when we set you up." },
+      { question: "Does it replace our scheduling or analytics tools?", answer: "No. Keep them. CRISP covers deciding, planning, preparing and approving, and records what happened." },
+      { question: "Can the Inbox change or publish anything?", answer: "No. It’s read-only. It answers questions from your workspace’s records." },
     ],
     relatedLinks: [
       { label: "How editorial review works", href: "/features/content-queue" },
@@ -139,14 +139,14 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         steps: [
           { title: "Start with the question", body: "“What will a buyer want to see?” is worth more than a list of keywords." },
           { title: "Add your view", body: "CRISP gathers research. You supply the judgement that makes it yours." },
-          { title: "Have it reviewed", body: "The right partner reads the exact version that will go to your website as a draft." },
+          { title: "Have it reviewed", body: "The right partner reads the exact version that’s about to be used." },
         ],
       },
     ],
     faq: [
       { question: "Will it sound like me?", answer: "It works from the voice, examples and rules you provide, which gives it far more to go on than a one-line prompt. You’ll still want to edit, and the more specific your input, the less you’ll change." },
       { question: "Does CRISP check regulated content for compliance?", answer: "No. It checks a draft against your rules and flags unsupported claims. Your own compliance review still applies." },
-      { question: "Can it help with longer articles?", answer: "Yes. Researched articles are part of the pilot. Tell us which topics matter to your practice when you request access." },
+      { question: "Can it help with longer articles?", answer: "Yes, including the research behind them. Tell us which topics matter to your practice when you request access." },
     ],
     relatedLinks: [
       { label: "Trust and control", href: "/trust" },
@@ -159,17 +159,17 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "Agencies",
     seoTitle: "CRISP for Agencies",
-    description: "Try the CRISP pilot with one client: their voice, facts and approval process, carried from recommendation to CMS draft.",
+    description: "For agencies: keep one client’s voice, facts and approvals intact, from the first recommendation to approved work.",
     headline: "Start with your most particular client",
-    heroCopy: "Every client has their own language, limits and approvers. Bring one to the pilot and see how well their brief survives research, drafting and review.",
+    heroCopy: "Every client has their own language, limits and approvers. Bring one to CRISP and see how well their brief survives planning, drafting and review.",
     sections: [
       {
         type: "steps",
-        heading: "A pilot with one client.",
+        heading: "Begin with one client.",
         steps: [
           { title: "Write down what the account lead knows", body: "Voice, approved facts, offers and the claims this client never makes." },
           { title: "Take one opportunity through", body: "Recommendation, research and draft, with your team correcting it as they would any other." },
-          { title: "Let the client’s approver decide", body: "They see one exact revision and the checks behind it. If they use Payload, it can arrive there as a draft." },
+          { title: "Let the client’s approver decide", body: "They see one exact revision and the checks behind it, so their yes means something." },
         ],
       },
       {
@@ -186,21 +186,21 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         type: "cards",
         heading: "What to settle before you start.",
         cards: [
-          { title: "Permission", body: "Make sure the client is happy for their material to be used in a pilot." },
+          { title: "Permission", body: "Make sure the client is happy for their material to be used in CRISP." },
           { title: "Who approves", body: "Name the person on the client’s side whose yes counts." },
           { title: "What you’ll compare", body: "Pick a recent piece of work, so you can judge the result against something real." },
         ],
       },
     ],
     faq: [
-      { question: "Can we run several client brands?", answer: "Not as a standard offer yet. The pilot starts with one client. Tell us how you separate clients and reviewers, and we’ll say what’s possible." },
-      { question: "Is there agency pricing?", answer: "Not yet. We agree scope and terms with each pilot team before any commitment." },
+      { question: "Can we run several client brands?", answer: "Not as a standard offer yet. We suggest starting with one. An Agency plan is forthcoming, so tell us how you separate clients and reviewers." },
+      { question: "Is there agency pricing?", answer: "Not yet. We agree the scope, cost and terms with you before any commitment." },
     ],
     finalCtaHeading: "Bring us one client brief.",
-    finalCtaCopy: "Describe the client, who approves their work and where it’s published. We’ll reply by email about whether the pilot fits.",
+    finalCtaCopy: "Describe the client, who approves their work and where it’s published. We’ll reply by email about whether CRISP fits.",
     relatedLinks: [
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
-      { label: "What pilot access includes", href: "/pricing" },
+      { label: "See access & plans", href: "/pricing" },
       { label: "Read: managing several brands", href: "/blog/multi-brand-content-management-for-agencies" },
     ],
   },

@@ -19,7 +19,7 @@ const staticMetadata: Metadata = {
     template: "%s",
   },
   description:
-    "CRISP is a marketing intelligence and orchestration platform. It learns your business, finds the opportunities worth pursuing and coordinates the work, with your team in control.",
+    "Your technology. Your AI. One intelligence layer. CRISP connects the tools and assistants you already use to what your business knows, then coordinates the marketing worth doing.",
   icons: {
     icon: [
       { url: brand.favicon, sizes: "any" },

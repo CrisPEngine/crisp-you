@@ -4,7 +4,8 @@ import { Section } from "./Section";
 const evaluationLinks = {
   demo: { href: "/demo", label: "See CRISP in action", event: "demo_engagement" },
   product: { href: "/product", label: "Explore the platform", event: "capability_explored" },
-  pricing: { href: "/pricing", label: "View pilot access", event: "pricing_intent" },
+  pricing: { href: "/pricing", label: "See access & plans", event: "pricing_intent" },
+  roadmap: { href: "/roadmap", label: "See the roadmap", event: "capability_explored" },
   integrations: { href: "/integrations", label: "Explore integrations", event: "integration_interest" },
   trust: { href: "/trust", label: "Review controls and governance", event: "capability_explored" },
 } as const;

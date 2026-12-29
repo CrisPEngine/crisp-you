@@ -22,12 +22,12 @@ const chapters = [
     id: "activate",
     name: "Activate",
     title: "Send the draft. Keep the decision.",
-    description: "In the Payload pilot, the reviewed work goes to the CMS as a draft. Your publishing team decides when it goes live.",
+    description: "In the Payload workflow, the reviewed work goes to the CMS as a draft. Your publishing team decides when it goes live.",
   },
 ] as const;
 
 function SceneLabel({ name }: { name: string }) {
-  return <header className={styles.sceneLabel}><span>{name}</span><span>Illustrative pilot workflow</span></header>;
+  return <header className={styles.sceneLabel}><span>{name}</span><span>Illustrative workflow</span></header>;
 }
 
 const scenes = [
@@ -65,7 +65,7 @@ const scenes = [
       </div>
       <span className={styles.arrow} aria-hidden="true">↘</span>
       <div className={styles.destination}>
-        <p className={styles.label}>Payload CMS · Pilot</p>
+        <p className={styles.label}>Payload CMS</p>
         <h3>Draft</h3>
       </div>
     </div>
@@ -103,7 +103,7 @@ export function Ascent() {
         </AscentStage>
         <div className={styles.outro}>
           <BrandMark variant="monogram" tone="obsidian" decorative className={styles.outroMark} />
-          <p>Bring your own brief to the pilot.</p>
+          <p>Bring your own brief to CRISP.</p>
           <CrispButton href={site.requestAccessHref} event="hero_cta_click" eventProps={{ location: "creative_v2_ascent" }}>Request access <span aria-hidden="true">↗</span></CrispButton>
         </div>
       </div>

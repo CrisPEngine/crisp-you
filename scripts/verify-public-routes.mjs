@@ -19,6 +19,7 @@ const CANONICAL_DOMAIN = "https://crisp.you";
 const REQUIRED_PATHS = [
   "",
   "/pricing",
+  "/roadmap",
   "/how-it-works",
   "/use-cases",
   "/blog",

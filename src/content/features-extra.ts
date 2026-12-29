@@ -53,7 +53,7 @@ export const extraFeaturePages: readonly FeaturePageContent[] = [
       { label: "LinkedIn consistency guide", href: "/blog/how-to-stay-consistent-on-linkedin" },
       { label: "Founders use case", href: "/use-cases/founders" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const extraFeaturePages: readonly FeaturePageContent[] = [
       { label: "Free content planner", href: "/free-ai-content-planner" },
       { label: "Brand profile", href: "/features/brand-profile" },
       { label: "Content queue", href: "/features/content-queue" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Access & plans", href: "/pricing" },
     ],
   },
 ] as const;

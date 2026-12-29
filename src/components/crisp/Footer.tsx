@@ -12,7 +12,8 @@ const FOOTER_COLUMNS = [
       { label: "Demo", href: "/demo" },
       { label: "How CRISP works", href: "/how-it-works" },
       { label: "Integrations", href: "/integrations" },
-      { label: "Pilot access", href: "/pricing" },
+      { label: "Roadmap", href: "/roadmap" },
+      { label: "Access & plans", href: "/pricing" },
       { label: "Trust", href: "/trust" },
       { label: "Brand Brain", href: "/features/brand-profile" },
       { label: "Editorial review", href: "/features/content-queue" },
@@ -44,7 +45,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "About CRISP", href: "/about" },
       { label: "Request access", href: "/contact#request-access" },
-      { label: "Sign in", href: "/login" },
+      { label: "Sign in", href: site.signInHref },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Cookies Policy", href: "/cookies" },
       { label: "Terms of Service", href: "/terms" },
@@ -73,8 +74,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
               {site.tagline}
             </p>
             <p className="mt-3 max-w-[36ch] text-sm leading-6 text-[#A8B9C4]">
-              The platform that connects what your business knows to the marketing it
-              needs next.
+              {site.proposition}
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5">
               {socialLinks.map((item) => (

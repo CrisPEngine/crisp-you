@@ -12,7 +12,7 @@ import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Editorial Review and Human Approval | CRISP",
-  description: "How editorial review works in CRISP: checks before a person reads, approval of one exact revision and controlled delivery to your CMS as a draft.",
+  description: "How editorial review works in CRISP: checks before a person reads, approval of one exact revision and a clear record of where it went.",
   path: "/features/content-queue",
 });
 
@@ -21,12 +21,12 @@ const life = [
   ["Checked", "Compared with your voice, your rules and the sources attached to each claim."],
   ["Read by a person", "The reviewer sees the draft, the results and anything that was taken out."],
   ["Approved or returned", "Approval covers that revision. A return carries a reason, so the next version answers it."],
-  ["Delivered as a draft", "The approved revision goes to your CMS, if it’s connected. Your editor publishes."],
+  ["Handed over", "An approved post can go to a connected Facebook Page or Instagram account. Website work is handed over as a draft."],
 ] as const;
 
 const faq = [
-  { question: "What if two people need to approve?", answer: "Tell us how approval works in your business when you request access. We’ll confirm what the pilot supports for your team before you start." },
-  { question: "Can an approval be withdrawn?", answer: "Yes, before the work is delivered. After that, the draft is in your CMS and your editor controls it there." },
+  { question: "What if two people need to approve?", answer: "Tell us how approval works in your business when you request access. We’ll confirm what CRISP supports for your team before you start." },
+  { question: "Can an approval be withdrawn?", answer: "Yes, before the work is delivered. After that, it’s in the other system and you change it there." },
   { question: "What do the checks miss?", answer: "Anything that takes real knowledge of the subject or the customer. A check can see that a claim has a source. It can’t tell you the source is out of date, or that a client would object. That’s what the reviewer is for." },
   { question: "Do small corrections need approving again?", answer: "Yes. It’s a small nuisance that prevents a much larger one, because nobody has to wonder which version was agreed." },
 ] as const;
@@ -36,7 +36,7 @@ export default function ContentQueuePage() {
     <>
       <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Product", path: "/product" }, { name: "Editorial review", path: "/features/content-queue" }])} />
       <PageHero
-        status="Pilot"
+        status="Available"
         heading="Spend your review time on judgement."
         body="Most reviewing is detective work: which version is this, where did that number come from, who changed the ending? CRISP answers those before you open the draft."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Editorial review" }]}
@@ -55,7 +55,7 @@ export default function ContentQueuePage() {
         <div className="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:gap-16"><h2 className="crisp-h2">In practice.</h2><FaqAccordion items={faq} /></div>
         <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-x-10"><Link href="/integrations#handover" className="crisp-arrow-link">Next: how delivery works</Link><Link href="/trust" className="crisp-arrow-link">Trust and control</Link></nav>
       </Section>
-      <FinalCtaBand heading="Tell us how approval works today." body="Who reads, who signs off and where it tends to get stuck. We’ll reply about whether the pilot can help." />
+      <FinalCtaBand heading="Tell us how approval works today." body="Who reads, who signs off and where it tends to get stuck. We’ll reply about whether CRISP can help." />
     </>
   );
 }

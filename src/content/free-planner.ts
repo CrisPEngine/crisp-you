@@ -34,7 +34,7 @@ export const freePlannerPage = {
     { need: "Custom limits and onboarding", plan: "Scale" },
   ],
   relatedLinks: [
-    { label: "Pilot access", href: "/pricing" },
+    { label: "Access & plans", href: "/pricing" },
     { label: "Brand profile", href: "/features/brand-profile" },
     { label: "Founders use case", href: "/use-cases/founders" },
     { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },

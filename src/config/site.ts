@@ -7,6 +7,7 @@ export const site = {
   name: "CRISP",
   legacyName: "CRISP Content Engine",
   tagline: "Intelligence. Orchestrated.",
+  proposition: "Your technology. Your AI. One intelligence layer.",
   legalName: "ABL International FZE",
   creator: "CrisP Digital",
   contactEmail: "enquiries@crispdigital.io",
@@ -16,8 +17,8 @@ export const site = {
   // Verified existing application URL (HTTP 200 confirmed 28 Dec 2026)
   appUrl: "https://app.crispdigital.io",
   loginUrl: "https://app.crispdigital.io/sign-in",
-  // Every public "Sign in" goes here first, so members see which application they are entering.
-  signInHref: "/login",
+  // Every "Sign in" on the site opens the application itself. /login stays for old links and bookmarks.
+  signInHref: "https://app.crispdigital.io/sign-in",
   // Primary conversion path until C12 signup/trial/billing is independently verified
   requestAccessHref: "/contact#request-access",
   startUrl: "/contact#request-access",
@@ -71,7 +72,7 @@ export const navLinks = [
   { label: "Demo", href: "/demo" },
   { label: "Integrations", href: "/integrations" },
   { label: "Solutions", href: "/use-cases" },
-  { label: "Pilot access", href: "/pricing" },
+  { label: "Access & plans", href: "/pricing" },
   { label: "Insights", href: "/blog" },
   { label: "Trust", href: "/trust" },
 ] as const;
@@ -80,6 +81,6 @@ export const cta = {
   primary: "Request access",
   secondary: "See the proof",
   signIn: "Sign in",
-  pricing: "View pilot access",
-  contact: "Request pilot access",
+  pricing: "See access & plans",
+  contact: "Request access",
 } as const;

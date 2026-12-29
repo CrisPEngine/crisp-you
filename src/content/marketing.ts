@@ -360,7 +360,7 @@ export const footer = {
       links: [
         { label: "How it works", href: "/how-it-works" },
         { label: "Use cases", href: "/use-cases" },
-        { label: "Pilot access", href: "/pricing" },
+        { label: "Access & plans", href: "/pricing" },
         { label: "Blog", href: "/blog" },
       ],
     },

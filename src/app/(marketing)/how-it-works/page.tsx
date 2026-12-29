@@ -14,7 +14,7 @@ const stops = [
   ["The sources haven’t been accepted", "The draft relies on research your team has agreed to use. If a source is weak, reject it and say why."],
   ["A claim can’t be supported", "It’s flagged or left out, and the reviewer can see that it happened. You might know the answer yourself, in which case add it."],
   ["Someone edited an approved piece", "The approval belonged to the earlier version. The new one goes back for review, however small the change."],
-  ["The destination hasn’t confirmed", "CRISP waits for the CMS to say it has the draft. Until then the record doesn’t call it delivered."],
+  ["The other system hasn’t confirmed", "CRISP waits for an answer from the tool it sent the work to. Until then the record doesn’t call it delivered."],
 ] as const;
 
 const week = [
@@ -26,7 +26,7 @@ const week = [
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP coordinates the first, so the people who know the business can spend their time on the second." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP coordinates the first, across your tools and your AI, so the people who know the business can spend their time on the second." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
       <Section tone="snow">
         <h2 className="crisp-h2">Who does what.</h2>
         <div className="crisp-duties mt-8" role="table" aria-label="Who does what at each stage">

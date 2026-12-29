@@ -84,7 +84,7 @@ export const firstPartyRecords = [
     article: "How To Organize Timelines In Fiction",
     outcome: "Sent to the CMS as a draft",
     summary: "This one had been sent to Payload CMS as a draft. The live website was not changed.",
-    facts: [["Destination", "Payload CMS, pilot"], ["Status", "CMS draft sent, not published"]],
+    facts: [["Destination", "Payload CMS"], ["Status", "CMS draft sent, not published"]],
     captures: [captures.deliver],
   },
 ] as const satisfies readonly { article: string; outcome: string; summary: string; facts: readonly (readonly [string, string])[]; captures: readonly Capture[] }[];

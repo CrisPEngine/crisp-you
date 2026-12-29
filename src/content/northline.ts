@@ -81,7 +81,7 @@ export const shots: Record<ShotId, Shot> = {
     parts: [
       { id: "draft", label: "A draft in your voice", note: "Calm, practical and useful before it asks for anything." },
       { id: "search", label: "The search listing", note: "The title and description are prepared with the article, so they promise what the page delivers." },
-      { id: "social", label: "One supporting post", note: "A draft that makes a single point from the same research. You publish it yourself." },
+      { id: "social", label: "One supporting post", note: "It makes a single point from the same research. Once approved, it can go to a connected Facebook Page." },
     ],
   },
   review: {
@@ -103,11 +103,12 @@ export const shots: Record<ShotId, Shot> = {
   },
   delivery: {
     title: "Delivery record", capture: null,
-    alt: "The delivery record for the kitchen budgeting guide: approved revision 2, received by Payload CMS as a draft, not published.",
+    alt: "The delivery record for the kitchen budget plan: revision 2 approved, received by the CMS as a draft and not published, with the supporting Facebook post approved.",
     parts: [
-      { id: "same", label: "The version that was approved", note: "Revision 2 was approved and revision 2 was sent. The record shows both." },
+      { id: "same", label: "The version that was approved", note: "Revision 2 was approved, and revision 2 is what the CMS confirms. The record shows both." },
       { id: "receipt", label: "The destination’s answer", note: "Work counts as delivered when the CMS confirms it has the draft, not when CRISP tries to send it." },
-      { id: "next", label: "Whose turn it is", note: "Northline’s editor publishes from the CMS. CRISP doesn’t." },
+      { id: "post", label: "The rest of the plan", note: "The post that supports the guide is part of the same record, so nobody has to remember it." },
+      { id: "next", label: "Whose turn it is", note: "Northline’s editor makes the guide live. CRISP doesn’t." },
     ],
   },
 };
@@ -132,7 +133,7 @@ export const northline = {
     title: "Help homeowners plan a kitchen renovation budget",
     why: "Budget is one of the first things kitchen customers need to settle, and Northline’s site doesn’t help them with it yet.",
     evidence: "Northline’s kitchen page and two competitor guides reviewed. Demand is inferred, not measured.",
-    next: "Publish a planning guide and link it from the kitchen page",
+    next: "Plan a guide, a clearer kitchen page and one post",
   },
   research: [
     ["question", "What changes the cost of a kitchen most?", "Layout changes and moving services", "2 sources accepted"],
@@ -160,8 +161,8 @@ export const northline = {
   ],
   delivery: [
     ["same", "Approved", "Revision 2, by Northline’s editor"],
-    ["same", "Sent", "Revision 2, to Payload CMS"],
-    ["receipt", "Received", "Confirmed by the CMS as a draft"],
+    ["receipt", "Website", "Revision 2, confirmed by the CMS as a draft"],
+    ["post", "Facebook post", "Approved, ready for the connected Page"],
     ["next", "Live site", "Unchanged until your editor publishes"],
   ],
 } as const;
@@ -195,7 +196,7 @@ export const journeySteps: readonly JourneyStep[] = [
   {
     id: "discover", name: "Discover", place: "Foothills", shot: "signals",
     outcome: "Find the work that would bring in the right customers.",
-    payoff: "The Idea Engine compares what customers need with what your site already covers, and rules out subjects that don’t lead to something you sell.",
+    payoff: "CRISP compares what customers need with what you offer and what you’ve published. It rules out subjects that don’t lead to something you sell.",
     crisp: "Looks for gaps between what customers ask, what you offer and what you’ve already published.",
     person: "Adds what the team hears from customers that no tool could know.",
     moments: [
@@ -209,30 +210,30 @@ export const journeySteps: readonly JourneyStep[] = [
     crisp: "Recommends what to do next, with its evidence, confidence and the action it suggests.",
     person: "Decides what to pursue. Nothing starts without that decision.",
     moments: [
-      { shot: "opportunity", title: "A recommendation you can question", body: "CRISP recommends the budget guide first because it answers an early question and leads to a service Northline wants to sell. Confidence is medium, since demand has been inferred from what was reviewed. Northline’s owner recognises the question from customer calls, and says yes." },
+      { shot: "opportunity", title: "A recommendation you can question", body: "CRISP recommends the budget guide first because it answers an early question and leads to a service Northline wants to sell. Confidence is medium, since demand has been inferred from what was reviewed. Northline’s owner recognises the question from customer calls, and says yes. One decision, and the plan follows from it: the guide, a clearer kitchen page and a post." },
     ],
   },
   {
     id: "execute", name: "Execute", place: "Saddle", shot: "article",
-    outcome: "Get finished work without managing every step.",
-    payoff: "CRISP coordinates the research, the draft, the search details and the checks. Your reviewer approves one exact version.",
-    crisp: "Coordinates research, drafting and checks, and stops when a person is needed.",
+    outcome: "Turn one decision into coordinated work.",
+    payoff: "CRISP plans the guide, the page and the post that support the goal, prepares each one and runs the checks. Your reviewer approves exact versions.",
+    crisp: "Plans the related work, coordinates research, drafting and checks, and stops when a person is needed.",
     person: "Accepts the sources, edits the draft and approves one exact revision.",
     moments: [
       { shot: "research", title: "Research comes before writing", body: "The guide needs to explain what changes the cost of a kitchen. CRISP gathers sources and the team accepts the ones it trusts. There’s no reliable source for how long a kitchen takes, so that claim stays out." },
-      { shot: "article", title: "One piece of thinking, prepared for each place it’s used", body: "The accepted research becomes an article, a search title and description, and a social draft. All three follow the same rule about prices, because they all start from the same record." },
+      { shot: "article", title: "One decision, coordinated across the plan", body: "The accepted research shapes the guide, its search listing and the Facebook post that will support it. All of them follow the same rule about prices, because they start from the same record." },
       { shot: "review", title: "A reviewer sees what matters", body: "The checks have already run when Northline’s editor opens the piece. The editor reads revision 2, sees what was removed and why, and approves it. If anyone edits it afterwards, that approval no longer applies." },
-      { shot: "inbox", title: "Nobody has to chase", body: "While this is going on, anyone can ask the Inbox what’s waiting or why something has stopped. It answers from the workspace’s records. It can’t write, approve or publish anything itself." },
+      { shot: "inbox", title: "Nobody has to chase", body: "While this is going on, anyone can ask the Inbox what’s waiting or why something has stopped. The owner asks the same thing from their own AI assistant, connected with permission to read. Both answer from the same records." },
     ],
   },
   {
     id: "verify", name: "Verify", place: "Summit", shot: "delivery",
     outcome: "Know what actually happened.",
-    payoff: "CRISP sends the approved version to your CMS as a draft and records the CMS’s confirmation. Your editor chooses when it goes live.",
-    crisp: "Delivers the approved revision to an authorised destination and records the confirmation.",
-    person: "Publishes from the CMS, when the time is right.",
+    payoff: "CRISP hands approved work to the tools you’ve connected and records what each one confirms. Anyone can ask where it stands.",
+    crisp: "Delivers approved work to the tools you’ve authorised and records what each one confirms.",
+    person: "Decides when the website changes, and uses what was learned next time.",
     moments: [
-      { shot: "delivery", title: "Delivered, confirmed and still a draft", body: "The approved revision goes to the Payload CMS destination that Northline authorised. The CMS confirms it has the draft, and CRISP records that. The live site hasn’t changed. Publishing is a separate decision, made by Northline’s editor in the CMS." },
+      { shot: "delivery", title: "A record of what happened, not what was meant to", body: "The approved guide is handed to Northline’s CMS as a draft, and the CMS confirms it. The Facebook post is approved and ready to follow. The live site hasn’t changed, because that’s a separate decision for Northline’s editor. Everyone can see what’s done and what isn’t." },
     ],
   },
 ];

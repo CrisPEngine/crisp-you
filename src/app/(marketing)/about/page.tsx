@@ -12,20 +12,20 @@ import { site, cta } from "@/config/site";
 const staticMetadata = createMetadata({
   title: "About CRISP | Intelligence. Orchestrated.",
   description:
-    "CRISP is a marketing intelligence and orchestration platform created by CrisP Digital (ABL International FZE) for businesses that want direction, not just more content.",
+    "CRISP is one intelligence layer for the technology and AI a business already uses. Created by CrisP Digital (ABL International FZE).",
   path: "/about",
 });
 
 const words = [
   ["Intelligence", "Knowing the business well enough to tell a useful idea from a popular one. That takes facts, goals and limits, written down and kept current."],
-  ["Orchestrated", "Getting from that idea to finished work without dropping anything. Research, drafting, checks, approval and delivery happen in order, and stop when a person is needed."],
+  ["Orchestrated", "Getting from that idea to finished work without dropping anything. People, tools and AI assistants do their part in order, and the work stops when a person is needed."],
 ] as const;
 
 const PRINCIPLES = [
   { title: "Know the business first", body: "CRISP asks what you sell, who you serve and what you’d never say before it recommends anything. Advice that would suit any business is rarely worth much to yours." },
   { title: "Show the reasoning", body: "You should be able to disagree with a recommendation, which means you need to see what it’s based on. If demand is inferred and not measured, we say so." },
   { title: "Leave decisions with people", body: "AI is good at preparation. It isn’t accountable for your reputation. Approval belongs to someone with a name, and applies to the exact version they read." },
-  { title: "Say what isn’t ready", body: "Every page on this site marks what’s in the pilot and what’s planned. We have no customer results to publish yet, so we haven’t published any." },
+  { title: "Say what isn’t ready", body: "Our roadmap separates what’s available from what’s being built and what’s planned. We have no customer results to publish yet, so we haven’t published any." },
 ] as const;
 
 export async function generateMetadata() {
@@ -62,9 +62,9 @@ export default async function AboutPage() {
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.85fr_1.15fr]">
           <h2 className="crisp-h2 max-w-[14ch]">Why CRISP exists.</h2>
           <div className="crisp-body grid max-w-[62ch] gap-4">
-            <p>Writing tools have made it very easy to produce a page. They haven’t made it any easier to know whether that page should exist, whether it’s true or what became of it afterwards.</p>
-            <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. What’s missing is something to connect it to the work: a system that understands the business, notices the gaps and keeps things moving without taking over.</p>
-            <p>CRISP started life as a content tool. It’s now a platform for deciding, preparing and checking marketing work, and content is the first workflow it runs from end to end. Search and AI discovery, reputation, competitors and performance are where it goes next.</p>
+            <p>AI has made it very easy to produce things. It hasn’t made it any easier to know what’s worth doing, whether it’s true or what became of it afterwards.</p>
+            <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. The tools are usually there too: a website, a few channels and, these days, an AI assistant. What’s missing is the layer that connects them, understands the business and keeps things moving without taking over.</p>
+            <p>CRISP started life as a content tool. It’s now the place where marketing gets decided, coordinated and checked, using the technology and AI a business has already chosen. Customer reviews, growth opportunities and wider reporting are where it goes next.</p>
           </div>
         </div>
       </Section>
@@ -84,8 +84,8 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <JourneyLinks page="/about" routes={["demo", "product"]} />
-      <FinalCtaBand heading="Talk to the people building it." body="Pilot teams work directly with us, and what they tell us shapes what comes next. Tell us about your business." />
+      <JourneyLinks page="/about" routes={["demo", "product", "roadmap"]} />
+      <FinalCtaBand heading="Talk to the people building it." body="You’ll deal with us directly, and what you tell us shapes what comes next. Tell us about your business." />
     </>
   );
 }

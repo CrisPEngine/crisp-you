@@ -86,12 +86,21 @@ export const publicRoutes: PublicRoute[] = [
   }),
   defineRoute({
     path: "/pricing",
-    label: "Pilot access",
+    label: "Access & plans",
     type: "core",
     includeInSitemap: true,
     includeInLlms: true,
     changeFrequency: "weekly",
     priority: 0.9,
+  }),
+  defineRoute({
+    path: "/roadmap",
+    label: "Roadmap",
+    type: "core",
+    includeInSitemap: true,
+    includeInLlms: true,
+    changeFrequency: "weekly",
+    priority: 0.8,
   }),
   defineRoute({
     path: "/how-it-works",

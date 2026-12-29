@@ -9,21 +9,21 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "ChatGPT and CRISP",
     seoTitle: "ChatGPT vs CRISP: Which Do You Need?",
-    description: "A fair comparison of ChatGPT and CRISP for marketing work: when a general assistant is enough, and when you need priorities, review and a record.",
-    headline: "ChatGPT or CRISP?",
-    heroCopy: "ChatGPT is an excellent general assistant. CRISP does a narrower job: helping a business decide what marketing to do next, prepare it and keep a person in charge of what goes out.",
+    description: "ChatGPT is a general assistant. CRISP is the layer that gives it, and your other tools, one understanding of your business. When you need one, and when both.",
+    headline: "ChatGPT, CRISP or both?",
+    heroCopy: "ChatGPT is an excellent general assistant. CRISP does a different job: it holds what your business knows, helps decide what to do next and keeps a person in charge of what goes out. The two can be connected.",
     sections: [
       {
         type: "table",
         heading: "Where each one starts and stops.",
         table: {
-          headers: ["", "ChatGPT", "CRISP pilot"],
+          headers: ["", "ChatGPT", "CRISP"],
           rows: [
             ["Starts with", "Your question or instruction", "What your business sells, who it serves and its goals"],
             ["Choosing what to work on", "Can suggest ideas when you ask", "Recommends an opportunity with its evidence and confidence"],
             ["Your brand", "Can use instructions, files and memory that you set up", "Works from a shared brand record that your team confirms"],
             ["Review", "You decide how to handle it", "Checks, numbered revisions and approval by a person"],
-            ["Your website", "You move the work yourself, or connect other tools", "Sends approved work to Payload CMS as a draft"],
+            ["Acting on the result", "You move the work yourself, or connect other tools", "Publishes approved posts to eligible Facebook and Instagram accounts. CMS drafts are in final checks"],
             ["Everything else", "Coding, analysis, images and much more", "Not what it’s for"],
           ],
         },
@@ -34,7 +34,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         body: "A renovation firm wants more kitchen enquiries.",
         cards: [
           { title: "With ChatGPT", body: "Someone asks for ideas, picks one, describes the business, asks for a draft, checks the facts and pastes it into the CMS. It’s quick, and it relies on that person asking the right things." },
-          { title: "With CRISP", body: "The business is already described. CRISP recommends a budget guide and says why, gathers research for approval, prepares the draft and holds it until a named person approves." },
+          { title: "With CRISP", body: "The business is already described. CRISP recommends where to start and says why, plans the work around it, prepares each piece and holds it until a named person approves." },
           { title: "What to compare", body: "Look at who chose the subject, who checked the claims and what you could prove about it a month later. The draft itself may be the smallest difference." },
         ],
       },
@@ -58,12 +58,12 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can I use both?", answer: "Yes. Plenty of people will want a general assistant for everyday questions and CRISP for deciding, preparing and approving marketing work." },
-      { question: "Is CRISP more expensive than ChatGPT?", answer: "CRISP doesn’t have public pricing yet. We agree scope and terms with each pilot team before any commitment." },
+      { question: "Can I use both?", answer: "Yes. Where your ChatGPT plan supports custom MCP connections, you can authorise it to work with your CRISP workspace. Your ChatGPT subscription covers those conversations. It doesn’t power the work CRISP runs itself." },
+      { question: "Is CRISP more expensive than ChatGPT?", answer: "CRISP doesn’t have public pricing yet. We agree the scope, cost and terms with you before any commitment." },
       { question: "How current is this comparison?", answer: "We last reviewed it in December 2026. ChatGPT changes often, so check OpenAI’s own documentation before you decide." },
     ],
     relatedLinks: [
-      { label: "Compare two drafts", href: "/#proof" },
+      { label: "Compare two drafts", href: "/features/brand-profile#proof" },
       { label: "What CRISP does", href: "/product" },
       { label: "Read: AI generator or content system?", href: "/blog/ai-content-generator-vs-content-system" },
     ],
@@ -81,13 +81,13 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         type: "table",
         heading: "Use each for what it’s good at.",
         table: {
-          headers: ["Question", "Calendar", "CRISP pilot"],
+          headers: ["Question", "Calendar", "CRISP"],
           rows: [
             ["When does it go out?", "Yes", "No. Keep your calendar"],
             ["What should we do next, and why?", "No", "Recommends an opportunity and shows its reasons"],
-            ["Who prepares it?", "Shows who’s assigned", "Prepares research and drafts for your team"],
+            ["Who prepares it?", "Shows who’s assigned", "Plans the work and prepares it for your team"],
             ["Is it approved?", "Only if someone updates it", "Approval is attached to an exact revision"],
-            ["Where did it end up?", "Usually a link, added by hand", "Records when an approved draft was sent to Payload CMS"],
+            ["Where did it end up?", "Usually a link, added by hand", "Records what was approved, sent and confirmed"],
           ],
         },
       },
@@ -111,7 +111,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Does CRISP have a calendar?", answer: "It isn’t part of the pilot. Keep the calendar your team already uses for dates." },
+      { question: "Does CRISP have a calendar?", answer: "CRISP plans what to do and why. Keep the calendar your team already uses for dates." },
       { question: "Can it send work to our calendar?", answer: "Not today. Tell us which one you use when you request access." },
     ],
     relatedLinks: [

@@ -46,7 +46,7 @@ export default async function BlogPage() {
           href: site.requestAccessHref,
           event: "cce_blog_cta_click",
         }}
-        secondaryCta={{ label: "Compare two drafts", href: "/#proof" }}
+        secondaryCta={{ label: "Compare two drafts", href: "/features/brand-profile#proof" }}
       />
 
       <Section tone="snow">

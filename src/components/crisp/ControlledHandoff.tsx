@@ -37,12 +37,12 @@ export function ControlledHandoff({ analyticsPage = "/" }: { analyticsPage?: str
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <h2 id="handoff-heading" className="crisp-h2">Work with the tools you already use.</h2>
-            <p className="crisp-body mt-3 max-w-[53ch] text-[var(--color-muted)]">The Payload pilot connects a reviewed CRISP revision to your CMS. Your editors stay in control of publication.</p>
+            <p className="crisp-body mt-3 max-w-[53ch] text-[var(--color-muted)]">CRISP hands a reviewed revision to your CMS as a draft. Your editors stay in control of publication.</p>
           </div>
           <CrispButton href="/integrations" variant="ghost" className="-ml-2" event="integration_interest" eventProps={{ page: analyticsPage, location: "handoff" }}>Explore integrations <span aria-hidden="true">↗</span></CrispButton>
         </div>
         <figure className="mt-7 md:mt-9">
-          <figcaption className="mb-2 text-sm text-[var(--color-muted)]">Editorial pilot workflow</figcaption>
+          <figcaption className="mb-2 text-sm text-[var(--color-muted)]">Editorial workflow</figcaption>
           <ol className="crisp-handoff">
             {stages.map(([title, description]) => (
               <li key={title}><strong>{title}</strong><p>{description}</p></li>

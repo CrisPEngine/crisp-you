@@ -82,7 +82,7 @@ export const additionalBlogPosts: BlogPost[] = [
       ] },
       { type: "try", text: "Open next month’s calendar and write one reason beside each entry. Delete the ones where the reason is “we need something for that week”." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "CRISP is on the engine side. It recommends work, prepares it and holds it for approval. The pilot doesn’t include a calendar, so keep the one you like." },
+      { type: "paragraph", text: "CRISP is on the engine side. It recommends work, prepares it and holds it for approval. It doesn’t replace your calendar, so keep the one you like." },
       { type: "faq", items: [
         { question: "Is a calendar enough for a small business?", answer: "It can be, if you already know what to write and have time to write it. If the calendar is always half empty or always late, look at how the work gets chosen and prepared." },
         { question: "Which should we set up first?", answer: "The list of ideas with reasons. Dates are easy to add once you know what you’re making." },
@@ -128,7 +128,7 @@ export const additionalBlogPosts: BlogPost[] = [
       ] },
       { type: "try", text: "Write down the last three marketing jobs you didn’t finish, and the point where each one stopped. If they stopped in the same place, that’s the tool you need." },
       { type: "heading", text: "When CRISP is the wrong choice", id: "crisp" },
-      { type: "paragraph", text: "If you need scheduling, images or a quick rewrite, other tools do those better. CRISP helps when you’re unsure what to work on, the facts matter and someone has to approve the result. It’s in pilot, so it also suits people who don’t mind being early." },
+      { type: "paragraph", text: "If you need scheduling, images or a quick rewrite, other tools do those better. CRISP helps when you’re unsure what to work on, the facts matter and someone has to approve the result. You can also connect a supported AI assistant to it, so you don’t have to give up the one you like." },
       { type: "faq", items: [
         { question: "Is a free tool enough?", answer: "Often, especially at the start. Pay when you can name what a paid tool would save you, or what mistake it would prevent." },
         { question: "How many tools should I use?", answer: "As few as you can. Every extra one is another place to explain your business and lose a version." },
@@ -186,7 +186,7 @@ export const additionalBlogPosts: BlogPost[] = [
     publishedAt: "2026-05-26", updatedAt,
     relatedLinks: [
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
-      { label: "Compare two drafts", href: "/#proof" },
+      { label: "Compare two drafts", href: "/features/brand-profile#proof" },
       { label: "How editorial review works", href: "/features/content-queue" },
     ],
     blocks: [
@@ -305,7 +305,7 @@ export const additionalBlogPosts: BlogPost[] = [
       ] },
       { type: "try", text: "Ask two people on the same account to list the three things the client would never say. Compare the lists before you hire anyone else." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "The CRISP pilot starts with one client. That’s enough to see whether a client’s voice, facts and approvals hold up from recommendation to finished draft. Running several client brands isn’t a standard offer yet, so tell us how you’d need clients and reviewers to be separated." },
+      { type: "paragraph", text: "With CRISP, we suggest starting with one client. That’s enough to see whether a client’s voice, facts and approvals hold up from recommendation to finished draft. Running several client brands isn’t a standard offer yet, so tell us how you’d need clients and reviewers to be separated." },
       { type: "faq", items: [
         { question: "Should every client follow the same process?", answer: "Keep the stages the same and let the details differ. A shared process helps your team. The client’s rules and approver should always be their own." },
         { question: "How do we bring a new client on quickly?", answer: "Spend the first hour on limits and approvals, before voice. Those cause the expensive mistakes." },

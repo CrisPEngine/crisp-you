@@ -35,7 +35,7 @@ export const freePlannerLandingPage: LandingPageContent = {
     },
   ],
   faq: [
-    { question: "Is there a free version of CRISP?", answer: "No. This guide is free to use. CRISP itself is available by pilot access, with scope and terms agreed before any commitment." },
+    { question: "Is there a free version of CRISP?", answer: "No. This guide is free to use. CRISP itself is available by request, with the scope, cost and terms agreed before any commitment." },
     { question: "What does CRISP add to this?", answer: "It recommends ideas against what it knows about your business, prepares the research and draft, and keeps a record of approval." },
   ],
   relatedLinks: [
