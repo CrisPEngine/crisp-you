@@ -1,21 +1,49 @@
-import { ResponsiveDataTable } from "@/components/marketing/ResponsiveDataTable";
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { useCasesPage } from "@/content/pages";
-import { site } from "@/config/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { PageHero } from "@/components/marketing/PageHero";
-import { Section } from "@/components/marketing/Section";
-import { Button } from "@/components/marketing/Button";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section, SectionHeader } from "@/components/crisp/Section";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
-  title: "Use Cases | CRISP Content Engine",
+  title: "Solutions & Use Cases | CRISP",
   description:
-    "Explore how founders, consultants, agencies and lean teams use CRISP Content Engine to build a practical content workflow and stay consistently visible.",
+    "How founders, consultants, lean marketing teams and agencies use CRISP to move from ad-hoc AI prompting to brand-led, reviewable content workflows.",
   path: "/use-cases",
 });
+
+const USE_CASES = [
+  {
+    title: "Founders & SMEs",
+    href: "/use-cases/founders",
+    summary:
+      "Turn founder expertise and company positioning into repeatable, brand-aligned drafts without spending hours re-prompting generic tools.",
+    focus: "Consistent brand voice, practical editorial cadence, human signoff.",
+  },
+  {
+    title: "Consultants & Advisors",
+    href: "/use-cases/consultants",
+    summary:
+      "Maintain careful, accurate, domain-specific tone where exaggerated AI claims or off-brand phrasing would damage client trust.",
+    focus: "Strict exclusion rules, factual restraint, review-first drafting.",
+  },
+  {
+    title: "Lean Marketing Teams",
+    href: "/use-cases/lean-teams",
+    summary:
+      "Replace scattered chat threads and manual CMS copy-paste with a single shared queue connecting brand context, review and draft handoff.",
+    focus: "Shared brand context, exact-revision approval, draft-only CMS transfer.",
+  },
+  {
+    title: "Agencies",
+    href: "/use-cases/agencies",
+    summary:
+      "Evaluate structured client context and explicit human approval gates before drafts ever reach a client's publishing environment.",
+    focus: "Brand discipline, clear approval boundaries, scoped evaluation.",
+  },
+] as const;
 
 export default function UseCasesPage() {
   return (
@@ -26,45 +54,48 @@ export default function UseCasesPage() {
           { name: "Use cases", path: "/use-cases" },
         ])}
       />
+
       <PageHero
-        eyebrow="Use cases"
-        heading={useCasesPage.headline}
-        body={useCasesPage.subheadline}
+        eyebrow="Solutions"
+        heading="Brand-led work for the team you have."
+        body="From solo founders to lean marketing teams and agencies, CRISP brings brand context, human review and controlled CMS handoff into one practical workflow."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
         primaryCta={{
-          label: useCasesPage.primaryCta,
-          href: site.startUrl,
-          event: "cce_start_free_click",
+          label: cta.primary,
+          href: site.requestAccessHref,
+          event: "hero_cta_click",
         }}
-        secondaryCta={{
-          label: useCasesPage.secondaryCta,
-          href: useCasesPage.secondaryHref,
-          event: "cce_pricing_cta_click",
-        }}
+        secondaryCta={{ label: "See the proof", href: "/#proof" }}
       />
 
-      <Section tone="warm">
-        <div className="space-y-8">
-          {useCasesPage.cases.map((useCase) => (
-            <article key={useCase.id} className="glass-panel p-6 sm:p-8">
-              <h2 className="text-2xl font-semibold text-navy">{useCase.title}</h2>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-                {useCase.copy}
-              </p>
-              <ResponsiveDataTable
-                className="mt-6"
-                headers={["Need", "CRISP workflow"]}
-                rows={useCase.workflow.map((row) => [row.need, row.workflow])}
-                minWidth="480px"
-              />
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button href={site.startUrl} event="cce_start_free_click">
-                  {useCase.cta}
-                </Button>
+      <Section tone="snow">
+        <SectionHeader
+          eyebrow="By team profile"
+          heading="Find your workflow"
+        />
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {USE_CASES.map((item) => (
+            <article
+              key={item.href}
+              className="flex flex-col justify-between border-t border-[#929C91] p-6"
+            >
+              <div>
+                <h3 className="crisp-h3 text-[#172522]">{item.title}</h3>
+                <p className="mt-3 text-base leading-7 text-[#52655C]">
+                  {item.summary}
+                </p>
+                <p className="mt-4 border-t border-[#D9DED5] pt-4 text-xs leading-5 text-[#172522]">
+                  <strong className="font-bold">Primary focus:</strong>{" "}
+                  {item.focus}
+                </p>
+              </div>
+              <div className="mt-6">
                 <Link
-                  href={`/use-cases/${useCase.id}`}
-                  className="inline-flex items-center text-sm font-medium text-accent hover:text-accent-hover"
+                  href={item.href}
+                  className="font-display text-sm font-semibold text-[#172522] underline underline-offset-4 hover:text-[#52655C]"
                 >
-                  Read the full workflow &rarr;
+                  Read {item.title.toLowerCase()} guide &rarr;
                 </Link>
               </div>
             </article>
@@ -72,24 +103,10 @@ export default function UseCasesPage() {
         </div>
       </Section>
 
-      <Section>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xl font-medium text-navy">{useCasesPage.finalCta}</p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={site.startUrl} size="lg" event="cce_start_free_click">
-              Start free, no card required
-            </Button>
-            <Button href="/pricing" variant="secondary" size="lg" event="cce_pricing_cta_click">
-              Compare plans
-            </Button>
-            <Button href="/blog" variant="secondary" size="lg" event="cce_blog_cta_click">
-              Read the blog
-            </Button>
-          </div>
-        </div>
-      </Section>
-
-      <FinalCTA />
+      <FinalCtaBand
+        secondaryLabel="View integrations"
+        secondaryHref="/integrations"
+      />
     </>
   );
 }

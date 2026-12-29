@@ -2,93 +2,92 @@ import type { LandingPageContent } from "@/content/landing-page";
 
 export const freePlannerLandingPage: LandingPageContent = {
   path: "/free-ai-content-planner",
-  seoTitle: "Free AI Content Planner for Founders | CRISP Content Engine",
+  seoTitle: "Editorial Workflow & AI Content Planning Guide | CRISP",
   description:
-    "Start free with CRISP Content Engine and build a structured content planner for LinkedIn, X and blog workflows without a credit card.",
-  eyebrow: "Free Plan",
-  headline: "Free AI content planner for founders and consultants",
+    "Structure your brand context, editorial briefs and human review workflow with CRISP before moving drafts into your CMS.",
+  eyebrow: "Editorial Planning",
+  headline: "Plan brand-led AI content without starting from a blank prompt",
   heroCopy:
-    "Start with a free content system that helps you create structure before you upgrade. CRISP Content Engine gives you a brand profile, limited monthly exports, AI image prompts and a practical way to begin turning ideas into a content rhythm.",
-  primaryCta: "Start free, no credit card",
-  primaryCtaHref: "start",
-  primaryCtaEvent: "cce_start_free_click",
+    "Most AI content planners stop at a list of dates. CRISP connects your brand profile, structured briefs, human review and controlled CMS draft handoff so planning turns into publish-ready work your team actually trusts.",
+  primaryCta: "Request access",
+  primaryCtaHref: "contact",
+  primaryCtaEvent: "cce_contact_sales_click",
   sections: [
     {
       type: "cards",
-      heading: "What the free plan includes",
-      cards: [
-        { title: "4 LinkedIn posts per month, export", body: "Build a LinkedIn rhythm with copy-ready drafts." },
-        { title: "4 X posts per month, export", body: "Prepare short-form content from the same strategy." },
-        { title: "1 blog outline per month, export", body: "Start longer-form planning without overcommitting." },
-        { title: "AI image prompts included", body: "Add visual direction connected to the post." },
-        { title: "Manual posting", body: "Review and publish on your terms." },
-        { title: "No credit card required", body: "Create a brand profile and test the workflow first." },
-      ],
-    },
-    {
-      type: "cards",
-      heading: "Who the free plan is for",
+      heading: "What a working editorial plan needs",
       cards: [
         {
-          title: "Founders testing a content rhythm",
-          body: "Build structure before the business scales content volume.",
+          title: "Structured brand context (C01 Pilot)",
+          body: "Store audience, tone rules, offers and exclusions once so every brief starts from accurate brand knowledge.",
         },
         {
-          title: "Consultants building authority",
-          body: "Turn expertise into a repeatable publishing process.",
+          title: "Repeatable topic pillars",
+          body: "Connect recurring business expertise and buyer questions to planned drafts rather than chasing ad-hoc prompts.",
         },
         {
-          title: "Small businesses getting organised",
-          body: "Move from scattered notes to a visible queue.",
+          title: "Researched first drafts (C02 Pilot)",
+          body: "Move from brief to brand-contextual draft without copy-pasting long context prompts into generic chat windows.",
         },
         {
-          title: "Creators moving beyond random posting",
-          body: "Replace one-off prompts with brand context.",
+          title: "Exact-revision human review (C03 Pilot)",
+          body: "Keep editors in control with explicit revision approval before any draft moves forward.",
+        },
+        {
+          title: "Draft-only CMS handoff (C05 Pilot)",
+          body: "Transfer approved revisions to Payload CMS as drafts only; Webflow (C06) and WordPress (C07) connectors are Planned.",
+        },
+        {
+          title: "Transparent pilot onboarding (C12)",
+          body: "Request pilot access to discuss your editorial workflow and current terms.",
         },
       ],
     },
     {
-      type: "table",
-      heading: "What happens when you are ready to upgrade",
-      table: {
-        headers: ["When you need", "Plan"],
-        rows: [
-          ["LinkedIn auto-publishing", "Creator"],
-          ["Meta publishing", "Growth"],
-          ["More content volume", "Pro"],
-          ["Multiple brands", "Pro or Scale"],
-          ["Custom limits and onboarding", "Scale"],
-        ],
-      },
+      type: "steps",
+      heading: "Four steps to replace spreadsheet planning",
+      steps: [
+        {
+          title: "Document your brand rules",
+          body: "Capture voice, target readers, verified facts and explicit claims you will never make.",
+        },
+        {
+          title: "Map weekly or monthly themes",
+          body: "Group topics around real customer questions and commercial priorities.",
+        },
+        {
+          title: "Review exact revisions",
+          body: "Assign a human owner to verify accuracy, tone and evidence before signoff.",
+        },
+        {
+          title: "Hand off as a CMS draft",
+          body: "Deliver approved copy into your CMS draft queue and publish on your own schedule.",
+        },
+      ],
     },
   ],
   faq: [
     {
-      question: "Is the free plan actually free?",
+      question: "Is there a self-serve free tier available right now?",
       answer:
-        "Yes. The free plan does not require a credit card. You can create a brand profile, generate posts and export content without paying anything.",
+        "Request access to discuss current pilot availability and terms.",
     },
     {
-      question: "What is the difference between the free plan and paid plans?",
+      question: "How is this different from a standard content calendar?",
       answer:
-        "The free plan includes four LinkedIn posts, four X posts and one blog outline per month with manual export. Paid plans add higher volume, auto-publishing, more channels and additional workflow features depending on the plan.",
-    },
-    {
-      question: "Can I upgrade later without losing my content?",
-      answer:
-        "Yes. Your brand profile, drafts and queue carry over when you upgrade. Upgrading adds new capabilities rather than replacing what you have already set up.",
+        "A calendar only tracks dates. CRISP connects brand context, drafting, exact-revision human approval and controlled CMS draft handoff in one workflow.",
     },
   ],
-  finalCtaHeading: "Start building your content system for free",
+  finalCtaHeading: "Move from spreadsheets to a brand-led editorial workflow.",
   finalCtaCopy:
-    "Create a brand profile, generate your first drafts and build a publishing rhythm without a credit card.",
-  finalCta: "Start free",
-  finalCtaHref: "start",
-  finalCtaEvent: "cce_start_free_click",
+    "Request pilot access to evaluate brand context, human review and draft-only CMS handoff with your team.",
+  finalCta: "Request access",
+  finalCtaHref: "contact",
+  finalCtaEvent: "cce_contact_sales_click",
   relatedLinks: [
-    { label: "Pricing", href: "/pricing" },
+    { label: "Product overview", href: "/product" },
     { label: "Brand profile", href: "/features/brand-profile" },
-    { label: "Founders use case", href: "/use-cases/founders" },
-    { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },
+    { label: "Content calendar vs CRISP", href: "/compare/content-calendar-vs-content-engine" },
+    { label: "Pricing & pilot access", href: "/pricing" },
   ],
 };

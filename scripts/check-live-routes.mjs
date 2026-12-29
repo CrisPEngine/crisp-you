@@ -4,7 +4,7 @@
  * Run: BASE_URL=https://crisp-you.vercel.app npm run check:live-routes
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +15,7 @@ const SEO_STATIC = ["/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"
 
 function loadPaths() {
   try {
-    const output = execSync("npx --yes tsx scripts/get-routes.ts", {
+    const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/get-routes.ts"], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],

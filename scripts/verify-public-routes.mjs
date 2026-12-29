@@ -5,7 +5,7 @@
  * Optional live check: BASE_URL=http://localhost:3000 npm run verify:routes
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,7 +76,7 @@ function missingFrom(source, required, actual) {
 
 function loadRouteRegistry() {
   try {
-    const output = execSync("npx --yes tsx scripts/get-routes.ts", {
+    const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/get-routes.ts"], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],

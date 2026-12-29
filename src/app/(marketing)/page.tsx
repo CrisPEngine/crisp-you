@@ -1,58 +1,68 @@
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import {
-  organizationSchema,
-  websiteSchema,
-  softwareApplicationSchema,
-  faqPageSchema,
-} from "@/lib/schema";
+import { faqPageSchema, organizationSchema, softwareApplicationSchema, websiteSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { HeroSection } from "@/components/marketing/HeroSection";
-import { ProblemDiagnostic } from "@/components/marketing/ProblemDiagnostic";
-import { IdeaBranchSection } from "@/components/marketing/IdeaBranchSection";
-import { CapabilitySystem } from "@/components/marketing/CapabilitySystem";
-import { WorkflowMap } from "@/components/marketing/WorkflowMap";
-import { UseCasePanels } from "@/components/marketing/UseCasePanels";
-import { DifferentiationTable } from "@/components/marketing/DifferentiationTable";
-import { AIPositioningPanel } from "@/components/marketing/AIPositioningPanel";
-import { ChannelCards } from "@/components/marketing/ChannelCards";
-import { PricingSection } from "@/components/marketing/PricingSection";
-import { FAQSection } from "@/components/marketing/FAQSection";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
-import { MidPageCTA } from "@/components/marketing/MidPageCTA";
+import { HomeHero } from "@/components/crisp/HomeHero";
+import { BrandProofComparison } from "@/components/crisp/BrandProofComparison";
+import { ControlledHandoff } from "@/components/crisp/ControlledHandoff";
+import { Section } from "@/components/crisp/Section";
+import { FaqAccordion, type FaqItem } from "@/components/crisp/FaqAccordion";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 
 export const metadata = createMetadata({
-  title: "CRISP Content Engine | Build Consistent Visibility Without Burning Out",
-  description:
-    "CRISP Content Engine helps founders, consultants and lean teams turn ideas into a structured content system for LinkedIn, X, Meta and blog. Start free with no credit card required.",
+  title: "CRISP | Intelligence. Orchestrated.",
+  description: "Put your brand’s intelligence to work. Explore the CRISP pilot for brand-led research, editorial review and controlled CMS draft handoff.",
   path: "/",
 });
+
+const audiences = [
+  ["Founders and SMEs", "Give every draft a consistent starting point, even when marketing is one of many jobs.", "/use-cases/founders"],
+  ["Marketing teams", "Give writers and reviewers one workflow from brief through sign-off.", "/use-cases/lean-teams"],
+  ["Agencies and consultants", "Carry the client’s voice, audience and approved facts into the brief and review.", "/use-cases/agencies"],
+  ["Larger organisations", "Evaluate how editorial approval and draft delivery fit your existing controls.", "/trust"],
+] as const;
+
+const faq: readonly FaqItem[] = [
+  { question: "How is CRISP different from a general-purpose AI tool?", answer: "A chat tool responds to a prompt. CRISP’s editorial pilot brings the brand brief, research and human review into the same workflow, with a separate step for sending a reviewed draft to a supported destination." },
+  { question: "Which CMS can I use?", answer: "Payload CMS draft handoff is a pilot capability. Webflow and WordPress connectors are planned. You can evaluate brand context, drafting and review with the team before discussing a destination." },
+  { question: "Who publishes the work?", answer: "Your team decides when a draft is ready. Publishing is a separate action handled in your CMS by an authorised editor." },
+  { question: "How do I get access?", answer: "Use Request access to email the CRISP team about your workflow and discuss pilot fit, availability and terms." },
+];
 
 export default function HomePage() {
   return (
     <>
-      <StructuredData
-        data={[
-          organizationSchema(),
-          websiteSchema(),
-          softwareApplicationSchema(),
-          faqPageSchema(),
-        ]}
-      />
-      <HeroSection />
-      <ProblemDiagnostic />
-      <IdeaBranchSection />
-      <CapabilitySystem />
-      <div className="bg-background-elevated pb-16 sm:pb-20">
-        <MidPageCTA />
-      </div>
-      <WorkflowMap />
-      <UseCasePanels />
-      <DifferentiationTable />
-      <AIPositioningPanel />
-      <ChannelCards />
-      <PricingSection id="pricing" />
-      <FAQSection />
-      <FinalCTA />
+      <PageViewTracker event="landing_view" props={{ page: "/" }} />
+      <StructuredData data={[organizationSchema(), websiteSchema(), softwareApplicationSchema(), faqPageSchema(faq)]} />
+      <HomeHero />
+      <BrandProofComparison />
+      <ControlledHandoff />
+      <Section tone="alpine">
+        <div className="grid gap-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div>
+            <h2 className="crisp-h2 max-w-[15ch]">Good work starts with what your business knows.</h2>
+            <p className="crisp-body mt-5 max-w-[40ch] text-[var(--color-muted)]">Editorial work is the first CRISP workflow. Our broader direction is to connect the knowledge teams rely on with the work they do and the tools they already use.</p>
+          </div>
+          <ul className="crisp-editorial-list">
+            {audiences.map(([who, detail, href]) => (
+              <li key={href}>
+                <Link href={href} className="crisp-editorial-link">
+                  <span><strong>{who}</strong><span>{detail}</span></span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+      <Section tone="snow" borderTop compact>
+        <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <h2 className="crisp-h2">Before you start.</h2>
+          <FaqAccordion items={faq} />
+        </div>
+      </Section>
+      <FinalCtaBand heading="Bring your own brief." body="Tell us what your team needs to produce, who reviews it and where it goes. We’ll discuss where the CRISP pilot fits." secondaryLabel="Explore the product" />
     </>
   );
 }

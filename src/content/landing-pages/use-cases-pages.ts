@@ -11,7 +11,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     headline: "A content system for founders who need visibility to keep moving",
     heroCopy:
       "Founders usually have the clearest point of view in the business, but the least time to turn it into consistent content. CRISP Content Engine captures the brand, offer and expertise, then turns those inputs into a workflow that supports regular publishing without making content a second full-time job.",
-    primaryCta: "Start free, no card required",
+    primaryCta: "Request access",
     primaryCtaHref: "start",
     primaryCtaEvent: "cce_start_free_click",
     secondaryCta: "See founder workflow",
@@ -44,7 +44,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
             body: "Quality checks happen too late or not at all, which makes publishing feel risky.",
           },
           {
-            title: "Export or auto-publishing path",
+            title: "Editorial handoff",
             body: "Approved content still needs manual handling even after the hard work is done.",
           },
         ],
@@ -64,7 +64,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
           },
           {
             title: "Generate the queue",
-            body: "Turn ideas into LinkedIn posts, X drafts, Meta captions and blog content depending on the plan. Each item carries its own channel, status and publishing path.",
+            body: "Prepare drafts for the formats your team needs, then decide who reviews each draft and where the finished work belongs.",
           },
           {
             title: "Review with context",
@@ -72,7 +72,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
           },
           {
             title: "Export or publish",
-            body: "Approved content can be exported or auto-published where the plan and connected channel support it. The workflow stays practical because publishing is matched to the plan and platform reality.",
+            body: "Keep the reviewed version available to the person who publishes it. If you use Payload, ask about the draft handoff pilot.",
           },
         ],
       },
@@ -85,7 +85,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
           rows: [
             [
               "Regular LinkedIn visibility",
-              "Brand profile, LinkedIn drafts, review and auto-publishing on supported plans",
+              "Brand brief, LinkedIn drafts and editorial review",
               "A clearer weekly rhythm that does not depend on finding spare time",
             ],
             [
@@ -126,13 +126,13 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
       {
         question: "Can I start on the free plan?",
         answer:
-          "Yes. Starter is a free forever plan that includes a brand profile and limited monthly content generation. No credit card is required, so you can build the structure and test the workflow before deciding whether to upgrade.",
+          "Request access to discuss your publishing rhythm and whether the editorial pilot is a fit.",
       },
     ],
-    finalCtaHeading: "Start free and build your founder content rhythm",
+    finalCtaHeading: "Build a repeatable editorial rhythm",
     finalCtaCopy:
-      "Create a brand profile, generate your first drafts and see whether the workflow fits how you actually work. No credit card required on Starter.",
-    finalCta: "Start free, no card required",
+      "Bring a brand brief and a topic you want to develop. We’ll help you evaluate the pilot against that work.",
+    finalCta: "Request access",
     finalCtaHref: "start",
     finalCtaEvent: "cce_start_free_click",
     relatedLinks: [
@@ -153,7 +153,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     headline: "A content workflow for consultants who sell expertise",
     heroCopy:
       "Consultants win trust before they win the work. CRISP Content Engine helps turn experience, opinions, client lessons and practical frameworks into consistent content that supports authority without sounding generic.",
-    primaryCta: "Start free, no card required",
+    primaryCta: "Request access",
     primaryCtaHref: "start",
     primaryCtaEvent: "cce_start_free_click",
     secondaryCta: "See consultant workflow",
@@ -255,13 +255,13 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
       {
         question: "Does the blog workflow require a paid plan?",
         answer:
-          "Blog article generation is available on paid plans. Starter includes LinkedIn and X drafts so consultants can build the habit and test the workflow before upgrading for longer-form content.",
+          "Bring the formats and workflow you need to the pilot conversation, including long-form articles if those matter to your business.",
       },
     ],
     finalCtaHeading: "Turn expertise into consistent content",
     finalCtaCopy:
-      "Build a brand profile, set your thought leadership themes and start generating drafts. No credit card required on Starter.",
-    finalCta: "Start free, no card required",
+      "Bring your audience, thought leadership themes and an example brief to the pilot conversation.",
+    finalCta: "Request access",
     finalCtaHref: "start",
     finalCtaEvent: "cce_start_free_click",
     relatedLinks: [
@@ -272,141 +272,40 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     ],
   },
 
-  // ─── Agencies ─────────────────────────────────────────────────────────────
   {
     path: "/use-cases/agencies",
-    seoTitle: "Content Workflow for Agencies | CRISP Content Engine",
-    description:
-      "Manage multi-brand content workflows with brand profiles, content queues, review paths and custom Scale support in CRISP Content Engine.",
-    eyebrow: "Use cases",
-    headline: "A content workflow for agencies and multi-brand operators",
-    heroCopy:
-      "Agencies need repeatable production without flattening every client into the same voice. CRISP Content Engine gives operators a clearer way to manage brand context, draft queues, review stages and publishing paths across multiple brands.",
-    primaryCta: "Contact sales",
+    seoTitle: "Editorial Workflow for Agencies | CRISP",
+    description: "Evaluate the CRISP editorial pilot with a client brief, defined brand context and a clear review process.",
+    eyebrow: "Agencies",
+    headline: "A repeatable process for distinct client voices",
+    heroCopy: "Each client has their own audience, language and boundaries. Start the CRISP pilot with one client workflow and see how well the brief carries through research, drafting and review.",
+    primaryCta: "Request access",
     primaryCtaHref: "contact",
     primaryCtaEvent: "cce_contact_sales_click",
-    secondaryCta: "View pricing",
-    secondaryCtaHref: "/pricing",
-    secondaryCtaEvent: "cce_pricing_cta_click",
     sections: [
       {
-        type: "cards",
-        heading: "The agency content problem",
-        body: "Multi-brand content gets messy when brand context, draft production, approvals and publishing live across disconnected tools. The work may be repeatable, but quality drops when every client starts from the same generic process.",
-        cards: [
-          {
-            title: "Separate brand profiles",
-            body: "Each client needs distinct voice, audience and rules that do not bleed into other client work.",
-          },
-          {
-            title: "Content queue per brand",
-            body: "Drafts need to stay visible with channel, status and next action clearly labelled per client.",
-          },
-          {
-            title: "Review-ready drafts",
-            body: "Approvals need to happen before export or publishing so quality checks are built into the workflow.",
-          },
-          {
-            title: "Export and auto-publish paths",
-            body: "Publishing needs to match the plan and the platform reality for each client, not a one-size approach.",
-          },
-          {
-            title: "Higher-volume plans",
-            body: "Pro supports larger monthly output across multiple brands without having to manage separate tools.",
-          },
-          {
-            title: "Custom Scale support",
-            body: "Scale is available for agencies that need custom limits, additional seats and structured onboarding.",
-          },
+        type: "steps",
+        heading: "Run a pilot around a client brief",
+        steps: [
+          { title: "Agree on the brief", body: "Capture the client’s voice, evidence, approved offers and claims the account team needs to avoid." },
+          { title: "Review a specific draft", body: "Give the reviewer one version to edit or approve, with the research and brand context at hand." },
+          { title: "Choose the destination", body: "Discuss whether the Payload draft pilot fits your client’s stack. Keep publication with the people who already own it." },
         ],
       },
-      {
-        type: "cards",
-        heading: "Where CRISP fits in an agency stack",
-        body: "CRISP does not replace the tools agencies already use for client communication, scheduling or reporting. It gives the production layer a structure so brand context, drafts and approvals stay organised across clients.",
-        cards: [
-          {
-            title: "Brand context layer",
-            body: "Store each client's voice, audience, offers, exclusions and content rules in a separate brand profile so every draft starts from the right foundation.",
-          },
-          {
-            title: "Draft production layer",
-            body: "Generate LinkedIn, X, Meta and blog drafts from stored brand context rather than starting from a blank prompt for every client session.",
-          },
-          {
-            title: "Review and approval layer",
-            body: "Keep a visible queue with draft statuses so the team and clients can see what is in review, what is approved and what still needs attention.",
-          },
-          {
-            title: "Publishing and export layer",
-            body: "Move approved content through auto-publish or export paths depending on the plan, the channel and the client's preferences.",
-          },
-        ],
-      },
-      {
-        type: "table",
-        heading: "The agency workflow inside CRISP",
-        body: "Each row shows a common agency content challenge, the CRISP workflow that addresses it and the outcome the agency can expect.",
-        table: {
-          headers: ["Agency need", "CRISP workflow", "Outcome"],
-          rows: [
-            [
-              "Manage multiple client brands",
-              "Pro supports up to 3 brands and Scale supports custom brand limits with tailored onboarding",
-              "More structured delivery without tools bleeding across client accounts",
-            ],
-            [
-              "Protect each client's voice",
-              "Separate brand profiles with distinct tone, audience, offers and content rules per client",
-              "Less generic content and a clearer quality baseline for each brand",
-            ],
-            [
-              "Increase monthly output",
-              "Higher monthly allowances on Pro and custom content limits on Scale",
-              "More production capacity without adding manual effort per draft",
-            ],
-            [
-              "Support client review and approval",
-              "Draft statuses and approval workflow keep every item in a reviewable state before export",
-              "A cleaner client-ready process that does not depend on spreadsheets or email threads",
-            ],
-            [
-              "Custom support and onboarding",
-              "Scale plan for custom limits, additional seats and structured agency onboarding",
-              "A better fit for operators who need the workflow to match their delivery standards",
-            ],
-          ],
-        },
-      },
     ],
-    faq: [
-      {
-        question: "How many brands can I manage?",
-        answer:
-          "Pro supports up to 3 brands. Scale is designed for agencies that need custom brand limits, additional seats and dedicated onboarding. Contact the CRISP team to discuss Scale requirements.",
-      },
-      {
-        question: "Can my team members access the same account?",
-        answer:
-          "Additional seats are part of the Scale plan roadmap. If your team needs shared access now, contact the CRISP team through the Scale enquiry route to discuss what is currently possible.",
-      },
-      {
-        question: "What is Scale and how do I access it?",
-        answer:
-          "Scale is the custom plan for agencies and larger operators that need limits, seats and onboarding tailored to their delivery model. Use the contact form or email enquiries@crispdigital.io to start a conversation.",
-      },
-    ],
-    finalCtaHeading: "Explore multi-brand workflows with CRISP",
-    finalCtaCopy:
-      "For agencies ready to move content production onto a structured platform, contact the CRISP team to discuss Scale or start with Pro and build from there.",
-    finalCta: "Contact sales",
+    faq: [{
+      question: "Can we run several client brands or share workspace access?",
+      answer: "Tell us how you separate clients, assign reviewers and manage access. Workspace capacity and commercial terms are confirmed during pilot evaluation.",
+    }],
+    finalCtaHeading: "Evaluate CRISP with a client workflow",
+    finalCtaCopy: "Bring an example brief and describe the reviews and destinations it needs to pass through.",
+    finalCta: "Request access",
     finalCtaHref: "contact",
     finalCtaEvent: "cce_contact_sales_click",
     relatedLinks: [
       { label: "Content queue", href: "/features/content-queue" },
       { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "Contact for Scale", href: "/contact" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Pilot access", href: "/pricing" },
     ],
   },
 
@@ -420,7 +319,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     headline: "A shared content workflow for lean marketing teams",
     heroCopy:
       "Small teams often know what needs to be published, but the process gets split across documents, chats, spreadsheets and publishing tools. CRISP Content Engine gives the team one structured workflow for brand context, drafts, review and channel outputs.",
-    primaryCta: "Start free, no card required",
+    primaryCta: "Request access",
     primaryCtaHref: "start",
     primaryCtaEvent: "cce_start_free_click",
     secondaryCta: "Compare plans",
@@ -449,8 +348,8 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
             body: "LinkedIn, X, Meta and blog outputs come from one workflow rather than separate processes per platform.",
           },
           {
-            title: "Meta and LinkedIn publishing",
-            body: "Auto-publish is available where the plan and platform connection support it, reducing manual steps.",
+            title: "Channel handoff",
+            body: "Agree who will take the approved copy into the channel’s publishing tools.",
           },
           {
             title: "Blog and X export",
@@ -487,7 +386,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
             ],
             [
               "Uncertainty about when to upgrade",
-              "Move from Starter to Growth or Pro as output needs grow",
+              "Discuss volumes and reviewer access as part of pilot evaluation",
               "Cost matches the team's content maturity rather than requiring an upfront commitment",
             ],
           ],
@@ -503,18 +402,18 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
       {
         question: "Which plan is right for a small team?",
         answer:
-          "Starter is free and works well for teams that want to build the structure before committing to a plan. Growth and Pro add more monthly output, blog article workflows and additional brand support as the team's needs grow. The pricing page has a full plan comparison.",
+          "Start with one workflow that is representative of your team’s work. Request access to discuss availability and terms.",
       },
       {
         question: "Does CRISP work with our existing tools?",
         answer:
-          "CRISP does not replace scheduling or analytics tools the team already uses. It handles the content production layer, which includes brand context, drafts, review and publishing paths. Approved content can be exported for use in other tools or auto-published where the plan and platform support it.",
+          "Keep your scheduling and analytics tools. Evaluate CRISP for bringing brand context, drafts and review together before publication.",
       },
     ],
     finalCtaHeading: "Give the team a content workflow",
     finalCtaCopy:
       "Start with a shared brand profile, build a visible draft queue and give the team a process that does not fall apart when delivery gets busy.",
-    finalCta: "Start free, no card required",
+    finalCta: "Request access",
     finalCtaHref: "start",
     finalCtaEvent: "cce_start_free_click",
     relatedLinks: [

@@ -1,4 +1,5 @@
 import { Button } from "./Button";
+import { PlatformText } from "./PlatformText";
 import { cn } from "@/lib/utils";
 import type { AnalyticsEvent } from "@/lib/analytics";
 
@@ -50,7 +51,7 @@ export function PageHero({
               i === 0 ? "mt-4 sm:mt-5" : "mt-3",
             )}
           >
-            {paragraph}
+            <PlatformText as="span">{paragraph}</PlatformText>
           </p>
         ))}
         {(primaryCta || secondaryCta) && (

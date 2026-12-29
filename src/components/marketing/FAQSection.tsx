@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { faq as homepageFaq } from "@/content/marketing";
 import { cn } from "@/lib/utils";
+import { PlatformText } from "./PlatformText";
 
 type FaqItem = { question: string; answer: string };
 
@@ -51,7 +52,9 @@ export function FAQSection({
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                   >
-                    <span className="text-[15px] font-medium text-navy">{item.question}</span>
+                    <span className="text-[15px] font-medium text-navy">
+                      <PlatformText>{item.question}</PlatformText>
+                    </span>
                     <span
                       className={cn(
                         "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all",
@@ -84,7 +87,7 @@ export function FAQSection({
                 >
                   <div className="overflow-hidden">
                     <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
-                      {item.answer}
+                      <PlatformText as="span">{item.answer}</PlatformText>
                     </p>
                   </div>
                 </div>
