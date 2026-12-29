@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
+import { validAccessMailbox } from "@/lib/access-mailbox";
 import { trackEvent } from "@/lib/analytics";
 import { CrispButton } from "./Button";
 import { toast } from "./Toaster";
 
-const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+
 
 export function RequestAccessForm({ serverDelivery = false, preview = false }: { serverDelivery?: boolean; preview?: boolean }) {
   const [workflow, setWorkflow] = useState("");
@@ -15,12 +16,12 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
   const [replyTo, setReplyTo] = useState("");
   const [website, setWebsite] = useState("");
   const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<{ status: "accepted" | "error"; message: string }>();
+  const [result, setResult] = useState<{ status: "accepted" | "error"; message: string; reference?: string }>();
   const [emailError, setEmailError] = useState("");
   const emailField = useRef<HTMLInputElement>(null);
   const confirmation = useRef<HTMLHeadingElement>(null);
   const attempt = useRef<{ requestId: string; email: string; workflow: string }>(null);
-  const subject = "CRISP pilot access";
+  const subject = "CRISP access request";
   const address = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}`;
   const draft = workflow.trim();
   const email = draft ? `${address}&body=${encodeURIComponent(draft)}` : address;
@@ -47,7 +48,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
     event.preventDefault();
     if (!serverDelivery || pending) return;
     const emailValue = replyTo.trim();
-    if (!EMAIL.test(emailValue)) {
+    if (!validAccessMailbox(emailValue)) {
       setEmailError(emailValue ? "Enter an email address in the format name@example.com." : "Enter an email address so we can reply.");
       emailField.current?.focus();
       return;
@@ -65,18 +66,19 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
         signal: AbortSignal.timeout(12_000),
       });
       if (receipt.status === 422 || receipt.status === 413) {
-        setResult({ status: "error", message: "Check your email address and keep the note under 1,200 characters, then send it again." });
+        setResult({ status: "error", message: "Check your email address and keep the note to 1,200 characters or fewer, then try again." });
         return;
       }
       if (receipt.status === 429) {
-        setResult({ status: "error", message: "Too many requests just now. Wait a minute and send it again, or email us using the link below." });
+        setResult({ status: "error", message: "Too many requests just now. Wait before trying again, or email us using the link below." });
         return;
       }
-      if (receipt.status !== 202 || (await receipt.json()).ok !== true) throw new Error("Delivery unconfirmed");
+      const accepted = receipt.status === 202 ? await receipt.json() : null;
+      if (accepted?.ok !== true || accepted.requestId !== attempt.current.requestId) throw new Error("Delivery unconfirmed");
       trackEvent("access_request_accepted", { page: "/contact" });
-      setResult({ status: "accepted", message: "The CRISP team will reply to the address you gave." });
+      setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave." });
     } catch {
-      setResult({ status: "error", message: "We couldn’t confirm your request was accepted. Send it again: a repeat won’t create a second request. Or email us using the link below." });
+      setResult({ status: "error", message: "We couldn’t confirm your request was accepted. You can retry here without changing the details. Or email us using the link below." });
     } finally {
       setPending(false);
     }
@@ -96,11 +98,12 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
           <h2 id="request-heading" ref={confirmation} tabIndex={-1} className="crisp-h2 outline-none">Request accepted for delivery.</h2>
           <p role="status" className="crisp-body mt-4 max-w-[46ch]">{result.message}</p>
           <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">This confirms our delivery service took the request. It isn’t confirmation that someone has read it yet.</p>
+          {result.reference && <p className="mt-2 break-all text-sm text-[var(--color-muted)]">Request reference: {result.reference}</p>}
           <div className="mt-6"><CrispButton href="/demo" variant="secondary">Look through the demo</CrispButton></div>
         </div>
       ) : (
         <>
-          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Request pilot access" : "Email a pilot request"}</h2>
+          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Request access to CRISP" : "Email an access request"}</h2>
           {preview && !serverDelivery && (
             <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>This is a preview of the site.</strong> The request form is switched off here. The button below opens your own email app instead.</p>
           )}

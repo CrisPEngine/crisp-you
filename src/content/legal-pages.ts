@@ -46,7 +46,7 @@ export const privacyPolicyPage: LegalPageContent = {
   description:
     "Read how CRISP Content Engine collects, uses and protects personal data, account information, brand content and connected publishing data.",
   path: "/privacy",
-  updated: "Updated: 29 May 2026",
+  updated: "Updated: 29 December 2026",
   intro: [
     "This Privacy Policy explains how CRISP Content Engine collects, uses and protects personal data when you visit crisp.you, use app.crispdigital.io or interact with CRISP Content Engine services. CRISP Content Engine is created and developed by CrisP Digital trading as ABL International FZE, registered in the United Arab Emirates.",
   ],
@@ -95,7 +95,7 @@ export const privacyPolicyPage: LegalPageContent = {
         },
         {
           title: "Support and communication data",
-          body: "Messages, enquiries, feedback and other information you send to us.",
+          body: "When you use the crisp.you access request form, Resend delivers your reply email address, optional business note and request reference to our enquiries inbox so our team can respond. Submitting this form does not sign you up for marketing emails. We also receive messages or feedback you choose to send to us directly.",
         },
         {
           title: "Connected publishing data",

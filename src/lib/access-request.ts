@@ -1,34 +1,25 @@
 import { jsonBody, response } from "../cms/content-api/transport";
 import { isHostedPreview } from "../config/deployment";
 import { site } from "../config/site";
+import { accessEmail } from "./access-email";
+import { validAccessMailbox, validAccessSender } from "./access-mailbox";
 
-type DeliveryConfig = { endpoint: URL; token: string; from: string | null; test: boolean };
+type DeliveryConfig = { token: string; from: string; test: boolean };
 type AccessRequest = { requestId: string; email: string; workflow: string };
 
-/** The transactional provider the CRISP application already uses. Any other URL is an HTTPS relay. */
+/** This public form can send to one transactional provider, never an arbitrary relay. */
 const RESEND = "https://api.resend.com/emails";
+const PREVIEW_BRANCH = "release/crisp-launch";
 
-/**
- * Hosted previews never deliver unless the owner sets the separate preview flag for an
- * authorised test. Those messages are marked as tests in the subject.
- */
 function deliveryConfig(): DeliveryConfig | null {
   if (process.env.WEBSITE_ACCESS_DELIVERY_ENABLED !== "true") return null;
   const test = isHostedPreview();
-  if (test && process.env.WEBSITE_ACCESS_DELIVERY_PREVIEW_TEST !== "true") return null;
+  if (test && (process.env.WEBSITE_ACCESS_DELIVERY_PREVIEW_TEST !== "true"
+    || process.env.VERCEL_GIT_COMMIT_REF !== PREVIEW_BRANCH)) return null;
   const token = process.env.WEBSITE_ACCESS_DELIVERY_TOKEN;
-  const address = process.env.WEBSITE_ACCESS_DELIVERY_URL;
-  if (!token || !address) return null;
-  try {
-    const endpoint = new URL(address);
-    if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.hash) return null;
-    const sender = process.env.WEBSITE_ACCESS_DELIVERY_FROM?.trim() || null;
-    // The provider needs a verified sender. Without one the form stays off instead of failing for visitors.
-    if (endpoint.href === RESEND && !(sender && /^[^\r\n]*[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>?$/.test(sender))) return null;
-    return { endpoint, token, from: endpoint.href === RESEND ? sender : null, test };
-  } catch {
-    return null;
-  }
+  const from = process.env.WEBSITE_ACCESS_DELIVERY_FROM?.trim();
+  if (process.env.WEBSITE_ACCESS_DELIVERY_URL !== RESEND || !token || !from || !validAccessSender(from)) return null;
+  return { token, from, test };
 }
 
 export function accessDeliveryEnabled() {
@@ -74,21 +65,18 @@ function overLimit(request: Request, requestId: string) {
 
 function deliveryBody({ from, test }: DeliveryConfig, { requestId, email, workflow }: AccessRequest) {
   const note = workflow.trim();
-  if (!from) return { requestId, recipient: site.contactEmail, replyTo: email, workflow: note };
   return {
     from, to: [site.contactEmail], reply_to: email,
-    subject: `${test ? "[TEST] " : ""}CRISP pilot request`,
-    text: [`Reply to: ${email}`, "", note || "No note was added.", "", `Request ${requestId}, sent from the form on ${site.url}/contact`].join("\n"),
+    ...accessEmail({ requestId, email, workflow: note }, test),
   };
 }
 
-/** Success needs a receipt: the relay's 202 with the same id, or the provider's 200 with a message id. */
-async function confirmed(receipt: Response, config: DeliveryConfig, requestId: string) {
-  if (receipt.status !== (config.from ? 200 : 202)) return false;
+/** Provider acceptance is not evidence of mailbox delivery. */
+async function confirmed(receipt: Response) {
+  if (receipt.status !== 200) return false;
   const result = await jsonBody(receipt, 4096);
   if (!("body" in result) || !result.body || typeof result.body !== "object") return false;
-  if (config.from) return "id" in result.body && typeof result.body.id === "string" && result.body.id.length > 0;
-  return "requestId" in result.body && result.body.requestId === requestId;
+  return "id" in result.body && typeof result.body.id === "string" && result.body.id.trim().length > 0;
 }
 
 export async function submitAccessRequest(request: Request) {
@@ -98,12 +86,15 @@ export async function submitAccessRequest(request: Request) {
 
   const parsed = await jsonBody(request, 8192);
   if ("code" in parsed) return response({ ok: false, code: parsed.code }, parsed.status);
-  const body = parsed.body as Record<string, unknown> | null;
+  if (!parsed.body || typeof parsed.body !== "object" || Array.isArray(parsed.body)) {
+    return response({ ok: false, code: "invalid_request" }, 422);
+  }
+  const body = parsed.body as Record<string, unknown>;
   const { requestId, email, workflow, website } = body ?? {};
   if (!body || Object.keys(body).length !== ("website" in body ? 4 : 3)
     || (website !== undefined && typeof website !== "string")
     || typeof requestId !== "string" || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/.test(requestId)
-    || typeof email !== "string" || email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)
+    || typeof email !== "string" || !validAccessMailbox(email)
     || typeof workflow !== "string" || workflow.length > 1200) {
     return response({ ok: false, code: "invalid_request" }, 422);
   }
@@ -113,13 +104,13 @@ export async function submitAccessRequest(request: Request) {
   if (overLimit(request, requestId)) return response({ ok: false, code: "try_later" }, 429);
 
   try {
-    const receipt = await fetch(delivery.endpoint, {
+    const receipt = await fetch(RESEND, {
       method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
       headers: { Authorization: `Bearer ${delivery.token}`, "Content-Type": "application/json", "Idempotency-Key": requestId },
       body: JSON.stringify(deliveryBody(delivery, { requestId, email, workflow })),
     });
     if (receipt.status === 429) return response({ ok: false, code: "try_later" }, 429);
-    if (await confirmed(receipt, delivery, requestId)) return response({ ok: true }, 202);
+    if (await confirmed(receipt)) return response({ ok: true, requestId }, 202);
   } catch {
     // A timeout or lost acknowledgement leaves delivery unconfirmed.
   }
