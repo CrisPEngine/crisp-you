@@ -6,7 +6,8 @@ import { WAYPOINT_SAMPLES } from "./route";
 import { trackEvent } from "@/lib/analytics";
 
 /** Must match the media query in Ascent.module.css. CSS alone decides the layout. */
-const PINNED = "(prefers-reduced-motion: no-preference) and (min-height: 600px)";
+// Below these heights the product view would cover the summit or the stage links. Matches Ascent.module.css.
+const PINNED = "(prefers-reduced-motion: no-preference) and (min-height: 660px) and (min-width: 360px), (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 600px)";
 
 export function AscentController({ children, className }: { children: React.ReactNode; className: string }) {
   const ref = useRef<HTMLDivElement>(null);

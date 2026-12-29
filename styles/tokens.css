@@ -63,3 +63,13 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-standard: 0ms; --motion-slow: 0ms; }
 }
+/* Interaction. Feedback is immediate; things that travel glide and settle. */
+:root {
+  --motion-press: 90ms;
+  --motion-travel: 420ms;
+  --ease-glide: cubic-bezier(.22,.9,.24,1);
+  --press-scale: .975;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-press: 0ms; --motion-travel: 0ms; --press-scale: 1; }
+}

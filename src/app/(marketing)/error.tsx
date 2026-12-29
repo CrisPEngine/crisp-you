@@ -1,41 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { Section } from "@/components/crisp/Section";
+import { CrispButton } from "@/components/crisp/Button";
 
-export default function GlobalError({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function MarketingError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5F4ED] px-6 py-20 text-[#172522]">
-      <div className="w-full max-w-lg border border-[#D9DED5] bg-[#FFFFFF] p-8">
-        <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#52655C]">
-          Unexpected error
-        </p>
-        <h1 className="crisp-h2 mt-3 text-[#172522]">
-          Something interrupted this view.
-        </h1>
-        <p className="mt-4 text-base leading-7 text-[#52655C]">
-          You can try reloading this section or return to the CRISP homepage.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={reset}
-            className="min-h-11 rounded-[4px] bg-[#D4F53C] px-5 py-2.5 font-display text-sm font-semibold text-[#172522] hover:bg-[#c5e62f]"
-          >
-            Try again
-          </button>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center rounded-[4px] border border-[#172522] px-5 py-2.5 font-display text-sm font-semibold text-[#172522] hover:bg-[#172522] hover:text-[#F5F4ED]"
-          >
-            Return home
-          </Link>
-        </div>
+    <Section tone="alpine">
+      <h1 className="crisp-h1 max-w-[14ch]">This page didn’t load.</h1>
+      <p className="crisp-body mt-5 max-w-[46ch] text-[var(--color-muted)]">Something went wrong on our side. Try again. If it keeps happening, email enquiries@crispdigital.io and tell us which page you were on.</p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <CrispButton onClick={reset}>Try again</CrispButton>
+        <CrispButton href="/" variant="secondary">Go to the homepage</CrispButton>
       </div>
-    </div>
+    </Section>
   );
 }

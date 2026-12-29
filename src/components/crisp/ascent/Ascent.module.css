@@ -39,7 +39,8 @@
 .step { border-bottom: 1px solid var(--color-dark-line); scroll-margin-top: calc(var(--stage-top) + 1rem); }
 .caption { display: grid; gap: var(--space-3) var(--space-7); padding-block: var(--space-7); }
 .caption h3 { font: 700 clamp(2.4rem, 5.2vw, 4.4rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
-.payoff { font: 500 clamp(1.1rem, 1.7vw, 1.4rem)/1.38 var(--font-display); max-width: 30ch; text-wrap: pretty; }
+.outcome { font: 600 clamp(1.2rem, 1.9vw, 1.55rem)/1.25 var(--font-display); letter-spacing: -.015em; max-width: 28ch; text-wrap: balance; }
+.payoff { max-width: 46ch; line-height: 1.5; color: var(--color-glacier); text-wrap: pretty; }
 .evidence { max-width: 38rem; }
 .count { font: 600 1rem/1 var(--font-display); color: var(--color-glacier); font-variant-numeric: tabular-nums; }
 .count strong { color: var(--color-summit); }
@@ -66,7 +67,7 @@
 
 @media (min-width: 900px) {
   .caption { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
-  .caption > figure { grid-column: 2; grid-row: 1 / span 5; }
+  .caption > figure { grid-column: 2; grid-row: 1 / span 6; }
 }
 
 .guide, .ink, .casing { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -75,7 +76,8 @@
 .ink { stroke: var(--color-summit); stroke-width: 4; }
 
 /* ---------- The pinned climb ---------- */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 660px) and (min-width: 360px),
+  (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 600px) {
   .track {
     /* lvh: a collapsing mobile toolbar must not change the length of the story. */
     --stage: calc(100vh - var(--stage-top));
@@ -142,9 +144,21 @@
     .frame { padding-top: var(--space-4); }
     .caption { gap: var(--space-2); width: 100%; max-width: 30rem; }
     .caption h3 { font-size: 2.35rem; }
-    .payoff { font-size: 1.06rem; }
+    .outcome { font-size: 1.15rem; }
+    .payoff { font-size: .94rem; line-height: 1.42; }
     .marker span { font-size: .95rem; }
     .marker:not([data-active]) span { visibility: hidden; }
+  }
+  /* Short phones keep the outcome and the evidence. The Demo page has the rest. */
+  @media (max-width: 599px) and (max-height: 759px) { .payoff { display: none; } }
+  /* Short laptop windows: the outcome and the evidence stay, and everything clears the stage links. */
+  @media (min-width: 600px) and (max-height: 859px) {
+    .frame { padding-top: var(--space-4); }
+    .caption { gap: var(--space-2); }
+    .caption h3 { font-size: 2.35rem; }
+    .outcome { font-size: 1.15rem; }
+    .actions { margin-top: var(--space-2); }
+    .payoff { display: none; }
   }
   /* On tablets the summit settles higher, so the field starts higher to stay behind it. */
   @media (min-width: 600px) and (max-width: 819px) { .plane { top: 37%; left: 34%; } }
@@ -154,4 +168,13 @@
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 820px) and (min-resolution: 1.3dppx),
   (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1280px) {
   .ridge { background-image: url("/brand/imagery/alpine/ridge-2304.webp"); }
+}
+
+/* On phones the summit fills the space beside the last button, so the demo link steps back.
+   The same link closes the page, and every earlier stage carries one. */
+@media (min-width: 360px) and (max-width: 599px) and (min-height: 660px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .actions > :nth-child(2) { display: none; }
+}
+@media (min-width: 360px) and (max-width: 599px) and (min-height: 660px) and (max-height: 699px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .more { display: none; }
 }

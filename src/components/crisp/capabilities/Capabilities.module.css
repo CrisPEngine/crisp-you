@@ -1,0 +1,82 @@
+.section { scroll-margin-top: var(--site-header-size); padding-block: var(--section-space); background: var(--color-mineral); color: var(--color-alpine); }
+.head { display: grid; gap: var(--space-3) var(--space-7); }
+.head p { max-width: 46ch; color: var(--color-glacier); }
+
+.row { container-type: inline-size; display: grid; gap: 2px; margin-top: var(--space-6); }
+.panel { position: relative; isolation: isolate; overflow: hidden; min-width: 0; background: var(--color-obsidian); }
+.panel > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) contrast(1.1); transition: filter var(--motion-travel) var(--ease-glide), scale 900ms var(--ease-glide); }
+/* A flat Mineral field cut on the brand diagonal carries the words. */
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-mineral); opacity: .72; transition: opacity var(--motion-travel) var(--ease-glide); }
+.panel[data-on]::before { opacity: .94; }
+.panel[data-on] > img { filter: brightness(.8) contrast(1.1); }
+
+.panel button { position: relative; display: grid; align-content: start; gap: .3rem; width: 100%; min-height: 5.6rem; padding: var(--space-5); padding-right: 3.5rem; text-align: left; cursor: pointer; }
+.panel button span { font: 700 clamp(1.45rem, 2.3vw, 2.05rem)/1.05 var(--font-display); letter-spacing: var(--tracking-section); }
+.panel button small { font: 500 1rem/1.35 var(--font-display); color: var(--color-glacier); }
+.panel button:focus-visible { outline-offset: -4px; }
+.panel button:active span { color: var(--color-summit); }
+/* Lime edge, on the open panel only. */
+.panel button::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 100%; height: 5px; background: var(--color-summit); scale: 0 1; transform-origin: left; transition: scale var(--motion-travel) var(--ease-glide); }
+.panel[data-on] button::before { scale: 1; }
+.panel button i { position: absolute; right: var(--space-5); top: 1.75rem; width: 1rem; height: 1rem; }
+.panel button i::before, .panel button i::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--color-summit); transition: rotate var(--motion-travel) var(--ease-glide), opacity var(--motion-standard); }
+.panel button i::after { rotate: 90deg; }
+.panel[data-on] button i::after { rotate: 0deg; }
+
+.body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--motion-travel) var(--ease-glide), visibility 0s var(--motion-travel); }
+.panel[data-on] .body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion-travel) var(--ease-glide); }
+.inner { min-height: 0; overflow: hidden; display: grid; gap: var(--space-5); padding: 0 var(--space-5); opacity: 0; filter: blur(6px); transition: opacity var(--motion-fast) var(--ease-crisp), filter var(--motion-fast) var(--ease-crisp); }
+.panel[data-on] .inner { opacity: 1; filter: none; transition: opacity var(--motion-travel) var(--ease-crisp) 90ms, filter var(--motion-travel) var(--ease-crisp) 90ms; }
+.inner::after { content: ""; height: 1px; }
+.text p { max-width: 48ch; line-height: 1.55; }
+.text a { margin-top: var(--space-2); color: var(--color-summit); }
+
+.sheet { align-self: start; background: var(--color-snow); color: var(--color-mineral); border-radius: var(--radius-control); overflow: hidden; }
+.caption { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1.15rem; background: var(--color-alpine); font: 600 .95rem/1.3 var(--font-display); }
+.caption span { font: 400 .82rem/1.5 var(--font-body); color: var(--color-muted); }
+.rule { padding: 1rem 1.15rem; background: var(--color-summit); font: 700 clamp(1.25rem, 2vw, 1.6rem)/1.12 var(--font-display); letter-spacing: var(--tracking-section); }
+.sheet dl > div { display: grid; grid-template-columns: 7.6rem 1fr; gap: 1rem; padding: .7rem 1.15rem; border-top: 1px solid var(--color-line); font-size: .95rem; line-height: 1.4; }
+.sheet dt { color: var(--color-muted); }
+.sheet dd { font-weight: 500; }
+.sheet table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; line-height: 1.35; }
+.sheet :is(th, td) { padding: .75rem .6rem .75rem 1.15rem; border-top: 1px solid var(--color-line); vertical-align: top; }
+.sheet thead th { border-top: 0; font: 600 1.02rem/1.25 var(--font-display); }
+.sheet thead td { border-top: 0; }
+.sheet tbody th { font-weight: 400; color: var(--color-muted); }
+.sheet tbody td { font-weight: 600; }
+.sheet [data-no] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.sheet tfoot :is(th, td) { border-top-color: var(--color-mineral); }
+.yes { padding: .15rem .4rem; margin-left: -.4rem; background: var(--color-summit); }
+.sheet ol { list-style: none; }
+.sheet li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .62rem 1.15rem; border-top: 1px solid var(--color-line); font-size: .95rem; line-height: 1.35; }
+.sheet li strong { font-weight: 600; }
+.sheet li span { grid-row: 2; color: var(--color-muted); font-size: .88rem; }
+.sheet li em { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--color-muted); }
+.sheet li[data-now] { background: var(--color-summit); }
+.sheet li[data-now] :is(span, em) { color: var(--color-mineral); }
+.sheet li[data-now] em { font-weight: 700; }
+
+@media (hover: hover) {
+  .panel:not([data-on]):hover > img { filter: brightness(.95); scale: 1.03; }
+  .panel:not([data-on]):hover::before { opacity: .45; }
+}
+
+@media (min-width: 900px) { .head { grid-template-columns: 1.15fr .85fr; align-items: end; } }
+@media (min-width: 1000px) {
+  /* Closed panels keep a fixed width and the open one takes the rest. Its contents are laid
+     out at their final width from the start, so nothing re-wraps while the panel travels. */
+  .row { --closed: 14.5rem; grid-template-columns: repeat(3, auto); justify-content: start; }
+  .panel { width: var(--closed); transition: width var(--motion-travel) var(--ease-glide); }
+  .panel[data-on] { width: calc(100cqi - 2 * var(--closed) - 4px); }
+  .panel button { min-height: 8.6rem; padding-right: 2.75rem; }
+  .panel:not([data-on]) button span { font-size: 1.55rem; }
+  .panel::before { clip-path: polygon(0 0, 160% 0, 140% 100%, 0 100%); transition: opacity var(--motion-travel) var(--ease-glide), clip-path var(--motion-travel) var(--ease-glide); }
+  .panel[data-on]::before { clip-path: polygon(0 0, 66% 0, 48% 100%, 0 100%); }
+  .panel:not([data-on]) button::after { content: ""; position: absolute; inset: 0 0 -60rem; }
+  .body, .panel[data-on] .body { grid-template-rows: 1fr; }
+  .inner { width: calc(100cqi - 2 * var(--closed) - 4px); grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: var(--space-6); align-content: start; min-height: 24rem; }
+  .inner::after { display: none; }
+  .sheet { margin-bottom: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) { .panel > img, .panel:not([data-on]):hover > img { scale: 1; transition: none; } }
+@media (scripting: none) { .body { grid-template-rows: 1fr; visibility: visible; } .inner { opacity: 1; filter: none; } .row { grid-template-columns: 1fr; } .panel, .panel[data-on] { width: 100%; } .panel:not([data-on]) button::after { display: none; } }

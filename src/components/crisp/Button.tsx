@@ -25,13 +25,13 @@ type CrispButtonProps = {
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   // Mineral text on Summit Lime: 12.78:1 WCAG AAA
   primary:
-    "bg-[var(--color-summit)] text-[var(--color-mineral)] border border-[var(--color-summit)] hover:brightness-95 active:brightness-90 focus-visible:outline-[var(--color-focus)]",
+    "bg-[var(--color-summit)] text-[var(--color-mineral)] border border-[var(--color-summit)] focus-visible:outline-[var(--color-focus)]",
   // Mineral on Alpine light surface
   secondary:
-    "bg-transparent text-[var(--color-mineral)] border border-[var(--color-mineral)] hover:bg-[var(--color-mineral)] hover:text-[var(--color-alpine)] focus-visible:outline-[var(--color-focus)]",
+    "bg-transparent text-[var(--color-mineral)] border border-[var(--color-mineral)] focus-visible:outline-[var(--color-focus)]",
   // Alpine on Mineral dark surface
   "dark-secondary":
-    "bg-transparent text-[#F5F4ED] border border-[#A8B9C4]/50 hover:border-[#F5F4ED] hover:bg-[#F5F4ED]/10 focus-visible:outline-[#D4F53C]",
+    "bg-transparent text-[#F5F4ED] border border-[#A8B9C4]/50 hover:border-[#F5F4ED] focus-visible:outline-[#D4F53C]",
   ghost:
     "bg-transparent text-[var(--color-mineral)] underline-offset-4 hover:underline focus-visible:outline-[var(--color-focus)]",
   "dark-ghost":
@@ -58,7 +58,8 @@ export function CrispButton({
   "aria-busy": ariaBusy,
 }: CrispButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-display font-semibold tracking-[-0.01em] transition duration-[var(--motion-fast)] ease-[var(--ease-crisp)] focus-visible:outline-2 focus-visible:outline-offset-2 active:translate-y-px motion-reduce:active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none",
+    "crisp-button inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] font-display font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none",
+    ariaBusy ? undefined : "disabled:opacity-50",
     VARIANT_CLASSES[variant],
     variant === "ghost" || variant === "dark-ghost" ? "min-h-11 px-2 py-2 text-[15px]" : SIZE_CLASSES[size],
     className,
@@ -80,7 +81,7 @@ export function CrispButton({
           target={href.startsWith("mailto:") ? undefined : "_blank"}
           rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
           onClick={handleClick}
-          className={baseClasses}
+          data-variant={variant} className={baseClasses}
         >
           {children}
         </a>
@@ -88,7 +89,7 @@ export function CrispButton({
     }
 
     return (
-      <Link href={href} onClick={handleClick} className={baseClasses}>
+      <Link href={href} onClick={handleClick} data-variant={variant} className={baseClasses}>
         {children}
       </Link>
     );
@@ -100,9 +101,12 @@ export function CrispButton({
       disabled={disabled}
       aria-busy={ariaBusy}
       onClick={handleClick}
+      data-variant={variant}
+      data-busy={ariaBusy || undefined}
       className={baseClasses}
     >
       {children}
+      {ariaBusy && <span aria-hidden="true" className="crisp-button-busy" />}
     </button>
   );
 }

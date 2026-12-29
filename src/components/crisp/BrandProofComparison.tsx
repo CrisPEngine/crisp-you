@@ -1,105 +1,36 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import proofData from "../../../content/crisp-proof-presets.json";
-import { useConsent } from "./ConsentProvider";
+import { SectionViewEvent } from "./SectionViewEvent";
+import { Tabs } from "./Tabs";
 import { trackEvent } from "@/lib/analytics";
 
 export function BrandProofComparison({ analyticsPage = "/" }: { analyticsPage?: string }) {
-  const presets = proofData.presets;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { consent } = useConsent();
-
-  useEffect(() => {
-    if (consent !== "accepted") return;
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          trackEvent("proof_view", { page: analyticsPage }, { onceKey: `proof_view:${analyticsPage}` });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [analyticsPage, consent]);
-
-  const selectPreset = (index: number) => {
-    setActiveIndex(index);
-    trackEvent("proof_preset_selected", {
-      page: analyticsPage,
-      preset: presets[index].id,
-    });
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let nextIndex: number | null = null;
-    if (event.key === "ArrowRight") {
-      nextIndex = (index + 1) % presets.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex = (index - 1 + presets.length) % presets.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = presets.length - 1;
-    }
-
-    if (nextIndex !== null) {
-      event.preventDefault();
-      selectPreset(nextIndex);
-      tabRefs.current[nextIndex]?.focus();
-    }
-  };
-
   return (
-    <section id="proof" ref={sectionRef} aria-labelledby="proof-heading" className="scroll-mt-20 border-t border-[var(--color-line)] bg-[var(--color-snow)] py-[var(--section-space)]">
+    <section id="proof" aria-labelledby="proof-heading" className="scroll-mt-20 bg-[var(--color-snow)] py-[var(--section-space)]">
+      <SectionViewEvent event="proof_view" page={analyticsPage} />
       <div className="crisp-container">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="proof-heading" className="crisp-h2">Same brief. Different draft.</h2>
-          <p className="crisp-body max-w-[40ch] text-[var(--color-muted)]">Both are competent. Only one knows who the business serves, what it sells and what it can prove.</p>
+        <div className="crisp-split-head">
+          <h2 id="proof-heading" className="crisp-h2">What a draft gains from knowing you.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">Both drafts answer the same brief and both read well. The second also had the facts a new employee would take months to learn, and it leads somewhere the business wants to go.</p>
         </div>
-        <div role="tablist" aria-label="Industry comparison presets" className="proof-tabs mt-6 md:mt-8">
-          {presets.map((preset, index) => (
-            <button
-              key={preset.id}
-              ref={(element) => { tabRefs.current[index] = element; }}
-              id={`proof-tab-${preset.id}`}
-              role="tab"
-              type="button"
-              aria-selected={index === activeIndex}
-              aria-controls={`proof-panel-${preset.id}`}
-              tabIndex={index === activeIndex ? 0 : -1}
-              onClick={() => selectPreset(index)}
-              onKeyDown={(event) => handleKeyDown(event, index)}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-        {presets.map((preset, index) => (
-          <div key={preset.id} id={`proof-panel-${preset.id}`} role="tabpanel" aria-labelledby={`proof-tab-${preset.id}`} tabIndex={0} hidden={index !== activeIndex}>
-            {index === activeIndex && (
-              <div className="proof-enter">
+        <Tabs id="proof" label="Choose a business" className="mt-6 md:mt-8" onSelect={(preset) => trackEvent("proof_preset_selected", { page: analyticsPage, preset })}
+          items={proofData.presets.map((preset) => ({
+            id: preset.id, label: preset.label, content: (
+              <>
                 <div className="proof-input">
-                  <div><h3>What’s at stake</h3><p className="proof-stake">{preset.stake}</p><h3>Brief, given to both</h3><p>“{preset.brief}”</p></div>
-                  <div><h3>What the business knows, given to the second</h3><ul>{preset.brandContext.map((rule) => <li key={rule}>{rule}</li>)}</ul></div>
+                  <div><h3>What the business wants</h3><p className="proof-stake">{preset.stake}</p><h3>The brief, given to both</h3><p>“{preset.brief}”</p></div>
+                  <div><h3>What Brand Brain would add</h3><ul>{preset.brandContext.map((rule) => <li key={rule}>{rule}</li>)}</ul></div>
                 </div>
                 <div className="proof-outputs" aria-describedby="proof-disclosure">
-                  <article><h3>Brief only</h3><p>{preset.generic}</p></article>
-                  <article data-brand-output><h3>Brief plus what the business knows</h3><p>{preset.brand}</p>
+                  <article><h3>From the brief alone</h3><p>{preset.generic}</p></article>
+                  <article data-brand-output><h3>With what the business knows</h3><p>{preset.brand}</p>
                     <ul className="proof-why" aria-label="What changed">{preset.difference.map((reason) => <li key={reason}>{reason}</li>)}</ul>
                   </article>
                 </div>
-              </div>
-            )}
-          </div>
-        ))}
+              </>
+            ),
+          }))} />
         <p id="proof-disclosure" className="mt-4 text-sm text-[var(--color-muted)]">{proofData.disclosure}</p>
       </div>
     </section>

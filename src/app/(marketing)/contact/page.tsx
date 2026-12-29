@@ -12,16 +12,16 @@ export const dynamic = "force-dynamic";
 export const metadata = createMetadata({ title: "Request access | CRISP", description: "Request CRISP pilot access, ask whether it fits your business or get help with an existing account.", path: "/contact" });
 
 const next = [
-  ["We read it", "Your request goes to the CRISP team, not a mailing list."],
-  ["We reply by email", "We’ll ask a few questions, or tell you honestly if the pilot isn’t right for you yet."],
-  ["You decide", "Scope and terms come before any commitment."],
+  ["We read it", "Your request goes to the CRISP team. It doesn’t add you to a mailing list."],
+  ["We reply by email", "We’ll ask a few questions about your services, your website and who approves your marketing. If the pilot isn’t right for you yet, we’ll tell you."],
+  ["You decide", "You’ll see what’s included and the terms before you commit to anything."],
 ] as const;
 
 export default function ContactPage() {
   const delivery = accessDeliveryEnabled();
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Request access" }]} heading="Find your next marketing opportunity." body="Tell us what your business sells and what you want more of. We’ll reply about whether the CRISP pilot fits." />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Request access" }]} heading="Tell us what you want more of." body="An email address and a sentence about your business is enough. We’ll reply about whether the CRISP pilot fits and where it could start." />
       <Section tone="alpine" compact>
         <div className="grid gap-10 md:grid-cols-[1.25fr_.75fr] md:gap-16">
           <RequestAccessForm serverDelivery={delivery} preview={isHostedPreview() || process.env.VERCEL_ENV !== "production"} />

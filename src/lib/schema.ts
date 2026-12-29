@@ -26,7 +26,7 @@ export function websiteSchema() {
     name: site.name,
     url: site.url,
     description:
-      "CRISP is a marketing intelligence and editorial orchestration workflow for brand-led drafts, human review and controlled CMS handoff.",
+      "CRISP is a marketing intelligence and orchestration platform. It learns a business, finds the opportunities worth pursuing and coordinates the work, with people in control.",
     publisher: {
       "@type": "Organization",
       name: site.creator,
@@ -43,7 +43,7 @@ export function softwareApplicationSchema() {
     operatingSystem: "Web",
     url: site.url,
     description:
-      "Pilot marketing intelligence and orchestration workflow connecting brand context, researched drafts, human review and controlled CMS draft handoff.",
+      "Marketing intelligence and orchestration platform in pilot. Connects business knowledge, opportunity discovery, research, content, human approval and CMS draft delivery.",
   };
 }
 
@@ -69,7 +69,7 @@ export function articleSchema(post: BlogPost) {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     author: {
       "@type": "Organization",
       name: site.name,

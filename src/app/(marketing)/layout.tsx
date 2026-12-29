@@ -5,6 +5,7 @@ import { ConsentProvider } from "@/components/crisp/ConsentProvider";
 import "../globals.css";
 import { Header } from "@/components/crisp/Header";
 import { Footer } from "@/components/crisp/Footer";
+import { Toaster } from "@/components/crisp/Toaster";
 import { PageTransition } from "@/components/crisp/PageTransition";
 import { isHostedPreview } from "@/config/deployment";
 
@@ -18,7 +19,7 @@ const staticMetadata: Metadata = {
     template: "%s",
   },
   description:
-    "CRISP is a marketing intelligence and orchestration platform. It turns what your brand knows into researched, reviewed work, and your team decides what goes live.",
+    "CRISP is a marketing intelligence and orchestration platform. It learns your business, finds the opportunities worth pursuing and coordinates the work, with your team in control.",
   icons: {
     icon: [
       { url: brand.favicon, sizes: "any" },
@@ -71,6 +72,7 @@ export default async function RootLayout({
           <Header editorialLinks={globals?.navigation} />
           <main tabIndex={-1} id="main-content" className="flex-1"><PageTransition>{children}</PageTransition></main>
           <Footer editorialLinks={globals?.footer} />
+          <Toaster />
         </ConsentProvider>
       </body>
     </html>

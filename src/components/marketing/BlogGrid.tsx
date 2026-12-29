@@ -13,7 +13,7 @@ type BlogGridProps = {
 export function BlogGrid({ posts, categories }: BlogGridProps) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
-  const featured = posts.find((post) => post.featured) ?? posts[0];
+  const featured = posts[0];
 
   const filtered = useMemo(() => {
     const list = activeCategory

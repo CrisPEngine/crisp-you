@@ -23,14 +23,14 @@ export default function PrivacyPage() {
       />
       <PageHero
         heading={privacyPolicyPage.title}
-        body={`${privacyPolicyPage.updated}. Preserved factual privacy commitments for crisp.you and app.crispdigital.io.`}
+        body={`How we handle personal data on crisp.you and app.crispdigital.io. ${privacyPolicyPage.updated}.`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Trust", href: "/trust" },
           { label: "Privacy Policy" },
         ]}
       />
-      <Section tone="alpine" compact>
+      <Section tone="snow" compact>
         <LegalPageRenderer page={privacyPolicyPage} />
       </Section>
     </>

@@ -10,7 +10,7 @@ import { ProductShot } from "@/components/crisp/product/ProductShot";
 
 /** The product view that makes each page's own point. */
 const pageShots: Record<string, ShotId> = {
-  "/use-cases/founders": "opportunity",
+  "/use-cases/founders": "signals",
   "/use-cases/lean-teams": "inbox",
   "/use-cases/consultants": "review",
   "/use-cases/agencies": "brand",
@@ -40,6 +40,28 @@ function RenderSection({ section, index }: { section: LandingSection; index: num
             ))}
           </dl>
         </div>
+      </Section>
+    );
+  }
+
+  if (section.type === "example") {
+    return (
+      <Section tone={tone}>
+        {intro}
+        <div className="crisp-example mt-8">
+          <div>
+            <h3>{section.business}</h3>
+            <p className="idea mt-3">{section.idea}</p>
+          </div>
+          <div>
+            <h3>Why CRISP would suggest it</h3>
+            <ul>{section.because.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h3>What it would prepare</h3>
+            <ul>{section.prepares.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div className="decide"><strong>Your decision</strong><span>{section.decision}</span></div>
+        </div>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">Illustrative example. The business is fictional.</p>
       </Section>
     );
   }

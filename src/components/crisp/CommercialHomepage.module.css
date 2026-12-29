@@ -30,6 +30,10 @@
 .availability { margin-top: var(--space-4); max-width: 40ch; font-size: .95rem; line-height: 1.45; }
 .availability strong { font-weight: 700; }
 
+/* The lime field and the rock lean by different amounts, which is what gives the scene depth. */
+.art img { translate: calc(var(--lean-x, 0) * -14px) calc(var(--lean-y, 0) * 7px); transition: translate 700ms var(--ease-glide); }
+.wedge { translate: calc(var(--lean-x, 0) * 10px) 0; transition: translate 700ms var(--ease-glide); }
+
 /* The recommendation stands on the lower slope, whole and at reading size. */
 .evidence { position: relative; z-index: 1; width: 100%; max-width: 32rem; justify-self: end; align-self: end; }
 .evidence > figcaption { position: relative; width: fit-content; margin-top: 0; padding: .3rem .6rem; background: var(--color-alpine); color: var(--color-mineral); }

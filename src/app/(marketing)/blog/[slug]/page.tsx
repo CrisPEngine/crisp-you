@@ -3,13 +3,17 @@ import { PublishedArticle } from "@/cms/PublishedArticle";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createMetadata } from "@/lib/metadata";
-import { getBlogPost, blogPosts, extractArticleFaq } from "@/content/blog";
+import { getBlogPost, blogPosts, extractArticleFaq, type ArticleBlock } from "@/content/blog";
 import { articleSchema, breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { ArticleContent, ArticleCta } from "@/components/marketing/ArticleContent";
+import { ArticleContent } from "@/components/marketing/ArticleContent";
 import { Section } from "@/components/crisp/Section";
-import { CrispButton } from "@/components/crisp/Button";
-import { site, cta } from "@/config/site";
+import { Rail } from "@/components/crisp/Rail";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+
+const date = (value: string) => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+/** Reading time from the words on the page, at 220 a minute. */
+const minutes = (blocks: ArticleBlock[]) => Math.max(1, Math.round(JSON.stringify(blocks).split(/\s+/).length / 220));
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -45,6 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const faqItems = extractArticleFaq(post.blocks);
+  const contents = post.blocks.flatMap((block) => block.type === "heading" && block.id ? [{ id: block.id, label: block.text }] : []);
 
   return (
     <>
@@ -60,76 +65,29 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
       />
 
-      <Section tone="alpine" compact>
-        <Link
-          href="/blog"
-          className="inline-flex min-h-10 items-center font-display text-sm font-semibold text-[#52655C] hover:text-[#172522]"
-        >
-          &larr; Back to insights
-        </Link>
-
-        <article className="mt-6 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="font-display font-semibold uppercase tracking-[0.1em] text-[#52655C]">
-              {post.category}
-            </span>
-            <span aria-hidden="true" className="text-[#52655C]">
-              &middot;
-            </span>
-            <time dateTime={post.publishedAt} className="text-[#52655C]">
-              Published{" "}
-              {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </time>
-          </div>
-
-          <h1 className="crisp-h1 mt-4 text-[#172522]">{post.title}</h1>
-
-          <div className="mt-10 border-t border-[#D9DED5] pt-8">
-            <ArticleContent blocks={post.blocks} />
-          </div>
-
-          <ArticleCta label={post.cta} href={site.requestAccessHref} />
-
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-[#D9DED5] pt-8">
-            <CrispButton
-              href={site.requestAccessHref}
-              variant="primary"
-              event="cce_blog_cta_click"
-            >
-              {cta.primary}
-            </CrispButton>
-            <CrispButton href="/product" variant="secondary">
-              Product overview
-            </CrispButton>
-            <CrispButton href="/integrations" variant="secondary">
-              Integrations
-            </CrispButton>
-          </div>
-        </article>
+      <header className="crisp-article-head">
+        <div className="crisp-container">
+          <Link href="/blog" className="crisp-arrow-link text-[var(--color-muted)]"><span aria-hidden="true">←</span> All insights</Link>
+          <h1 className="crisp-h1">{post.title}</h1>
+          <p className="crisp-body">{post.excerpt}</p>
+          <p className="text-sm text-[var(--color-muted)]">{post.category}. Published <time dateTime={post.publishedAt}>{date(post.publishedAt)}</time>{post.updatedAt && <>, updated <time dateTime={post.updatedAt}>{date(post.updatedAt)}</time></>}. {minutes(post.blocks)} minute read.</p>
+        </div>
+      </header>
+      <Section tone="snow" compact>
+        <div className="crisp-article-layout">
+          <aside><Rail items={contents} label="In this article" /></aside>
+          <article><ArticleContent blocks={post.blocks} /></article>
+        </div>
       </Section>
-
-      {post.relatedLinks && post.relatedLinks.length > 0 ? (
-        <Section tone="snow" borderTop compact>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-[#52655C]">
-            Related reading
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {post.relatedLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-10 items-center rounded-[4px] border border-[#D9DED5] bg-[#F5F4ED] px-4 py-2 font-display text-sm font-semibold text-[#172522] hover:border-[#172522]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+      {post.relatedLinks?.length ? (
+        <Section tone="alpine" compact>
+          <h2 className="crisp-h3">Read next</h2>
+          <ul className="crisp-editorial-list mt-4">
+            {post.relatedLinks.map((link) => <li key={link.href}><Link href={link.href} className="crisp-editorial-link"><span><strong>{link.label}</strong></span><span aria-hidden="true">↗</span></Link></li>)}
+          </ul>
         </Section>
       ) : null}
+      <FinalCtaBand />
     </>
   );
 }

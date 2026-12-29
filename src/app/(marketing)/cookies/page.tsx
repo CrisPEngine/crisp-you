@@ -24,26 +24,17 @@ export default function CookiesPage() {
       />
       <PageHero
         heading={cookiesPolicyPage.title}
-        body={`${cookiesPolicyPage.updated}. Non-essential analytics on crisp.you remain disabled until you grant consent.`}
+        body={`Optional analytics on crisp.you stay off until you agree to them. ${cookiesPolicyPage.updated}.`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Trust", href: "/trust" },
           { label: "Cookies Policy" },
         ]}
       />
-      <Section tone="alpine" compact>
-        <div className="mb-10 max-w-3xl rounded-[2px] border border-[#172522] bg-[#FFFFFF] p-6">
-          <h2 className="font-display text-lg font-semibold text-[#172522]">
-            Manage your cookie preferences
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-[#52655C]">
-            You can update or withdraw your consent for optional analytics on
-            crisp.you at any time.
-          </p>
-          <CookiePreferencesTrigger
-            label="Open cookie preferences"
-            className="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-[4px] bg-[#D4F53C] px-5 py-2.5 font-display text-sm font-semibold text-[#172522] hover:bg-[#c5e62f]"
-          />
+      <Section tone="snow" compact>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 bg-[var(--color-alpine)] p-6">
+          <p className="max-w-[48ch]"><strong className="block font-display text-lg">Change your choice</strong>You can turn optional analytics on or off at any time.</p>
+          <CookiePreferencesTrigger label="Open cookie preferences" className="crisp-button inline-flex min-h-11 cursor-pointer items-center rounded-[4px] bg-[var(--color-summit)] px-5 font-display font-semibold" />
         </div>
         <LegalPageRenderer page={cookiesPolicyPage} />
       </Section>

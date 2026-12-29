@@ -16,11 +16,16 @@ const staticMetadata = createMetadata({
   path: "/about",
 });
 
+const words = [
+  ["Intelligence", "Knowing the business well enough to tell a useful idea from a popular one. That takes facts, goals and limits, written down and kept current."],
+  ["Orchestrated", "Getting from that idea to finished work without dropping anything. Research, drafting, checks, approval and delivery happen in order, and stop when a person is needed."],
+] as const;
+
 const PRINCIPLES = [
-  { title: "Know the business first", body: "Good marketing starts with what a business sells, who it serves and what it won’t say. CRISP asks for that before it recommends anything." },
-  { title: "Show the reasoning", body: "A recommendation should explain itself. If demand is inferred rather than measured, we say so." },
-  { title: "Leave decisions with people", body: "AI is good at preparation. Approval belongs to someone with a name, and it applies to the exact version they read." },
-  { title: "Say what isn’t ready", body: "We mark what’s in pilot and what’s planned. We don’t publish customer results we don’t have." },
+  { title: "Know the business first", body: "CRISP asks what you sell, who you serve and what you’d never say before it recommends anything. Advice that would suit any business is rarely worth much to yours." },
+  { title: "Show the reasoning", body: "You should be able to disagree with a recommendation, which means you need to see what it’s based on. If demand is inferred and not measured, we say so." },
+  { title: "Leave decisions with people", body: "AI is good at preparation. It isn’t accountable for your reputation. Approval belongs to someone with a name, and applies to the exact version they read." },
+  { title: "Say what isn’t ready", body: "Every page on this site marks what’s in the pilot and what’s planned. We have no customer results to publish yet, so we haven’t published any." },
 ] as const;
 
 export async function generateMetadata() {
@@ -42,7 +47,7 @@ export default async function AboutPage() {
 
       <PageHero
         heading="Clarity at every altitude."
-        body="CRISP began as the CRISP Content Engine and is evolving into a broader marketing intelligence and orchestration platform. It’s for businesses that want to know what to do next, and stay in charge of doing it."
+        body="Most businesses don’t need more marketing. They need to know which piece of it matters now, and a dependable way to get it done. That’s what we’re building."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         primaryCta={{
           label: cta.primary,
@@ -54,9 +59,23 @@ export default async function AboutPage() {
       />
 
       <Section tone="snow">
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.85fr_1.15fr]">
+          <h2 className="crisp-h2 max-w-[14ch]">Why CRISP exists.</h2>
+          <div className="crisp-body grid max-w-[62ch] gap-4">
+            <p>Writing tools have made it very easy to produce a page. They haven’t made it any easier to know whether that page should exist, whether it’s true or what became of it afterwards.</p>
+            <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. What’s missing is something to connect it to the work: a system that understands the business, notices the gaps and keeps things moving without taking over.</p>
+            <p>CRISP started life as a content tool. It’s now a platform for deciding, preparing and checking marketing work, and content is the first workflow it runs from end to end. Search and AI discovery, reputation, competitors and performance are where it goes next.</p>
+          </div>
+        </div>
+      </Section>
+      <Section tone="mineral">
+        <h2 className="crisp-h2">What we mean by “Intelligence. Orchestrated.”</h2>
+        <dl className="mt-9 grid gap-10 md:grid-cols-2 md:gap-16">{words.map(([word, meaning]) => <div key={word} className="border-t-4 border-[var(--color-summit)] pt-5"><dt className="font-display text-[clamp(2rem,4.4vw,3.8rem)] font-bold leading-none tracking-[-.045em]">{word}</dt><dd className="mt-4 max-w-[46ch] text-[var(--color-glacier)]">{meaning}</dd></div>)}</dl>
+      </Section>
+      <Section tone="alpine">
         <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
           <div>
-            <h2 className="crisp-h2 max-w-[12ch]">What we believe.</h2>
+            <h2 className="crisp-h2 max-w-[12ch]">How we make decisions.</h2>
             <p className="crisp-body mt-5 max-w-[40ch] text-[var(--color-muted)]">{`CRISP is created and developed by ${site.creator}, trading as ${site.legalName}, registered in Dubai, United Arab Emirates.`}</p>
           </div>
           <dl className="crisp-editorial-list">
@@ -66,7 +85,7 @@ export default async function AboutPage() {
       </Section>
 
       <JourneyLinks page="/about" routes={["demo", "product"]} />
-      <FinalCtaBand />
+      <FinalCtaBand heading="Talk to the people building it." body="Pilot teams work directly with us, and what they tell us shapes what comes next. Tell us about your business." />
     </>
   );
 }

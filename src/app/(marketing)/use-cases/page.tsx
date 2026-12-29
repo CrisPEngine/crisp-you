@@ -1,76 +1,99 @@
-import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import Link from "next/link";
+import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { createMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
-import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { Section } from "@/components/crisp/Section";
+import { Disclosure } from "@/components/crisp/Disclosure";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Solutions & Use Cases | CRISP",
-  description:
-    "How established small businesses, lean marketing teams, consultants and agencies use CRISP to choose the next marketing move and get it done.",
+  description: "The marketing problems CRISP is built for: the wrong enquiries, an out-of-date website, expertise nobody sees, too many requests and slow approvals.",
   path: "/use-cases",
 });
 
-const situations = [
-  { says: "We’re good at what we do. Our marketing doesn’t show it.", who: "Established small businesses", text: "CRISP looks at your services and your site, and recommends the next useful thing to publish or fix. You approve it between everything else you do.", href: "/use-cases/founders", link: "For founders and owners" },
-  { says: "There are two of us and forty requests.", who: "Lean marketing teams", text: "Priorities come with their reasons, so it’s easier to say no. Research and first drafts are ready when you sit down to work.", href: "/use-cases/lean-teams", link: "For lean marketing teams" },
-  { says: "One careless claim could cost us a client.", who: "Consultants and advisers", text: "Your rules apply to every draft, sources stay attached, and nothing goes out until the right person approves it.", href: "/use-cases/consultants", link: "For consultants" },
-  { says: "Every client sounds different, and should.", who: "Agencies", text: "Start with one client’s voice, facts and approval process, and see how well they carry through.", href: "/use-cases/agencies", link: "For agencies" },
+const problems = [
+  {
+    says: "We get enquiries, but not the ones we want.",
+    why: "Your website probably attracts people before they understand what you do, or draws them in with subjects you don’t sell.",
+    does: "CRISP compares your services and goals with what your pages say. It recommends work that helps the right customer take the next step, and sets aside topics that would bring the wrong one.",
+    first: "A guide that answers the question good customers ask just before they get in touch.",
+    link: ["/use-cases/founders", "For founders and owners"],
+  },
+  {
+    says: "Our website describes the business we were three years ago.",
+    why: "Updating it is nobody’s job, and it’s hard to see where to begin.",
+    does: "The Idea Engine looks at existing pages as well as new ideas. An improvement is a small, specific piece of work with a reason attached, so it can be finished between other things.",
+    first: "One service page, brought up to date with how you work now.",
+    link: ["/use-cases/founders", "For founders and owners"],
+  },
+  {
+    says: "There are two of us and forty requests.",
+    why: "When every request is urgent, the team spends its time deciding and explaining, and has less left for the work.",
+    does: "Opportunities arrive with evidence and confidence, so you can show a colleague why one comes first. Research and first drafts are prepared, and the Inbox answers the status questions.",
+    first: "A shared list of three opportunities, with the reasons for their order.",
+    link: ["/use-cases/lean-teams", "For lean marketing teams"],
+  },
+  {
+    says: "What we know never makes it into print.",
+    why: "Your best explanations happen in client meetings. Turning one into an article takes time the expert doesn’t have, and a loose claim could do damage.",
+    does: "Start from the question clients ask. CRISP researches it, prepares a draft within your rules and keeps the sources attached. The expert corrects and approves it.",
+    first: "An article on a question you’ve answered in person three times this month.",
+    link: ["/use-cases/consultants", "For consultants and advisers"],
+  },
+  {
+    says: "Every client sounds different, and should.",
+    why: "The account lead knows what a client would never say. A new writer or a general tool doesn’t.",
+    does: "Record one client’s voice, facts and approver in Brand Brain and see how well they survive research, drafting and review.",
+    first: "One client brief you’ve already delivered, so you can compare the result.",
+    link: ["/use-cases/agencies", "For agencies"],
+  },
 ] as const;
 
 export default function UseCasesPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Use cases", path: "/use-cases" },
-        ])}
-      />
-
+      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }])} />
       <PageHero
-        heading="Marketing direction for businesses without a marketing department."
-        body="You know your customers and you do good work. CRISP helps you choose the next marketing move, prepares it and leaves the decision with you."
+        heading="Start with the problem you recognise."
+        body="CRISP is for businesses with real expertise and limited marketing time. These are the situations it’s built for, and what it would do first in each one."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
         primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "hero_cta_click" }}
         secondaryCta={{ label: "See CRISP in action", href: "/demo" }}
         photo={{ src: "/brand/imagery/ascent/sequence/approach-wide.webp", position: "78% 40%" }}
       />
-
       <Section tone="snow">
-        <h2 className="crisp-h2">Which one sounds like you?</h2>
-        <ul className="mt-8">
-          {situations.map((item) => (
-            <li key={item.href} className="grid gap-x-16 gap-y-4 border-t border-[var(--color-mineral)] py-8 md:grid-cols-[1.1fr_.9fr] md:py-10">
-              <p className="max-w-[20ch] font-display text-[clamp(1.7rem,3vw,2.7rem)] font-semibold leading-[1.08] tracking-[-.03em]">“{item.says}”</p>
+        <h2 className="sr-only">Problems CRISP helps with</h2>
+        <ul className="crisp-situations">
+          {problems.map((item) => (
+            <li key={item.says}>
+              <h3 className="crisp-sharpen">“{item.says}”</h3>
               <div>
-                <h3 className="font-display text-xl font-semibold">{item.who}</h3>
-                <p className="mt-2 max-w-[50ch] text-[var(--color-muted)]">{item.text}</p>
-                <Link href={item.href} className="crisp-arrow-link mt-1">{item.link}</Link>
+                <p className="crisp-body text-[var(--color-muted)]">{item.why}</p>
+                <p className="crisp-body mt-4">{item.does}</p>
+                <div className="mt-5"><Disclosure summary="A good first piece of work">{item.first}</Disclosure></div>
+                <Link href={item.link[0]} className="crisp-arrow-link mt-2">{item.link[1]}</Link>
               </div>
             </li>
           ))}
         </ul>
       </Section>
       <Section tone="alpine">
-        <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[.85fr_1.15fr]">
-          <div>
-            <h2 className="crisp-h2">What a good next move looks like.</h2>
-            <p className="crisp-body mt-4 max-w-[46ch]">Take a renovation business that wants more kitchen enquiries. Its customers need help with budgets, and its website doesn’t offer any. That’s a useful guide to write, linked to a service it sells.</p>
-            <p className="mt-4 max-w-[46ch] text-[var(--color-muted)]">Loft conversions might be a popular topic too. The business doesn’t do them, so CRISP sets the idea aside.</p>
-            <Link href="/demo" className="crisp-arrow-link mt-2">Follow the whole example</Link>
-          </div>
-          <ProductShot id="opportunity" />
+        <div className="crisp-split-head">
+          <h2 className="crisp-h2">When something else would serve you better.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">We’d rather say so here than after a call.</p>
         </div>
+        <dl className="crisp-facts crisp-facts-light mt-8">
+          <div><dt>You need social scheduling</dt><dd>CRISP drafts supporting posts. It doesn’t schedule or publish them, so keep the tool you use.</dd></div>
+          <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong shape for hundreds of pages a week.</dd></div>
+          <div><dt>Nobody can review the work</dt><dd>Approval by a person is part of how it works. Someone needs an hour now and then to read and decide.</dd></div>
+        </dl>
       </Section>
-
       <JourneyLinks page="/use-cases" routes={["demo", "product", "pricing"]} />
-      <FinalCtaBand />
+      <FinalCtaBand heading="Tell us which one is yours." body="One sentence about the problem is enough to begin. We’ll reply about whether CRISP can help with it now." />
     </>
   );
 }

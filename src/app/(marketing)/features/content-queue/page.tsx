@@ -3,102 +3,59 @@ import { createMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
-import { Section, SectionHeader } from "@/components/crisp/Section";
+import { Section } from "@/components/crisp/Section";
+import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
+import { ShotExplorer } from "@/components/crisp/product/ShotExplorer";
 import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
-  title: "Editorial Queue & Human Review | CRISP",
-  description:
-    "Manage drafts, exact-revision human approval and controlled CMS draft handoff in CRISP's structured editorial queue in the pilot.",
+  title: "Editorial Review and Human Approval | CRISP",
+  description: "How editorial review works in CRISP: checks before a person reads, approval of one exact revision and controlled delivery to your CMS as a draft.",
   path: "/features/content-queue",
 });
 
-const QUEUE_CONTROLS = [
-  {
-    title: "Visible editorial status",
-    body: "Track every draft from initial brief through review and approved handoff without hunting through email threads or chat histories.",
-  },
-  {
-    title: "Exact-revision approval",
-    body: "Reviewers sign off on the exact text revision. If copy changes after approval, prior signoff is invalidated automatically until re-reviewed.",
-  },
-  {
-    title: "Revocation & audit clarity",
-    body: "Approvals can be revoked before handoff, keeping human accountability explicit at every step of the workflow.",
-  },
-  {
-    title: "Draft-only CMS transfer",
-    body: "Approved revisions move to connected destinations such as Payload CMS as drafts, in the pilot. Publishing stays with your editor.",
-  },
+const life = [
+  ["Drafted", "Prepared from research your team accepted, and saved as a numbered revision."],
+  ["Checked", "Compared with your voice, your rules and the sources attached to each claim."],
+  ["Read by a person", "The reviewer sees the draft, the results and anything that was taken out."],
+  ["Approved or returned", "Approval covers that revision. A return carries a reason, so the next version answers it."],
+  ["Delivered as a draft", "The approved revision goes to your CMS, if it’s connected. Your editor publishes."],
+] as const;
+
+const faq = [
+  { question: "What if two people need to approve?", answer: "Tell us how approval works in your business when you request access. We’ll confirm what the pilot supports for your team before you start." },
+  { question: "Can an approval be withdrawn?", answer: "Yes, before the work is delivered. After that, the draft is in your CMS and your editor controls it there." },
+  { question: "What do the checks miss?", answer: "Anything that takes real knowledge of the subject or the customer. A check can see that a claim has a source. It can’t tell you the source is out of date, or that a client would object. That’s what the reviewer is for." },
+  { question: "Do small corrections need approving again?", answer: "Yes. It’s a small nuisance that prevents a much larger one, because nobody has to wonder which version was agreed." },
 ] as const;
 
 export default function ContentQueuePage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Product", path: "/product" },
-          { name: "Content queue", path: "/features/content-queue" },
-        ])}
-      />
-
+      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Product", path: "/product" }, { name: "Editorial review", path: "/features/content-queue" }])} />
       <PageHero
         status="Pilot"
-        aside={<ProductShot id="review" eager />}
-        heading="Review the work, not the paperwork."
-        body="Checks are done before you open a draft. You see what passed, what changed and which exact revision you’re approving."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Product", href: "/product" },
-          { label: "Content queue" },
-        ]}
-        primaryCta={{
-          label: cta.primary,
-          href: site.requestAccessHref,
-          event: "cce_feature_cta_click",
-        }}
-        secondaryCta={{ label: "Inspect integrations", href: "/integrations" }}
+        heading="Spend your review time on judgement."
+        body="Most reviewing is detective work: which version is this, where did that number come from, who changed the ending? CRISP answers those before you open the draft."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Editorial review" }]}
+        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "cce_feature_cta_click" }}
+        secondaryCta={{ label: "See it in the demo", href: "/demo#execute" }}
       />
-
       <Section tone="snow">
-        <SectionHeader
-          heading="Built for a careful yes."
-        />
-
-        <div className="mt-8 grid gap-x-16 md:grid-cols-2">
-          {QUEUE_CONTROLS.map((item) => (
-            <article
-              key={item.title}
-              className="border-t border-[var(--color-mineral)] py-6"
-            >
-              <h3 className="crisp-h3 text-[#172522]">{item.title}</h3>
-              <p className="mt-3 text-base leading-7 text-[#52655C]">
-                {item.body}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-6 border-t border-[#D9DED5] pt-8 text-sm">
-          <Link
-            href="/integrations"
-            className="font-display font-semibold text-[#172522] underline underline-offset-4"
-          >
-            Next: Integrations
-          </Link>
-          <Link
-            href="/trust"
-            className="font-display font-semibold text-[#52655C] underline underline-offset-4 hover:text-[#172522]"
-          >
-            Read trust &amp; governance
-          </Link>
-        </div>
+        <h2 className="crisp-h2">What a reviewer sees.</h2>
+        <ShotExplorer id="review" className="mt-8"><ProductShot id="review" eager /></ShotExplorer>
       </Section>
-
-      <FinalCtaBand />
+      <Section tone="mineral">
+        <h2 className="crisp-h2">The life of a draft.</h2>
+        <ol className="crisp-sequence crisp-sequence-dark mt-9">{life.map(([title, detail]) => <li key={title}><h3 className="font-display text-xl font-semibold leading-tight">{title}</h3><p className="mt-2 text-[var(--color-glacier)]">{detail}</p></li>)}</ol>
+      </Section>
+      <Section tone="alpine">
+        <div className="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:gap-16"><h2 className="crisp-h2">In practice.</h2><FaqAccordion items={faq} /></div>
+        <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-x-10"><Link href="/integrations#handover" className="crisp-arrow-link">Next: how delivery works</Link><Link href="/trust" className="crisp-arrow-link">Trust and control</Link></nav>
+      </Section>
+      <FinalCtaBand heading="Tell us how approval works today." body="Who reads, who signs off and where it tends to get stuck. We’ll reply about whether the pilot can help." />
     </>
   );
 }

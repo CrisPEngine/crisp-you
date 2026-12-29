@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 import { CrispButton } from "./Button";
+import { toast } from "./Toaster";
 
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
@@ -36,7 +37,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
   async function copy() {
     try {
       await navigator.clipboard.writeText(draft);
-      setFeedback("Note copied. Paste it into your email to the CRISP team.");
+      toast("Note copied. Paste it into your email.");
     } catch {
       setFeedback("Clipboard unavailable. Select the text in the field to copy it.");
     }
@@ -86,7 +87,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
   }, [result]);
 
   const accepted = result?.status === "accepted";
-  const field = "mt-2 block w-full rounded-[2px] border border-[var(--color-muted)] bg-[var(--color-alpine)] px-3 py-2.5 text-base transition-colors duration-150 hover:border-[var(--color-mineral)] aria-invalid:border-2 aria-invalid:border-[var(--color-mineral)]";
+  const field = "mt-2 block w-full rounded-[2px] border border-[var(--color-muted)] bg-[var(--color-alpine)] px-3 py-2.5 text-base transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-mineral)] focus:border-[var(--color-mineral)] focus:shadow-[inset_4px_0_0_var(--color-summit)] aria-invalid:border-2 aria-invalid:border-[var(--color-mineral)]";
 
   return (
     <section id="request-access" aria-labelledby="request-heading" className="relative scroll-mt-24 border-t-4 border-[var(--color-summit)] bg-[var(--color-snow)] p-5 sm:p-8">
@@ -114,7 +115,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
                 <input ref={emailField} id="access-email" type="email" autoComplete="email" required maxLength={254} value={replyTo} disabled={pending}
                   aria-invalid={emailError ? true : undefined} aria-describedby={emailError ? "access-email-error" : undefined}
                   onChange={(event) => { setReplyTo(event.target.value); setEmailError(""); setResult(undefined); }} className={field} />
-                {emailError && <p id="access-email-error" role="alert" className="mt-2 text-sm font-bold">{emailError}</p>}
+                {emailError && <p id="access-email-error" role="alert" className="crisp-confirm mt-2 text-sm font-bold">{emailError}</p>}
               </>
             )}
             <label htmlFor="access-workflow" className="mt-5 block text-sm font-bold">What do you want more of? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
@@ -139,7 +140,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
               ) : <CrispButton href={email} onClick={() => openEmail("open_email")}>Open email</CrispButton>}
               {!serverDelivery && <CrispButton variant="secondary" disabled={!draft} onClick={copy}>Copy note</CrispButton>}
             </div>
-            {result && <p role="alert" className="mt-4 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6">{result.message}</p>}
+            {result && <p role="alert" className="crisp-confirm mt-4 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6">{result.message}</p>}
           </form>
           <p role="status" className={feedback ? "mt-2 text-sm" : "sr-only"}>{feedback}</p>
           <p className="mt-5 text-sm text-[var(--color-muted)]">Prefer email? <a href={serverDelivery ? email : address} onClick={() => openEmail("email_address")} className="inline-block break-all py-1 text-[var(--color-mineral)] underline underline-offset-4">{site.contactEmail}</a></p>

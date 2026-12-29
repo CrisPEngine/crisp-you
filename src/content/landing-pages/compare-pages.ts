@@ -15,7 +15,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     sections: [
       {
         type: "table",
-        heading: "Different jobs.",
+        heading: "Where each one starts and stops.",
         table: {
           headers: ["", "ChatGPT", "CRISP pilot"],
           rows: [
@@ -27,6 +27,16 @@ export const compareLandingPages: readonly LandingPageContent[] = [
             ["Everything else", "Coding, analysis, images and much more", "Not what it’s for"],
           ],
         },
+      },
+      {
+        type: "cards",
+        heading: "The same job, both ways.",
+        body: "A renovation firm wants more kitchen enquiries.",
+        cards: [
+          { title: "With ChatGPT", body: "Someone asks for ideas, picks one, describes the business, asks for a draft, checks the facts and pastes it into the CMS. It’s quick, and it relies on that person asking the right things." },
+          { title: "With CRISP", body: "The business is already described. CRISP recommends a budget guide and says why, gathers research for approval, prepares the draft and holds it until a named person approves." },
+          { title: "What to compare", body: "Look at who chose the subject, who checked the claims and what you could prove about it a month later. The draft itself may be the smallest difference." },
+        ],
       },
       {
         type: "cards",
@@ -64,7 +74,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     crumb: "Calendars and CRISP",
     seoTitle: "Content Calendar vs CRISP: Do You Need Both?",
     description: "A content calendar tells you when. CRISP helps you decide what, and why. How the two fit together.",
-    headline: "Your calendar knows when. It doesn’t know why.",
+    headline: "A calendar plans the dates. Something has to choose the work.",
     heroCopy: "A content calendar is a good place to plan dates. It can’t tell you which idea deserves the slot, or whether the work behind it is ready.",
     sections: [
       {
@@ -82,6 +92,15 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         },
       },
       {
+        type: "steps",
+        heading: "How they work together.",
+        steps: [
+          { title: "Decide in CRISP", body: "Choose the opportunity and agree why it matters before it gets a date." },
+          { title: "Plan in the calendar", body: "Give it a realistic slot, once you know who has to review it and when they’re free." },
+          { title: "Check in the Inbox", body: "Ask where it stands before the date arrives. Move it if it isn’t approved." },
+        ],
+      },
+      {
         type: "cards",
         heading: "Signs the calendar isn’t the problem.",
         cards: [
@@ -96,7 +115,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       { question: "Can it send work to our calendar?", answer: "Not today. Tell us which one you use when you request access." },
     ],
     relatedLinks: [
-      { label: "See how a recommendation works", href: "/demo#find" },
+      { label: "See how a recommendation works", href: "/demo#decide" },
       { label: "Who does what", href: "/how-it-works" },
       { label: "Read: calendar or content engine?", href: "/blog/content-calendar-vs-content-engine" },
     ],

@@ -1,35 +1,39 @@
 import { journeySteps } from "@/content/northline";
-import { CrispButton } from "../Button";
+import { Rail } from "../Rail";
 import { ProductShot } from "../product/ProductShot";
+import { ShotExplorer } from "../product/ShotExplorer";
 import styles from "./JourneyRecord.module.css";
 
+const rail = journeySteps.map(({ id, name }) => ({ id, label: name }));
+
+/** The whole example, one view at a time, with who did what at each stage. */
 export function JourneyRecord() {
   return (
-    <section className={styles.section} aria-labelledby="record-title">
-      <div className={`crisp-container ${styles.layout}`}>
-        <div className={styles.aside}>
-          <h2 id="record-title">One opportunity, start to finish</h2>
-          <nav aria-label="Steps in this example">
-            <ol>{journeySteps.map((step) => (
-              <li key={step.id}><CrispButton href={`#${step.id}`} variant="ghost" className={styles.jump} event="demo_engagement" eventProps={{ page: "/demo", location: step.id }}>{step.name}</CrispButton></li>
-            ))}</ol>
-          </nav>
-          <p>Northline Interiors is a fictional renovation business. We drew these views to explain the workflow. <a href="#first-party">See what we’ve recorded in our own workspace</a>.</p>
-        </div>
-        <ol className={styles.steps}>
-          {journeySteps.map((step) => (
-            <li key={step.id} id={step.id} className={styles.step}>
-              <h3>{step.name}</h3>
-              <p className={styles.payoff}>{step.payoff}</p>
-              <ProductShot id={step.shot} className={styles.shot} />
-              <div className={styles.reading}>
-                <p>{step.detail}</p>
-                <p className={styles.note}><strong>Your part.</strong> {step.person}</p>
+    <div className={styles.record}>
+      <Rail items={rail} label="Stages in this example" className="crisp-rail-bar" />
+      {journeySteps.map((step, index) => (
+        <section key={step.id} id={step.id} className={styles.stage} aria-labelledby={`${step.id}-title`}>
+          <div className="crisp-container">
+            <header className={styles.head}>
+              <h2 id={`${step.id}-title`} className={`crisp-h2 ${styles.name}`}><span aria-hidden="true">{index + 1}</span>{step.name}</h2>
+              <p className={styles.outcome}>{step.outcome}</p>
+            </header>
+            {step.moments.map((moment, i) => (
+              <div key={moment.title} className={styles.moment}>
+                <div className={styles.words}>
+                  <h3>{moment.title}</h3>
+                  <p>{moment.body}</p>
+                </div>
+                <ShotExplorer id={moment.shot} className={styles.view}><ProductShot id={moment.shot} eager={index === 0 && i === 0} /></ShotExplorer>
               </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+            ))}
+            <dl className={styles.split}>
+              <div><dt>CRISP</dt><dd>{step.crisp}</dd></div>
+              <div><dt>Northline’s team</dt><dd>{step.person}</dd></div>
+            </dl>
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }

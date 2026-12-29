@@ -21,13 +21,36 @@ export const featureLandingPages: readonly LandingPageContent[] = [
           { title: "Post it yourself", body: "Edit it, add your own aside and publish from LinkedIn or the tool you already use." },
         ],
       },
+      {
+        type: "table",
+        heading: "Why the source material matters.",
+        body: "Two posts from the same renovation firm. Both are illustrative.",
+        table: {
+          headers: ["", "Written on its own", "Drafted from an approved article"],
+          rows: [
+            ["The post", "“Dreaming of a new kitchen? Our experts are here to help!”", "“Planning a new kitchen? List what stays before you choose what’s new.”"],
+            ["What the reader gets", "A reminder that the firm exists", "Something to do this evening"],
+            ["Where it leads", "The homepage", "The guide that explains the next step"],
+            ["What had to be checked", "Nothing, because it says nothing", "Nothing new. The article was already approved"],
+          ],
+        },
+      },
+      {
+        type: "cards",
+        heading: "What makes it sound like a person.",
+        cards: [
+          { title: "Your own detail", body: "CRISP can prepare the point. The story about last Tuesday’s site visit has to come from you, and it’s often the part people remember." },
+          { title: "One idea at a time", body: "If a draft makes two points, keep the better one. The other is your next post." },
+          { title: "A reason to reply", body: "Ask a question you’d like answered. What people say is useful when you choose the next opportunity." },
+        ],
+      },
     ],
     faq: [
       { question: "Can CRISP publish to LinkedIn?", answer: "No. The pilot covers preparation and review. You publish approved posts from LinkedIn or your existing tools." },
       { question: "How often should we post?", answer: "As often as you have something useful to say. A steady pace you can keep is better than a busy fortnight followed by silence." },
     ],
     relatedLinks: [
-      { label: "See a draft take shape", href: "/demo#create" },
+      { label: "See a draft take shape", href: "/demo#execute" },
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
       { label: "Read: staying consistent on LinkedIn", href: "/blog/how-to-stay-consistent-on-linkedin" },
     ],
@@ -54,6 +77,15 @@ export const featureLandingPages: readonly LandingPageContent[] = [
             ["What should it avoid?", "Nothing generic", "Smiling couples, spotless worktops and fake price tags"],
           ],
         },
+      },
+      {
+        type: "steps",
+        heading: "Write the brief in this order.",
+        steps: [
+          { title: "Say what the reader should understand", body: "One sentence. If you can’t write it, the article may not have a clear point yet." },
+          { title: "Describe the scene", body: "Who or what is in it, what’s happening and what’s been left unfinished." },
+          { title: "Set the limits", body: "The crop, the colours that belong to your brand and the clichés you don’t want to see." },
+        ],
       },
       {
         type: "cards",

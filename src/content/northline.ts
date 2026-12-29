@@ -1,28 +1,34 @@
 /**
- * The representative customer story: Northline Interiors, a fictional residential
- * interiors and renovation business of around 25 people.
+ * The representative story: Northline Interiors, a fictional residential interiors and
+ * renovation business of around 25 people. It is never presented as a customer.
  *
- * Until genuine application screenshots exist, each shot is drawn as a labelled
- * illustration. To replace one, add the files named here to public/brand/product/northline
- * and set `capture`. Layout, captions and labels follow from that one change.
+ * Until genuine application screenshots exist, each view is drawn as a labelled
+ * illustration. To replace one, add its files to public/brand/product/northline and set
+ * `capture`. Layout, captions, labels and highlights follow from that one change.
  * Exact capture instructions: docs/website/SCREENSHOT-CAPTURE-BRIEF.md
  */
-export type ShotId = "brand" | "opportunity" | "article" | "review" | "inbox";
+export type ShotId = "brand" | "signals" | "opportunity" | "research" | "article" | "review" | "inbox" | "delivery";
 
 export type ShotFile = { src: string; width: number; height: number };
+/** Part of the wide image, in fractions of its size. Used to enlarge one detail. */
+export type Region = readonly [x: number, y: number, width: number, height: number];
 export type ShotCapture = {
-  /** 1600×1000, 8:5. Product, demo and hero. */
+  /** 1600×1000, 8:5. The only file a view must have. */
   wide: ShotFile;
-  /** 960×1200, 4:5. Phones. */
-  tall: ShotFile;
-  /** 1200×750, 8:5, one decision only. The Ascent. */
-  detail: ShotFile;
+  /** 960×1200, 4:5. Phones. Falls back to the wide file. */
+  tall?: ShotFile;
+  /** 1200×750, 8:5, one decision only. The Ascent. Falls back to the wide file. */
+  detail?: ShotFile;
+  /** Where each named part sits in the wide file, so it can be enlarged. */
+  regions?: Record<string, Region>;
   /** CRISP release the screen was recorded on. */
   release: string;
   recordedOn: string;
   approvedBy: string;
 };
-export type Shot = { title: string; alt: string; capture: ShotCapture | null };
+/** Something worth pointing at. `id` matches a part of the illustration and a capture region. */
+export type ShotPart = { id: string; label: string; note: string };
+export type Shot = { title: string; alt: string; parts: readonly ShotPart[]; capture: ShotCapture | null };
 
 const dir = "/brand/product/northline";
 /** The file names a capture must use. `npm run test:ascent` checks any capture against them. */
@@ -33,33 +39,106 @@ export const shotFiles = (id: ShotId) => ({
 }) satisfies Record<string, ShotFile>;
 
 export const shots: Record<ShotId, Shot> = {
-  brand: { title: "Brand Brain", alt: "Brand Brain for Northline Interiors: services, audience, voice, goal and one firm rule about prices.", capture: null },
-  opportunity: { title: "Opportunities", alt: "CRISP recommends a kitchen renovation budgeting guide to Northline Interiors, with its reasoning, evidence, confidence and next step.", capture: null },
-  article: { title: "Article and search details", alt: "A kitchen budgeting article for Northline Interiors with its outline, search listing and a supporting social draft.", capture: null },
-  review: { title: "Editorial review", alt: "Revision 2 of the kitchen budgeting guide, with the checks completed and a person’s decision still to make.", capture: null },
-  inbox: { title: "Inbox", alt: "The Inbox answers a question about what happened to the kitchen budgeting guide.", capture: null },
+  brand: {
+    title: "Brand Brain", capture: null,
+    alt: "Brand Brain for Northline Interiors: services, services it doesn’t offer, customers, goal, voice and one firm rule about prices.",
+    parts: [
+      { id: "offer", label: "What it sells, and what it doesn’t", note: "Knowing that Northline doesn’t do loft conversions is as useful as knowing it does kitchens. It rules out work that would bring the wrong enquiries." },
+      { id: "goal", label: "What it wants this quarter", note: "The goal gives every recommendation something to be judged against." },
+      { id: "rule", label: "What it will never say", note: "One rule, written once. It’s applied to the article, the search listing and the social draft, then checked again at review." },
+    ],
+  },
+  signals: {
+    title: "Idea Engine", capture: null,
+    alt: "The Idea Engine compares three ideas for Northline Interiors: a kitchen budget guide, a clearer kitchen page and loft conversion questions, which are set aside.",
+    parts: [
+      { id: "gap", label: "A gap worth filling", note: "Kitchen customers need to settle a budget early. Northline’s site doesn’t help them do it, and Northline can." },
+      { id: "improve", label: "A page worth improving", note: "Not every opportunity is a new article. Sometimes the page you already have is missing the answer." },
+      { id: "aside", label: "A popular topic, set aside", note: "Loft conversions may well be searched for. Northline doesn’t offer them, so the traffic would be wasted." },
+    ],
+  },
+  opportunity: {
+    title: "Opportunity", capture: null,
+    alt: "CRISP recommends a kitchen renovation budgeting guide to Northline Interiors, with its reasoning, evidence, confidence and next step.",
+    parts: [
+      { id: "why", label: "The reason", note: "Written in terms of the business, so you can agree or disagree with it." },
+      { id: "evidence", label: "The evidence, and its limits", note: "You can see what was looked at. Here, demand is inferred and not measured, and the record says so." },
+      { id: "decision", label: "The decision", note: "Pursue it, set it aside or come back to it later. Nothing starts until somebody chooses." },
+    ],
+  },
+  research: {
+    title: "Research", capture: null,
+    alt: "Research for the kitchen budgeting guide: two questions answered with sources, and one claim left out because no source supports it.",
+    parts: [
+      { id: "question", label: "Questions first", note: "Research starts from what the reader needs to know, which keeps the article on the subject." },
+      { id: "source", label: "Sources you can reject", note: "Your team accepts or rejects each source before the draft relies on it." },
+      { id: "missing", label: "What couldn’t be supported", note: "CRISP reports the gap. It doesn’t fill it with a confident guess." },
+    ],
+  },
+  article: {
+    title: "Article and search details", capture: null,
+    alt: "A kitchen budgeting article for Northline Interiors with its outline, search listing and a supporting social draft.",
+    parts: [
+      { id: "draft", label: "A draft in your voice", note: "Calm, practical and useful before it asks for anything." },
+      { id: "search", label: "The search listing", note: "The title and description are prepared with the article, so they promise what the page delivers." },
+      { id: "social", label: "One supporting post", note: "A draft that makes a single point from the same research. You publish it yourself." },
+    ],
+  },
+  review: {
+    title: "Editorial review", capture: null,
+    alt: "Revision 2 of the kitchen budgeting guide, with the checks completed and a person’s decision still to make.",
+    parts: [
+      { id: "revision", label: "One exact revision", note: "Approval belongs to this version. Change a word and it needs approving again." },
+      { id: "checks", label: "What was checked", note: "Voice, sources and your own rules, with a result for each." },
+      { id: "flag", label: "What was taken out", note: "A claim about timescales had no source, so it was removed and the reviewer can see that it was." },
+    ],
+  },
+  inbox: {
+    title: "Inbox", capture: null,
+    alt: "The Inbox answers two questions from Northline’s team: what is waiting for a decision, and why one piece is held up.",
+    parts: [
+      { id: "waiting", label: "What needs you", note: "Decisions only a person can make, with the work each one belongs to." },
+      { id: "held", label: "Why something stopped", note: "The answer comes from the workspace’s records, so it matches what actually happened." },
+    ],
+  },
+  delivery: {
+    title: "Delivery record", capture: null,
+    alt: "The delivery record for the kitchen budgeting guide: approved revision 2, received by Payload CMS as a draft, not published.",
+    parts: [
+      { id: "same", label: "The version that was approved", note: "Revision 2 was approved and revision 2 was sent. The record shows both." },
+      { id: "receipt", label: "The destination’s answer", note: "Work counts as delivered when the CMS confirms it has the draft, not when CRISP tries to send it." },
+      { id: "next", label: "Whose turn it is", note: "Northline’s editor publishes from the CMS. CRISP doesn’t." },
+    ],
+  },
 };
 
 export const illustrationNote = "Illustrative example. Northline Interiors is a fictional business.";
 
 export const northline = {
   brand: [
-    ["Sells", "Kitchen, bathroom and whole-home renovation"],
-    ["For", "Homeowners planning their first big project"],
-    ["Goal", "More enquiries from people ready to plan"],
-    ["Sounds like", "Calm and practical. Never pushy"],
-    ["Always", "No prices before a survey"],
+    ["offer", "Sells", "Kitchen, bathroom and whole-home renovation"],
+    ["offer", "Doesn’t sell", "Loft conversions or extensions"],
+    ["", "For", "Homeowners planning their first big project"],
+    ["goal", "Goal", "More enquiries from people ready to plan"],
+    ["", "Sounds like", "Calm and practical. Never pushy"],
+    ["rule", "Never", "Quote a price before a survey"],
+  ],
+  signals: [
+    { id: "gap", idea: "Help homeowners plan a kitchen budget", because: "Customers need it, the site doesn’t cover it and Northline sells it", verdict: "Look at this first" },
+    { id: "improve", idea: "Explain the process on the kitchen page", because: "The page shows finished work and never says what happens next", verdict: "Worth improving" },
+    { id: "aside", idea: "Answer loft conversion questions", because: "A popular subject, for a service Northline doesn’t offer", verdict: "Set aside" },
   ],
   opportunity: {
     title: "Help homeowners plan a kitchen renovation budget",
     why: "Budget is one of the first things kitchen customers need to settle, and Northline’s site doesn’t help them with it yet.",
     evidence: "Northline’s kitchen page and two competitor guides reviewed. Demand is inferred, not measured.",
     next: "Publish a planning guide and link it from the kitchen page",
-    others: [
-      ["Explain the process on the kitchen page", "Improve"],
-      ["Loft conversion questions", "Set aside: not a service"],
-    ],
   },
+  research: [
+    ["question", "What changes the cost of a kitchen most?", "Layout changes and moving services", "2 sources accepted"],
+    ["source", "What should a homeowner prepare before a survey?", "Measurements, photographs and a list of what stays", "1 source accepted"],
+    ["missing", "How long does a typical kitchen take?", "No reliable source found", "Left out"],
+  ],
   article: {
     title: "How to plan a kitchen renovation budget",
     opening: "Start with what you want to keep. If the layout works, leave the plumbing where it is and spend on the parts you touch every day.",
@@ -69,52 +148,91 @@ export const northline = {
   },
   review: {
     checks: [
-      ["Matches the brand voice", "Passed"],
-      ["Sources attached to factual claims", "Passed"],
-      ["No prices before a survey", "Passed"],
-      ["“Most kitchens take six weeks”", "Removed: no source"],
+      ["checks", "Matches the brand voice", "Passed"],
+      ["checks", "Sources attached to factual claims", "Passed"],
+      ["checks", "No prices before a survey", "Passed"],
+      ["flag", "“Most kitchens take six weeks”", "Removed: no source"],
     ],
   },
   inbox: [
-    ["What happened to the kitchen budgeting guide?", "Revision 2 was approved and sent to Payload CMS as a draft. It isn’t published."],
-    ["What does it need now?", "An editor to publish it in the CMS. Nothing else is waiting on this piece."],
+    ["waiting", "What’s waiting for me?", "One decision. Revision 2 of the kitchen budgeting guide has passed its checks and needs your approval."],
+    ["held", "Why is the bathroom page held up?", "Your editor asked for a correction to the guarantee wording on Tuesday. It hasn’t been made yet."],
+  ],
+  delivery: [
+    ["same", "Approved", "Revision 2, by Northline’s editor"],
+    ["same", "Sent", "Revision 2, to Payload CMS"],
+    ["receipt", "Received", "Confirmed by the CMS as a draft"],
+    ["next", "Live site", "Unchanged until your editor publishes"],
   ],
 } as const;
 
-export type StepId = "understand" | "find" | "create" | "approve" | "deliver";
+export type StepId = "understand" | "discover" | "decide" | "execute" | "verify";
+export type Moment = { shot: ShotId; title: string; body: string };
 export type JourneyStep = {
-  id: StepId; name: string; place: string; payoff: string; detail: string; person: string; shot: ShotId;
+  id: StepId; name: string; place: string;
+  /** What the business gains. Read on its own in the Ascent. */
+  outcome: string;
+  /** What happens, in one or two sentences. */
+  payoff: string;
+  shot: ShotId;
+  crisp: string;
+  person: string;
+  /** The Demo page tells the longer version, one view at a time. */
+  moments: readonly Moment[];
 };
 
 export const journeySteps: readonly JourneyStep[] = [
   {
     id: "understand", name: "Understand", place: "Valley", shot: "brand",
-    payoff: "CRISP learns your services, customers, voice and goals before it suggests anything.",
-    detail: "Northline sells renovation work to homeowners who are nervous about cost. Brand Brain holds that, along with the goal for the quarter and the rules nobody should break. Every later step starts from it.",
-    person: "Your team confirms what’s true and sets the rules.",
+    outcome: "Stop explaining your business from scratch.",
+    payoff: "Brand Brain keeps your services, customers, goals and rules in one place, so each piece of work starts with what’s true.",
+    crisp: "Organises what your business sells, who it serves, how it sounds and what it won’t say.",
+    person: "Confirms what’s true, sets the goal and writes the rules.",
+    moments: [
+      { shot: "brand", title: "CRISP learns the business", body: "Northline renovates kitchens, bathrooms and whole homes. Its customers are often planning their first big project and nervous about cost. The team puts this in Brand Brain once, along with a goal for the quarter and a rule: never quote a price before a survey." },
+    ],
   },
   {
-    id: "find", name: "Find", place: "Foothills", shot: "opportunity",
-    payoff: "It finds an opportunity worth your time, and shows its reasoning.",
-    detail: "CRISP compares what Northline offers with what its site already covers. It recommends one piece of work, says how confident it is, and sets aside a popular topic because Northline doesn’t sell it.",
-    person: "Your team decides what to pursue.",
+    id: "discover", name: "Discover", place: "Foothills", shot: "signals",
+    outcome: "Find the work that would bring in the right customers.",
+    payoff: "The Idea Engine compares what customers need with what your site already covers, and rules out subjects that don’t lead to something you sell.",
+    crisp: "Looks for gaps between what customers ask, what you offer and what you’ve already published.",
+    person: "Adds what the team hears from customers that no tool could know.",
+    moments: [
+      { shot: "signals", title: "Three ideas, and only one is first", body: "The Idea Engine finds a missing budget guide and a kitchen page that never explains the process. It also finds a popular topic, loft conversions, and sets it aside. More visitors wouldn’t help if Northline had to turn them away." },
+    ],
   },
   {
-    id: "create", name: "Create", place: "Ridge", shot: "article",
-    payoff: "Approved research becomes an article, its search details and a supporting post.",
-    detail: "The draft uses research the team has accepted. It arrives as a numbered revision with a search title, a description and a social draft that makes the same point.",
-    person: "Your team approves the sources and edits the draft.",
+    id: "decide", name: "Decide", place: "Ridge", shot: "opportunity",
+    outcome: "Choose with the reasons in front of you.",
+    payoff: "Each recommendation states why it matters, what it’s based on and how confident CRISP is. Then someone on your team says yes, no or not now.",
+    crisp: "Recommends what to do next, with its evidence, confidence and the action it suggests.",
+    person: "Decides what to pursue. Nothing starts without that decision.",
+    moments: [
+      { shot: "opportunity", title: "A recommendation you can question", body: "CRISP recommends the budget guide first because it answers an early question and leads to a service Northline wants to sell. Confidence is medium, since demand has been inferred from what was reviewed. Northline’s owner recognises the question from customer calls, and says yes." },
+    ],
   },
   {
-    id: "approve", name: "Approve", place: "Saddle", shot: "review",
-    payoff: "Your reviewer sees what was checked, then decides on one exact revision.",
-    detail: "Here an unsupported claim was caught and removed before the reviewer opened the piece. Approval covers revision 2 only. Change a word and it needs approving again.",
-    person: "A named person approves, or sends it back.",
+    id: "execute", name: "Execute", place: "Saddle", shot: "article",
+    outcome: "Get finished work without managing every step.",
+    payoff: "CRISP coordinates the research, the draft, the search details and the checks. Your reviewer approves one exact version.",
+    crisp: "Coordinates research, drafting and checks, and stops when a person is needed.",
+    person: "Accepts the sources, edits the draft and approves one exact revision.",
+    moments: [
+      { shot: "research", title: "Research comes before writing", body: "The guide needs to explain what changes the cost of a kitchen. CRISP gathers sources and the team accepts the ones it trusts. There’s no reliable source for how long a kitchen takes, so that claim stays out." },
+      { shot: "article", title: "One piece of thinking, prepared for each place it’s used", body: "The accepted research becomes an article, a search title and description, and a social draft. All three follow the same rule about prices, because they all start from the same record." },
+      { shot: "review", title: "A reviewer sees what matters", body: "The checks have already run when Northline’s editor opens the piece. The editor reads revision 2, sees what was removed and why, and approves it. If anyone edits it afterwards, that approval no longer applies." },
+      { shot: "inbox", title: "Nobody has to chase", body: "While this is going on, anyone can ask the Inbox what’s waiting or why something has stopped. It answers from the workspace’s records. It can’t write, approve or publish anything itself." },
+    ],
   },
   {
-    id: "deliver", name: "Deliver", place: "Summit", shot: "inbox",
-    payoff: "The approved draft reaches your CMS, and the Inbox tells you what happened.",
-    detail: "In the Payload pilot, the approved revision arrives in the CMS as a draft. Ask the Inbox about it and the answer comes from the workspace’s own records.",
-    person: "Your editor chooses when to publish.",
+    id: "verify", name: "Verify", place: "Summit", shot: "delivery",
+    outcome: "Know what actually happened.",
+    payoff: "CRISP sends the approved version to your CMS as a draft and records the CMS’s confirmation. Your editor chooses when it goes live.",
+    crisp: "Delivers the approved revision to an authorised destination and records the confirmation.",
+    person: "Publishes from the CMS, when the time is right.",
+    moments: [
+      { shot: "delivery", title: "Delivered, confirmed and still a draft", body: "The approved revision goes to the Payload CMS destination that Northline authorised. The CMS confirms it has the draft, and CRISP records that. The live site hasn’t changed. Publishing is a separate decision, made by Northline’s editor in the CMS." },
+    ],
   },
 ];

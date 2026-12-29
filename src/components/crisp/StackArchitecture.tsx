@@ -3,13 +3,13 @@ import { SectionViewEvent } from "./SectionViewEvent";
 import { StatusTag } from "./StatusTag";
 import styles from "./StackArchitecture.module.css";
 
-const knows = ["Services and offers", "Customers and goals", "Brand voice and rules", "Existing content"] as const;
+const knows = ["Services and offers", "Customers and goals", "Voice and rules", "Pages you’ve published"] as const;
 const keeps = ["Your website and CMS", "Your social accounts", "The people who approve"] as const;
 const intelligence = [
-  ["Understands", "what the business sells and who it serves"],
-  ["Prioritises", "what’s worth doing next, with its reasons"],
-  ["Prepares", "research, articles, search details and posts"],
-  ["Reports back", "on what was approved, sent or held up"],
+  ["Understands", "the business, from services to house rules"],
+  ["Prioritises", "the next opportunity, with its reasons"],
+  ["Coordinates", "research, drafting, checks and approval"],
+  ["Verifies", "what was approved, sent and received"],
 ] as const;
 export const destinations = [
   ["Payload CMS", "Pilot", "Approved work arrives as a draft"],
@@ -18,14 +18,14 @@ export const destinations = [
   ["Webflow", "Planned", "Not available yet"],
 ] as const;
 
-export function StackArchitecture({ page = "/", heading = "Keep your stack. Add the intelligence." }: { page?: string; heading?: string }) {
+export function StackArchitecture({ page = "/", heading = "Keep the tools you’ve chosen." }: { page?: string; heading?: string }) {
   return (
     <section id="workflow" className={styles.section} aria-labelledby="stack-title">
       <SectionViewEvent event="handoff_view" page={page} />
       <div className="crisp-container">
         <div className={styles.head}>
           <h2 id="stack-title" className="crisp-h2">{heading}</h2>
-          <p className="crisp-body">Your tools hold the work. CRISP connects what your business knows to what your marketing should do next, without a new website or a new CMS.</p>
+          <p className="crisp-body">Your website, CMS and social accounts stay where they are. CRISP adds the layer they don’t have: one that knows the business, works out what should happen next and coordinates it.</p>
         </div>
         <div className={styles.diagram}>
           <div className={styles.side}>

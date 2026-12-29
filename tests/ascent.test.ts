@@ -53,12 +53,22 @@ test("first-party images need sign-off before any hosted build can show them", (
 
 test("every representative shot is described, and any capture uses the agreed files and sign-off", () => {
   assert.equal(new Set(journeySteps.map((step) => step.shot)).size, STEPS);
-  for (const [id, { alt, capture }] of Object.entries(shots)) {
+  const told = new Set(journeySteps.flatMap((step) => step.moments.map((moment) => moment.shot)));
+  for (const [id, { alt, capture, parts }] of Object.entries(shots)) {
     assert.ok(alt.length > 30, id);
+    assert.ok(told.has(id as ShotId), `${id} is not part of the example`);
+    assert.ok(parts.length >= 2 && parts.every((part) => part.label && part.note), id);
     if (!capture) continue;
     const { wide, tall, detail, release, recordedOn, approvedBy } = capture;
-    assert.deepEqual({ wide, tall, detail }, shotFiles(id as ShotId));
-    for (const { src } of [wide, tall, detail]) assert.ok(existsSync(`public${src}`), src);
+    const files = shotFiles(id as ShotId);
+    assert.deepEqual(wide, files.wide);
+    if (tall) assert.deepEqual(tall, files.tall);
+    if (detail) assert.deepEqual(detail, files.detail);
+    for (const file of [wide, tall, detail]) if (file) assert.ok(existsSync(`public${file.src}`), file.src);
+    for (const [part, [x, y, w, h]] of Object.entries(capture.regions ?? {})) {
+      assert.ok(shots[id as ShotId].parts.some((item) => item.id === part), `${id} has no part called ${part}`);
+      assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1 && y + h <= 1, `${id} ${part} region is outside the image`);
+    }
     assert.ok(release && recordedOn && approvedBy, `${id} needs a release, date and approver`);
   }
 });

@@ -31,6 +31,17 @@ export type LandingSection =
       heading: string;
       body?: string;
       steps: readonly ContentStep[];
+    }
+  | {
+      /** One illustrative opportunity, worked through for this audience. */
+      type: "example";
+      heading: string;
+      body?: string;
+      business: string;
+      idea: string;
+      because: readonly string[];
+      prepares: readonly string[];
+      decision: string;
     };
 
 export type LandingFaqItem = {

@@ -1,6 +1,6 @@
 # CRISP: Intelligence. Orchestrated. (Full reference)
 
-CRISP is an AI-powered marketing intelligence and orchestration platform. It learns what a business sells and who it serves, recommends the next marketing opportunity with its evidence, prepares the work and keeps approval with a person. It works with the website and CMS a business already has. It was previously called CRISP Content Engine.
+CRISP is the intelligence and orchestration layer for modern marketing. It understands a business, identifies the opportunities that matter, coordinates the work and establishes what actually happened, with people in control of the decisions. It works with the website and CMS a business already has. It was previously called CRISP Content Engine.
 
 It is made for established small businesses and lean marketing teams. Consultants and agencies can also apply.
 
@@ -12,27 +12,30 @@ CRISP is available by pilot access. There is no public pricing, free plan or sel
 
 In the pilot:
 - Brand Brain: services, customers, voice and rules
-- Opportunity recommendations with evidence and confidence
+- Idea Engine: prioritised opportunities, with evidence and confidence
 - Research and article drafting, search titles and descriptions, social drafts
-- Editorial checks and human approval of an exact revision
+- Editorial review: checks, then human approval of an exact revision
 - Payload CMS delivery, as drafts only
-- Inbox answers about work in progress, read-only
+- Inbox: answers about work in progress, read-only
 - MCP connection, within agreed permissions
 
 Planned, not available:
 - WordPress and Webflow delivery
-- Wider competitor tracking
-- Search and AI answer visibility monitoring
+- Reviews and reputation
+- Continuous competitive monitoring
+- Search and AI discovery monitoring
+- Performance insight and growth intelligence
+- Campaign coordination
 
 CRISP does not publish to a live website or social channel on its own. Examples on the site that feature Northline Interiors are illustrative, and Northline Interiors is a fictional business.
 
 ## How it works
 
-1. Understand: CRISP records services, customers, goals, voice and rules. The team confirms them.
-2. Find: it recommends an opportunity and shows evidence and confidence. The team decides whether to pursue it.
-3. Create: approved research becomes an article, search details and a social draft. The team edits it.
-4. Approve: checks run, then a person approves one exact revision. Any later edit needs a new approval.
-5. Deliver: the approved revision goes to Payload CMS as a draft. An editor publishes it. The Inbox reports what happened.
+1. Understand: Brand Brain records services, customers, goals, voice and rules. The team confirms them.
+2. Discover: the Idea Engine compares customer needs with the business's services and existing pages.
+3. Decide: it recommends an opportunity with its evidence and confidence. The team decides whether to pursue it.
+4. Execute: accepted research becomes an article, search details and a social draft. Checks run, then a person approves one exact revision. Any later edit needs a new approval.
+5. Verify: the approved revision goes to Payload CMS as a draft, the CMS confirms it, and CRISP records that. An editor publishes it.
 
 ## Contact
 
@@ -47,7 +50,7 @@ CRISP does not publish to a live website or social channel on its own. Examples 
 - Product overview: https://crisp.you/product
 - Demo: one opportunity from start to finish: https://crisp.you/demo
 - Integrations: https://crisp.you/integrations
-- Trust & governance: https://crisp.you/trust
+- Trust: https://crisp.you/trust
 - Pilot access: https://crisp.you/pricing
 - How CRISP works: https://crisp.you/how-it-works
 - Solutions: https://crisp.you/use-cases
@@ -79,7 +82,7 @@ CRISP does not publish to a live website or social channel on its own. Examples 
 - How to stay consistent on LinkedIn: https://crisp.you/blog/how-to-stay-consistent-on-linkedin
 - How to build a content system for your business: https://crisp.you/blog/how-to-build-a-content-system-for-your-business
 - Content calendar vs content engine: https://crisp.you/blog/content-calendar-vs-content-engine
-- Best AI content tools for founders: https://crisp.you/blog/best-ai-content-tools-for-founders
+- How to choose AI content tools as a founder: https://crisp.you/blog/best-ai-content-tools-for-founders
 - Turn one idea into a month of content: https://crisp.you/blog/turn-one-idea-into-a-month-of-content
 - AI content with brand voice: https://crisp.you/blog/ai-content-with-brand-voice
 - Content workflow for consultants: https://crisp.you/blog/content-workflow-for-consultants

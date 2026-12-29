@@ -12,9 +12,9 @@ import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
-  title: "Insights & Editorial Guides | CRISP",
+  title: "Insights: Practical Marketing Guides | CRISP",
   description:
-    "Practical guides on brand context, AI editorial workflows, human review and structured content systems for founders, consultants and marketing teams.",
+    "Practical guides for businesses that do their own marketing: choosing what to work on, sounding like yourselves, using AI carefully and getting work approved.",
   path: "/blog",
 });
 
@@ -38,7 +38,7 @@ export default async function BlogPage() {
 
       <PageHero
         heading="Better marketing decisions, one at a time."
-        body="Practical guides for businesses that market themselves: what to work on, how to sound like yourselves and where AI helps."
+        body="Practical guides for businesses that do their own marketing. Each one includes something you can try this week, with or without CRISP."
         photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "80% 40%" }}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]}
         primaryCta={{
@@ -57,7 +57,7 @@ export default async function BlogPage() {
               className="flex flex-col justify-between border-t border-[var(--color-mineral)] pb-4 pt-5 first:md:col-span-2 first:[&_h2]:text-[clamp(1.9rem,3.6vw,3.2rem)] first:[&_h2]:leading-[1.05] first:[&_h2]:max-w-[22ch]"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center justify-between gap-2 text-sm">
                   <span className="font-display font-semibold text-[#52655C]">
                     {post.category}
                   </span>
@@ -80,7 +80,7 @@ export default async function BlogPage() {
                     {post.title}
                   </Link>
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-[#52655C]">
+                <p className="mt-3 max-w-[52ch] text-base leading-7 text-[#52655C]">
                   {post.excerpt}
                 </p>
               </div>

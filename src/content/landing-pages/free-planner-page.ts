@@ -39,7 +39,7 @@ export const freePlannerLandingPage: LandingPageContent = {
     { question: "What does CRISP add to this?", answer: "It recommends ideas against what it knows about your business, prepares the research and draft, and keeps a record of approval." },
   ],
   relatedLinks: [
-    { label: "See CRISP choose an idea", href: "/demo#find" },
+    { label: "See CRISP choose an idea", href: "/demo#discover" },
     { label: "Calendar or CRISP?", href: "/compare/content-calendar-vs-content-engine" },
     { label: "All insights", href: "/blog" },
   ],

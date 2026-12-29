@@ -23,14 +23,14 @@ export default function TermsPage() {
       />
       <PageHero
         heading={termsOfServicePage.title}
-        body={`${termsOfServicePage.updated}. Preserved terms governing access to crisp.you and app.crispdigital.io.`}
+        body={`The terms that apply when you use crisp.you and app.crispdigital.io. ${termsOfServicePage.updated}.`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Trust", href: "/trust" },
           { label: "Terms of Service" },
         ]}
       />
-      <Section tone="alpine" compact>
+      <Section tone="snow" compact>
         <LegalPageRenderer page={termsOfServicePage} />
       </Section>
     </>

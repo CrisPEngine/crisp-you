@@ -13,6 +13,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Link from "next/link";
+import { toast } from "./Toaster";
 import {
   getStoredConsent,
   setStoredConsent,
@@ -38,7 +39,7 @@ export function useConsent() {
 }
 
 /** Both choices carry equal weight. */
-const consentButton = "min-h-11 flex-1 whitespace-nowrap rounded-[4px] border border-[#A8B9C4]/60 px-4 font-display text-sm font-semibold text-[#F5F4ED] transition-colors duration-150 hover:bg-[#F5F4ED] hover:text-[#172522] active:bg-[#D4F53C] md:flex-none";
+const consentButton = "min-h-11 flex-1 whitespace-nowrap rounded-[4px] border border-[#A8B9C4]/60 px-4 font-display text-sm font-semibold text-[#F5F4ED] transition-[color,background-color,scale] duration-150 hover:bg-[#F5F4ED] hover:text-[#172522] active:scale-[var(--press-scale)] active:bg-[#D4F53C] active:text-[#172522] md:flex-none";
 
 const emptySubscribe = () => () => {};
 
@@ -94,6 +95,7 @@ export function ConsentProvider({
     setStoredConsent("accepted");
     if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: false });
     setConsent("accepted");
+    toast("Saved. Analytics are on.");
     closePreferences();
   }, [closePreferences, gaMeasurementId]);
 
@@ -101,6 +103,7 @@ export function ConsentProvider({
     setStoredConsent("rejected");
     if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: true });
     setConsent("rejected");
+    toast("Saved. Only essential storage is used.");
     closePreferences();
   }, [closePreferences, gaMeasurementId]);
 
@@ -134,7 +137,7 @@ export function ConsentProvider({
             data-consent=""
             aria-label="Cookie preferences"
             role="region"
-            className="fixed inset-x-0 bottom-0 z-50 border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
+            className="crisp-notice fixed inset-x-0 bottom-0 z-50 border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
           >
             <div className="crisp-container flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between">
               <p className="text-sm leading-5 text-[#A8B9C4]">

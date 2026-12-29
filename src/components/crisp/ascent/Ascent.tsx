@@ -14,7 +14,7 @@ export function Ascent() {
     <section id="the-ascent" data-crisp-theme="mineral" className={styles.ascent} aria-labelledby="ascent-title">
       <header className={`crisp-container ${styles.intro}`}>
         <h2 id="ascent-title" className="crisp-h2">The Ascent</h2>
-        <p>Follow one opportunity from what a business knows to work its team can publish. Northline Interiors is a fictional example.</p>
+        <p>How one opportunity moves through CRISP, from what a business knows to a result it can check. Northline Interiors is a fictional example.</p>
         <a href="#workflow" className={styles.skip}>Skip the story <span aria-hidden="true">↓</span></a>
       </header>
 
@@ -68,6 +68,7 @@ export function Ascent() {
                   <article data-ascent="caption" className={styles.caption} aria-labelledby={`journey-${step.id}-title`}>
                     <p className={styles.count}><span aria-hidden="true"><strong>{`0${index + 1}`}</strong> / 05</span><span className="sr-only">Step {index + 1} of 5</span></p>
                     <h3 id={`journey-${step.id}-title`}>{step.name}</h3>
+                    <p className={styles.outcome}>{step.outcome}</p>
                     <p className={styles.payoff}>{step.payoff}</p>
                     <ProductShot id={step.shot} detail note={false} className={styles.evidence} />
                     {index === journeySteps.length - 1 ? (
@@ -76,7 +77,7 @@ export function Ascent() {
                         <CrispButton href="/demo" variant="dark-ghost" event="demo_engagement" eventProps={{ location: "journey_summit" }}>See CRISP in action</CrispButton>
                       </div>
                     ) : (
-                      <Link href={`/demo#${step.id}`} className={styles.more}>See this step in detail</Link>
+                      <Link href={`/demo#${step.id}`} className={styles.more}>See {step.name} in the demo</Link>
                     )}
                   </article>
                 </div>
