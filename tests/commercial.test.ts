@@ -112,15 +112,19 @@ test("the launch offer states two public prices and the difference between them"
   const words = offerWords();
   assert.deepEqual([words.launch, words.standard, words.saving, words.percent], ["US$29", "US$49", "US$20", 41]);
   assert.match(words.sentence, /standard price will be/);
+  assert.equal(launchOffer.firstPayingCustomers, 50);
+  assert.equal(words.limit, "For the first 50 paying customers.");
+  assert.equal(offerState(launchOffer, Date.parse("2028-01-01T00:00:00Z")), "available");
+  assert.equal(capacityView(launchOffer), null);
   assert.match(words.requests, /isn’t a purchase/);
 });
 
 test("the capacity bar needs approved counts that add up", () => {
   assert.equal(launchOffer.capacity, null);
   assert.equal(launchOffer.window, null);
-  const counted = (capacity: Partial<NonNullable<LaunchOffer["capacity"]>>): LaunchOffer => ({ ...launchOffer, capacity: { total: 10, reserved: 5, allocated: 1, countedOn: "2027-01-05", approvedBy: "Example", ...capacity } });
+  const counted = (capacity: Partial<NonNullable<LaunchOffer["capacity"]>>): LaunchOffer => ({ ...launchOffer, firstPayingCustomers: 10, capacity: { total: 10, reserved: 5, allocated: 1, countedOn: "2027-01-05", approvedBy: "Example", ...capacity } });
   assert.deepEqual([capacityView(counted({}))?.left, capacityView(counted({}))?.reservedPart], [4, 50]);
-  for (const wrong of [{ reserved: 10, allocated: 1 }, { allocated: -1 }, { total: 0, reserved: 0, allocated: 0 }, { allocated: 1.5 }, { approvedBy: "" }, { countedOn: "soon" }]) {
+  for (const wrong of [{ reserved: 10, allocated: 1 }, { allocated: -1 }, { total: 0, reserved: 0, allocated: 0 }, { total: 11 }, { allocated: 1.5 }, { approvedBy: "" }, { countedOn: "soon" }]) {
     assert.equal(capacityView(counted(wrong)), null, JSON.stringify(wrong));
     assert.equal(offerState(counted(wrong)), "unavailable", JSON.stringify(wrong));
   }
