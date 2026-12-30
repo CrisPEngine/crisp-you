@@ -1,171 +1,119 @@
-import { site, brand, socialLinks } from "@/config/site";
-import { faq } from "@/content/marketing";
-import { pricingContent } from "@/config/pricing";
-import type { BlogPost } from "@/content/blog";
+import { brand, parentProfiles, site } from "@/config/site";
+import { minorToDecimal, type Catalogue } from "@/lib/catalogue";
+import { articleCard, type BlogPost } from "@/content/blog";
+import { core } from "@/content/roadmap";
 
-export function organizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    legalName: site.legalName,
-    url: site.url,
-    email: site.contactEmail,
-    parentOrganization: {
-      "@type": "Organization",
-      name: site.creator,
-    },
-    sameAs: socialLinks.map((link) => link.href),
-  };
-}
+const id = (name: string) => `${site.url}/#${name}`;
+const ref = (name: string) => ({ "@id": id(name) });
 
-export function websiteSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: site.name,
-    url: site.url,
-    description:
-      "A content operating system for founders, consultants and lean teams.",
-    publisher: {
-      "@type": "Organization",
-      name: site.creator,
-    },
-  };
-}
+/** CRISP is the product. CrisP Digital, trading as ABL International FZE, is the company behind it. */
+const company = {
+  "@type": "Organization",
+  "@id": `${site.creatorUrl}/#organization`,
+  name: site.creator,
+  legalName: site.legalName,
+  url: site.creatorUrl,
+  // The profiles belong to the company, so they’re listed here and never as CRISP’s own.
+  sameAs: parentProfiles.map(({ href }) => href),
+};
 
-export function softwareApplicationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: site.name,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: site.startUrl,
-    offers: pricingContent.tiers
-      .filter((t) => t.id !== "scale")
-      .map((tier) => ({
-        "@type": "Offer",
-        name: tier.name,
-        price: tier.monthlyPrice === 0 ? "0" : String(tier.monthlyPrice ?? 0),
-        priceCurrency: "USD",
-        url: site.billingUrl,
-        availability: "https://schema.org/InStock",
-      })),
-    description:
-      "Turn brand strategy into consistent content across LinkedIn, X, Meta and blog.",
-  };
-}
+const organization = {
+  "@type": "Organization",
+  "@id": id("organization"),
+  name: site.name,
+  alternateName: site.legacyName,
+  url: site.url,
+  logo: { "@type": "ImageObject", url: `${site.url}${brand.icon512}`, width: 512, height: 512 },
+  email: site.contactEmail,
+  slogan: site.tagline,
+  parentOrganization: company,
+};
 
-export function pricingProductSchema() {
-  const offers: Record<string, unknown>[] = [];
+export const organizationSchema = () => ({ "@context": "https://schema.org", ...organization });
 
-  for (const tier of pricingContent.tiers) {
-    if (tier.id === "scale") {
-      offers.push({
-        "@type": "Offer",
-        name: `${tier.name} Plan`,
-        price: "0",
-        priceCurrency: "USD",
-        url: site.contactUrl,
-        availability: "https://schema.org/PreOrder",
-        description: "Custom pricing. Contact sales.",
-      });
-      continue;
-    }
-    offers.push({
-      "@type": "Offer",
-      name: `${tier.name} Monthly`,
-      price: String(tier.monthlyPrice ?? 0),
-      priceCurrency: "USD",
-      url: site.billingUrl,
-      availability: "https://schema.org/InStock",
-    });
-    if (tier.annualPrice != null && tier.annualPrice > 0) {
-      offers.push({
-        "@type": "Offer",
-        name: `${tier.name} Annual`,
-        price: String(tier.annualPrice),
-        priceCurrency: "USD",
-        url: site.billingUrl,
-        availability: "https://schema.org/InStock",
-      });
-    }
-  }
+export const websiteSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": id("website"),
+  name: site.name,
+  url: site.url,
+  inLanguage: "en-GB",
+  description: "CRISP connects the tools and AI assistants a business already uses to what the business knows, then coordinates the marketing worth doing.",
+  publisher: ref("organization"),
+});
 
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: site.name,
-    description: "Content operating system with tiered plans for founders and teams.",
-    brand: {
-      "@type": "Brand",
-      name: site.name,
-    },
-    offers,
-  };
-}
+/** No rating or review: none exists to publish. Prices appear only when an approved catalogue is passed in. */
+export const softwareApplicationSchema = (catalogue?: Catalogue) => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": id("software"),
+  name: site.name,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: `${site.url}/product`,
+  description: "One intelligence layer between a business’s technology, its AI assistants and its marketing.",
+  featureList: core.map(({ name }) => name),
+  provider: ref("organization"),
+  ...(catalogue?.status === "approved" && catalogue.checkout === "open" ? {
+    offers: catalogue.plans.flatMap(({ name, offers }) => offers.map(({ amountMinor, currency, interval, tax, special }) => ({
+      "@type": "Offer", name: `${name}, ${interval === "month" ? "monthly" : "yearly"}`, url: `${site.url}/pricing`, availability: "https://schema.org/InStock",
+      ...(special?.endsAt ? { priceValidUntil: special.endsAt.slice(0, 10) } : {}),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification", price: minorToDecimal(amountMinor, currency), priceCurrency: currency, valueAddedTaxIncluded: tax === "included",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: interval === "month" ? "MON" : "ANN" },
+      },
+    }))),
+  } : {}),
+});
 
-export function faqPageSchema(items?: readonly { question: string; answer: string }[]) {
-  const faqItems = items ?? faq.items;
+export function faqPageSchema(items: readonly { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
+    mainEntity: items.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
   };
 }
 
-export function articleSchema(post: BlogPost) {
+type ArticleFacts = { slug: string; title: string; description?: string; publishedAt?: string; updatedAt?: string; image: string; section?: string; sources?: readonly { title: string; url: string }[] };
+
+/** Static and CMS articles use the same shape, so moving one into the CMS doesn’t change its markup. */
+export function articleSchema({ slug, title, description, publishedAt, updatedAt, image, section, sources }: ArticleFacts) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: site.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-    },
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-    image: `${site.url}${brand.ogImage}`,
+    "@type": "BlogPosting",
+    "@id": `${site.url}/blog/${slug}#article`,
+    headline: title,
+    description,
+    datePublished: publishedAt,
+    dateModified: updatedAt ?? publishedAt,
+    inLanguage: "en-GB",
+    articleSection: section,
+    image: { "@type": "ImageObject", url: `${site.url}${image}`, width: 1200, height: 630 },
+    author: { "@type": "Organization", name: "The CRISP team", url: `${site.url}/about#insights` },
+    publisher: organization,
+    mainEntityOfPage: `${site.url}/blog/${slug}`,
+    isPartOf: { "@id": `${site.url}/blog#blog` },
+    ...(sources?.length ? { citation: sources.map(({ title: name, url }) => ({ "@type": "CreativeWork", name, url })) } : {}),
   };
 }
 
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
+export const postSchema = (post: BlogPost) => articleSchema({ ...post, image: articleCard(post.slug), section: post.category });
+
+/** The last item is the page itself, so it may leave out its path. */
+export function breadcrumbSchema(items: readonly { name: string; path?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${site.url}${item.path}`,
-    })),
+    itemListElement: items.map(({ name, path }, index) => ({ "@type": "ListItem", position: index + 1, name, ...(path ? { item: `${site.url}${path}` } : {}) })),
   };
 }
 
-export function blogSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Content Systems Blog",
-    url: `${site.url}/blog`,
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-    },
-  };
-}
+export const blogSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${site.url}/blog#blog`,
+  name: "CRISP Insights",
+  url: `${site.url}/blog`,
+  inLanguage: "en-GB",
+  publisher: organization,
+});

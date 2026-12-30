@@ -1,58 +1,27 @@
-import { createMetadata } from "@/lib/metadata";
-import { pricingPage, pricingFaq } from "@/content/pages";
-import { site } from "@/config/site";
-import {
-  pricingProductSchema,
-  faqPageSchema,
-  breadcrumbSchema,
-} from "@/lib/schema";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { JourneyLinks } from "@/components/crisp/JourneyLinks";
+import { PageViewTracker } from "@/components/crisp/PageViewTracker";
+import { PricingView } from "@/components/crisp/pricing/PricingView";
 import { StructuredData } from "@/components/marketing/StructuredData";
-import { PageHero } from "@/components/marketing/PageHero";
-import { PricingSection } from "@/components/marketing/PricingSection";
-import { PricingComparisonTable } from "@/components/marketing/PricingComparisonTable";
-import { FAQSection } from "@/components/marketing/FAQSection";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
+import { sales, selling } from "@/config/commercial";
+import { readCatalogue } from "@/lib/catalogue";
+import { createMetadata } from "@/lib/metadata";
+import { softwareApplicationSchema } from "@/lib/schema";
 
-export const metadata = createMetadata({
-  title: "Pricing | CRISP Content Engine",
-  description:
-    "Start free with CRISP Content Engine, then upgrade for LinkedIn auto-publishing, X export, blog workflows, Meta publishing and multi-brand content operations.",
-  path: "/pricing",
-});
+/** Asks for the catalogue again every five minutes. If it can’t be read, the page shows no plans or prices. */
+export const revalidate = 300;
 
-export default function PricingPage() {
+export const metadata = createMetadata({ title: sales.pricingTitle, description: sales.pricingDescription, path: "/pricing" });
+
+export default async function PricingPage() {
+  const reading = selling ? await readCatalogue() : undefined;
   return (
     <>
-      <StructuredData
-        data={[
-          pricingProductSchema(),
-          faqPageSchema(pricingFaq.items),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Pricing", path: "/pricing" },
-          ]),
-        ]}
-      />
-      <PageHero
-        eyebrow="Pricing"
-        heading={pricingPage.headline}
-        body={pricingPage.subheadline}
-        primaryCta={{
-          label: pricingPage.primaryCta,
-          href: site.startUrl,
-          event: "cce_start_free_click",
-        }}
-        secondaryCta={{
-          label: pricingPage.secondaryCta,
-          href: pricingPage.secondaryHref,
-          event: "cce_pricing_cta_click",
-        }}
-        align="center"
-      />
-      <PricingSection showHeading={false} />
-      <PricingComparisonTable />
-      <FAQSection heading={pricingFaq.heading} items={pricingFaq.items} />
-      <FinalCTA />
+      <PageViewTracker event="pricing_view" props={{ page: "/pricing" }} />
+      {reading && <StructuredData data={softwareApplicationSchema(reading.catalogue)} />}
+      <PricingView reading={reading} unavailable={selling && !reading} />
+      <JourneyLinks page="/pricing" routes={["demo", "roadmap", "integrations", "trust"]} />
+      <FinalCtaBand heading="Tell us what you want more of." body="Two or three sentences about your business is plenty. We’ll reply about fit and what to do first." />
     </>
   );
 }

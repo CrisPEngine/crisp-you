@@ -1,7 +1,12 @@
 import { additionalBlogPosts } from "./blog-extra";
+import { statusSentence } from "./roadmap";
+
+/** A page somebody at CRISP opened and read before it was cited. */
+export type ArticleSource = { title: string; publisher: string; url: string; checked: string };
 
 export type ArticleBlock =
-  | { type: "paragraph"; text: string }
+  /** `cite` is the position of a source in the post’s `sources`, from 1. */
+  | { type: "paragraph"; text: string; cite?: number }
   | { type: "heading"; text: string; id?: string }
   | { type: "cards"; items: { title: string; body: string }[] }
   | { type: "table"; headers: readonly string[]; rows: readonly (readonly string[])[] }
@@ -11,6 +16,8 @@ export type ArticleBlock =
       core: string;
       outputs: { channel: string; format: string }[];
     }
+  /** One thing the reader can do now. */
+  | { type: "try"; text: string }
   | { type: "faq"; items: { question: string; answer: string }[] };
 
 export type BlogPost = {
@@ -21,291 +28,163 @@ export type BlogPost = {
   category: string;
   excerpt: string;
   publishedAt: string;
-  cta: string;
-  ctaHref?: string;
-  featured?: boolean;
+  updatedAt?: string;
   relatedLinks?: readonly { label: string; href: string }[];
+  sources?: readonly ArticleSource[];
   blocks: ArticleBlock[];
 };
+
+const updatedAt = "2026-12-30";
+const checked = updatedAt;
 
 const coreBlogPosts: BlogPost[] = [
   {
     slug: "content-system-for-founders",
     title: "A content system for founders who need to stay visible without burning out",
-    seoTitle: "A Content System for Founders Who Need to Stay Visible | CRISP Content Engine",
-    description:
-      "Learn how founders can build a practical content system that turns ideas, offers and expertise into consistent visibility without burning out.",
+    seoTitle: "A Content System for Founders Who Need to Stay Visible | CRISP",
+    description: "A small, realistic content system for founders: decide what’s worth saying, capture it as you work and get it approved without losing your evenings.",
     category: "Founder marketing",
-    excerpt:
-      "Founders usually do not have a shortage of ideas. The harder problem is turning those ideas into a steady publishing rhythm while running the business.",
-    publishedAt: "2026-05-01",
-    cta: "Start free and build your founder content rhythm",
+    excerpt: "You already explain your business well, several times a week. The job is to stop those explanations disappearing.",
+    publishedAt: "2026-05-01", updatedAt,
     relatedLinks: [
-      { label: "Founders use case", href: "/use-cases/founders" },
-      { label: "Brand profile", href: "/features/brand-profile" },
-      { label: "LinkedIn system", href: "/features/linkedin-content-system" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "CRISP for founders and small businesses", href: "/use-cases/founders" },
+      { label: "What Brand Brain holds", href: "/features/brand-profile" },
+      { label: "Turn one idea into a month of content", href: "/blog/turn-one-idea-into-a-month-of-content" },
+    ],
+    sources: [
+      { title: "Creating helpful, reliable, people-first content", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", checked },
     ],
     blocks: [
-      {
-        type: "paragraph",
-        text: "Founders usually do not have a shortage of ideas. The harder problem is turning those ideas into a steady publishing rhythm while also managing sales, delivery, hiring, operations and the daily pressure of running the business.",
-      },
-      {
-        type: "paragraph",
-        text: "A practical content system gives that work a structure. It helps the founder capture the brand, clarify the audience, connect the offer and turn recurring ideas into content that can be reviewed, reused and published with less friction.",
-      },
-      { type: "heading", text: "Why founder content breaks" },
-      {
-        type: "paragraph",
-        text: "Founder content often starts strongly because the business has a clear story, a sharp opinion or a new offer to explain. The problem appears a few weeks later, when the content process depends on memory, spare time and the energy to start again from a blank page.",
-      },
-      {
-        type: "cards",
-        items: [
-          { title: "The idea is in the founder's head", body: "Useful thinking never becomes a reusable asset." },
-          { title: "The offer is not connected to the content", body: "Posts drift away from what the business is trying to sell." },
-          { title: "The channel plan changes every week", body: "There is no rhythm, only reaction." },
-          { title: "Drafts sound different each time", body: "The brand voice depends on whatever mood the week brings." },
-          { title: "Publishing stops when client work gets busy", body: "Visibility disappears exactly when consistency matters most." },
-        ],
-      },
-      { type: "heading", text: "What a founder content system needs" },
-      {
-        type: "table",
-        headers: ["Part of the system", "What it does", "Why it matters"],
-        rows: [
-          ["Brand profile", "Stores voice, audience, offers and content rules", "Keeps the content connected to the business"],
-          ["Content themes", "Turns expertise into repeatable topics", "Prevents the founder from chasing random ideas"],
-          ["Channel workflow", "Shapes content for LinkedIn, X, Meta and blog", "Makes the same thinking useful in different formats"],
-          ["Review process", "Keeps judgement before publishing", "Protects quality and trust"],
-          ["Publishing rhythm", "Creates a realistic cadence", "Makes visibility easier to sustain"],
-        ],
-      },
-      { type: "heading", text: "How CRISP helps" },
-      {
-        type: "paragraph",
-        text: "CRISP Content Engine is designed to help founders build this rhythm without turning content into a second full-time job. The system starts with a brand profile, generates channel-ready drafts from that context and keeps work in a visible queue so the founder can review and approve content before it moves forward.",
-      },
-      { type: "heading", text: "A simple founder workflow" },
-      {
-        type: "steps",
-        items: [
-          { title: "Capture the brand", body: "Define tone, audience, offers and content rules once." },
-          { title: "Choose the core themes", body: "Turn expertise into topics worth repeating." },
-          { title: "Generate weekly drafts", body: "Create channel-ready content from strategy, not urgency." },
-          { title: "Review before publishing", body: "Keep human judgement in the workflow." },
-          { title: "Use feedback to improve the next cycle", body: "Make the rhythm sharper over time." },
-        ],
-      },
-      {
-        type: "paragraph",
-        text: "A founder's content should not depend on whether there is enough spare time at the end of the week. When the brand, offer, ideas and workflow are connected, content becomes easier to sustain and more useful to the business.",
-      },
-      {
-        type: "faq",
-        items: [
-          {
-            question: "Can founders start without a credit card?",
-            answer:
-              "Yes. CRISP Starter is free forever and includes a brand profile, limited monthly exports and AI image prompts with no credit card required.",
-          },
-          {
-            question: "Does CRISP auto-publish LinkedIn for founders?",
-            answer:
-              "LinkedIn auto-publishing is available on Creator, Growth and Pro where the account connection and plan support it. Starter uses export workflows.",
-          },
-        ],
-      },
+      { type: "paragraph", text: "Most founders are good at explaining what they do. They do it on calls, in proposals and over coffee. Then they sit down to write a post and can’t think of anything to say." },
+      { type: "paragraph", text: "The ideas exist. They’re in the wrong place. A useful system for a founder is mostly a way of catching what you already say and giving it somewhere to go." },
+      { type: "heading", text: "Start with one page of facts", id: "facts" },
+      { type: "paragraph", text: "Before any plan, write down four things: what you want to sell more of, who buys it, what they worry about beforehand and what you’d never claim. One page is enough. It saves you from explaining the business again to every freelancer, colleague and AI tool." },
+      { type: "paragraph", text: "Be specific about what you don’t do as well. A clear no saves you from popular subjects that bring enquiries you’d have to turn away." },
+      { type: "heading", text: "Catch the question, not the topic", id: "questions" },
+      { type: "paragraph", text: "“Thought leadership” isn’t a subject. “Why does this cost more than the other quote?” is. Keep a note on your phone and add customers’ questions in their own words. The ones that come up twice are your plan." },
+      { type: "table", headers: ["What you heard", "What it could become"], rows: [
+        ["“How long will it take?”", "A page that explains the stages and what affects each one"],
+        ["“Do we need to move out?”", "A short article with a clear answer for each type of job"],
+        ["“What should I ask you?”", "A checklist you can also send before a first meeting"],
+      ] },
+      { type: "heading", text: "Give it a small, fixed shape", id: "shape" },
+      { type: "steps", items: [
+        { title: "Choose one question", body: "Pick the one closest to something you want to sell. Write one sentence on why it matters now." },
+        { title: "Talk it through", body: "Record yourself answering it, as you would to a customer. That’s your best material, and it takes ten minutes." },
+        { title: "Have it shaped", body: "A colleague, a freelancer or a tool turns it into a draft. Give them the page of facts too." },
+        { title: "Check it properly once", body: "Read the final version for anything untrue or unlike you. Approve it, and don’t reopen it." },
+      ] },
+      { type: "heading", text: "Choose a pace you can keep in a bad month", id: "pace" },
+      { type: "paragraph", text: "Plan for the month when a project overruns, because it’s coming. One useful piece that gets finished is worth more than a schedule of eight you feel guilty about." },
+      { type: "paragraph", text: "Don’t pad it, either. Google says it has no preferred word count, and lists writing to one as a warning sign that a page is meant for search engines and not for people. Answer the question, then stop.", cite: 1 },
+      { type: "heading", text: "What one week looks like", id: "week" },
+      { type: "paragraph", text: "Say you run a small joinery firm. On Monday a customer asks whether oak will move in a room with underfloor heating. You answer on the phone, then write the question down. On Wednesday you record the same answer in the van. On Thursday somebody shapes it, and adds a line to the staircase page that links to it. On Friday you correct one sentence and approve it. The firm is invented. The week is realistic, and at no point did anyone sit down to “do content”." },
+      { type: "try", text: "Look at your last ten customer emails. Copy out every question you answered. If two are the same, you’ve found your next article." },
+      { type: "heading", text: "Where CRISP fits", id: "crisp" },
+      { type: "paragraph", text: "CRISP keeps the page of facts in Brand Brain, compares it with what your website already covers and recommends the next piece of work with its reasons. It prepares the research and the draft. You decide, correct and approve. An AI assistant you connect can work from the same page of facts." },
+      { type: "faq", items: [
+        { question: "How often should a founder publish?", answer: "As often as you can say something useful and check it properly. Set the pace by your review time. That’s nearly always the real limit." },
+        { question: "Can I hand all of it to someone else?", answer: "You can hand over the research, the drafting and the admin. The point of view and the final yes should stay with you." },
+      ] },
     ],
   },
   {
     slug: "ai-content-generator-vs-content-system",
-    title: "AI content generator vs content system, why the difference matters",
-    seoTitle: "AI Content Generator vs Content System | CRISP Content Engine",
-    description:
-      "Understand the difference between using an AI content generator for isolated drafts and using a content system to build consistent brand visibility.",
+    title: "AI content generator or content system: why the difference matters",
+    seoTitle: "AI Content Generator vs Content System | CRISP",
+    description: "A content generator produces drafts. A content system decides what’s worth drafting, checks it and records what happened. How to tell which one you need.",
     category: "Content systems",
-    excerpt:
-      "AI content generators can be useful for isolated drafts. A content system solves a different problem: consistency across weeks, channels and campaigns.",
-    publishedAt: "2026-05-08",
-    cta: "Start free and build a content system around your brand",
+    excerpt: "Drafting used to be the slow part. Now it’s everything around the draft that takes the time.",
+    publishedAt: "2026-05-08", updatedAt,
     relatedLinks: [
-      { label: "ChatGPT vs CRISP", href: "/compare/chatgpt-vs-crisp-content-engine" },
-      { label: "Content queue", href: "/features/content-queue" },
+      { label: "ChatGPT and CRISP compared", href: "/compare/chatgpt-vs-crisp-content-engine" },
+      { label: "How editorial review works", href: "/features/content-queue" },
       { label: "Build a content system", href: "/blog/how-to-build-a-content-system-for-your-business" },
     ],
+    sources: [
+      { title: "Guidance on using generative AI content", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content", checked },
+    ],
     blocks: [
-      {
-        type: "paragraph",
-        text: "AI content generators can be useful, especially when the job is to produce a quick draft, explore an angle or rewrite a piece of content. The limitation appears when a business needs consistency across weeks, channels and campaigns.",
-      },
-      {
-        type: "paragraph",
-        text: "A content system solves a different problem. It connects the brand, audience, offer, content queue, review process and publishing rhythm, so the work is not rebuilt from scratch every time someone needs a post.",
-      },
-      { type: "heading", text: "What an AI content generator is good at" },
-      {
-        type: "paragraph",
-        text: "AI tools are useful when the task is narrow and the context is clear. They can help draft, summarise, reframe, expand and generate options quickly, especially when a user already knows what they want.",
-      },
-      {
-        type: "cards",
-        items: [
-          { title: "Drafting", body: "Turn a prompt into a first version quickly." },
-          { title: "Variation", body: "Explore alternate hooks, angles or formats." },
-          { title: "Summaries", body: "Condense longer material into shorter outputs." },
-          { title: "Hooks", body: "Generate opening lines and attention lines." },
-          { title: "Repurposing", body: "Adapt one idea into another format." },
-          { title: "Image prompt ideas", body: "Support visual direction for campaigns." },
-        ],
-      },
-      { type: "heading", text: "Where a generator falls short" },
-      {
-        type: "paragraph",
-        text: "The challenge is that most businesses do not only need more words. They need content that connects to a brand, supports an offer, reaches the right audience and moves through a workflow that someone can maintain.",
-      },
-      {
-        type: "table",
-        headers: ["Generator problem", "Business impact", "System answer"],
-        rows: [
-          ["Context has to be repeated", "Drafts become inconsistent", "Brand profile stores context once"],
-          ["Prompts change every time", "Output quality varies", "Strategy guides generation"],
-          ["Review happens elsewhere", "Approval becomes messy", "Review sits in the queue"],
-          ["Publishing is disconnected", "Content gets stuck", "Export or publish paths are visible"],
-          ["No memory of the queue", "Ideas are repeated or lost", "Work stays organised in one place"],
-        ],
-      },
-      { type: "heading", text: "What a content system adds" },
-      {
-        type: "paragraph",
-        text: "A content system gives AI a structured place to work. It stores brand context, organises the queue, separates channels, supports review and helps the user maintain a rhythm.",
-      },
-      {
-        type: "cards",
-        items: [
-          { title: "Brand memory", body: "Voice, audience and offers stay connected." },
-          { title: "Strategy layer", body: "Themes and objectives guide what gets created." },
-          { title: "Content queue", body: "Drafts, statuses and next steps stay visible." },
-          { title: "Channel adaptation", body: "One idea can become LinkedIn, X, Meta and blog outputs." },
-          { title: "Review workflow", body: "Human judgement stays in the process." },
-          { title: "Publishing path", body: "Export and auto-publish match the plan and platform." },
-        ],
-      },
-      { type: "heading", text: "Where CRISP fits" },
-      {
-        type: "paragraph",
-        text: "CRISP Content Engine uses AI inside a broader content workflow. The aim is not to replace judgement, but to reduce repeated setup work and help users keep publishing useful, brand-aligned content with less friction.",
-      },
-      {
-        type: "paragraph",
-        text: "An AI content generator can help create a draft. A content system helps a brand keep showing up with a clearer message, a stronger workflow and a more sustainable rhythm.",
-      },
-      {
-        type: "faq",
-        items: [
-          {
-            question: "Can I use ChatGPT and CRISP together?",
-            answer:
-              "Yes. Many users keep a general AI assistant for brainstorming while CRISP handles brand context, queue, review and publishing workflow for repeatable content.",
-          },
-          {
-            question: "Is CRISP just another AI writer?",
-            answer:
-              "No. CRISP is a content system built around brand profiles, queues, review and publishing paths. AI supports drafting inside that workflow.",
-          },
-        ],
-      },
+      { type: "paragraph", text: "Ask an AI tool for an article and you’ll have one in under a minute. For many jobs that’s all you need. If your marketing still feels stuck, though, the draft probably wasn’t what was holding it up." },
+      { type: "heading", text: "What a generator is good at", id: "generator" },
+      { type: "paragraph", text: "A generator answers the instruction you give it. It’s excellent when you know what you want: a first version to react to, five other openings, a long report cut down to a page. The better you describe the task, the better it does." },
+      { type: "paragraph", text: "That’s also the limit. It depends on someone asking the right question, supplying the right facts and noticing what’s wrong with the answer." },
+      { type: "heading", text: "What happens around the draft", id: "around" },
+      { type: "table", headers: ["The question", "A generator", "A content system"], rows: [
+        ["Should we write this at all?", "Will write whatever you ask for", "Weighs the idea against what you sell and what you’ve covered"],
+        ["Is it true?", "Can sound certain either way", "Keeps sources with claims and flags the ones without"],
+        ["Does it sound like us?", "Depends on what you paste in", "Starts from a shared record of the business"],
+        ["Which version was approved?", "Isn’t part of the job", "Ties approval to one version"],
+        ["What happened to it?", "Isn’t part of the job", "Keeps a record of decisions and delivery"],
+      ] },
+      { type: "paragraph", text: "The checking matters more than it looks. Google’s guidance on generative AI asks publishers to fact-check what it writes before it goes live, and that includes the parts people forget: titles, meta descriptions, structured data and image descriptions. It also warns that producing many pages without adding value can break its spam policies.", cite: 1 },
+      { type: "heading", text: "The same request, two ways", id: "example" },
+      { type: "paragraph", text: "A training company wants more bookings for a first aid course. With a generator, someone asks for “a blog post about first aid at work” and gets a tidy article that any training company could publish. With a system, the first question is why people don’t book. The course page doesn’t say how long the certificate lasts, and callers keep asking. So the work becomes a clearer page, a better search description and one short post. The company is made up, but the pattern is common: the draft was never the missing piece." },
+      { type: "heading", text: "How to tell which you need", id: "which" },
+      { type: "cards", items: [
+        { title: "A generator is enough", body: "One person chooses, writes and publishes. Mistakes are easy to put right, and the volume is low." },
+        { title: "You need a system", body: "Several people are involved, claims matter, and nobody can say why the last five pieces were chosen." },
+      ] },
+      { type: "paragraph", text: "A system doesn’t have to be software. A shared document of facts, a short list of priorities with reasons and a named approver will take you a long way. Software helps when keeping that up by hand becomes a job of its own." },
+      { type: "try", text: "Take the last piece you published. Can you say who chose the subject, where each fact came from and who approved the final version? Whichever answer is missing is the part to fix first." },
+      { type: "heading", text: "Where CRISP fits", id: "crisp" },
+      { type: "paragraph", text: "CRISP is the system part. It recommends what to work on, including improvements to pages you already have. It coordinates research and drafting, asks for approval and records what was sent and confirmed. Plenty of people will use it alongside a general AI assistant, which is still the better tool for a quick question." },
+      { type: "faq", items: [
+        { question: "Can I use ChatGPT and CRISP together?", answer: "Yes. Use a general assistant for thinking aloud and one-off tasks. Use CRISP for choosing, preparing and approving marketing work that has your name on it." },
+        { question: "Does a content system guarantee better results?", answer: "No. It makes it more likely that you work on the right things and less likely that you publish something wrong. Results still depend on your offer, your market and your judgement." },
+      ] },
     ],
   },
   {
     slug: "how-to-stay-consistent-on-linkedin",
     title: "How to stay consistent on LinkedIn without burning out",
-    seoTitle: "How to Stay Consistent on LinkedIn Without Burning Out | CRISP Content Engine",
-    description:
-      "A practical guide for founders and consultants who want to stay consistent on LinkedIn without starting from scratch every week.",
+    seoTitle: "How to Stay Consistent on LinkedIn Without Burning Out | CRISP",
+    description: "Consistency on LinkedIn comes from a supply of things worth saying and a pace that survives a busy week. Here’s how to build both.",
     category: "LinkedIn consistency",
-    excerpt:
-      "LinkedIn consistency is difficult because it asks for more than writing. It asks for a point of view, a rhythm and a set of repeatable themes.",
-    publishedAt: "2026-05-15",
-    cta: "Start free and build your LinkedIn content rhythm",
+    excerpt: "Willpower gets you through about a fortnight. A supply of good material gets you through the year.",
+    publishedAt: "2026-05-15", updatedAt,
     relatedLinks: [
-      { label: "LinkedIn content system", href: "/features/linkedin-content-system" },
-      { label: "Turn one idea into a month", href: "/blog/turn-one-idea-into-a-month-of-content" },
-      { label: "Consultants use case", href: "/use-cases/consultants" },
+      { label: "LinkedIn drafts in CRISP", href: "/features/linkedin-content-system" },
+      { label: "Turn one idea into a month of content", href: "/blog/turn-one-idea-into-a-month-of-content" },
+      { label: "CRISP for consultants", href: "/use-cases/consultants" },
+    ],
+    sources: [
+      { title: "How users read on the web", publisher: "Nielsen Norman Group", url: "https://www.nngroup.com/articles/how-users-read-on-the-web/", checked },
     ],
     blocks: [
-      {
-        type: "paragraph",
-        text: "LinkedIn consistency is difficult because it asks for more than writing. It asks for a point of view, a rhythm, a set of repeatable themes and the discipline to keep showing up when client work, delivery and operations compete for attention.",
-      },
-      {
-        type: "paragraph",
-        text: "The solution is not to force yourself to post more through willpower. A better approach is to build a system that makes useful content easier to create, review and publish.",
-      },
-      { type: "heading", text: "Why LinkedIn consistency is hard" },
-      {
-        type: "cards",
-        items: [
-          { title: "The content starts from a blank page", body: "Every week feels like a restart." },
-          { title: "The audience is too broad", body: "Posts become generic because the message is unclear." },
-          { title: "The offer is not connected", body: "Visibility does not support demand." },
-          { title: "The founder's ideas are not captured", body: "Good thinking disappears into notes and calls." },
-          { title: "The cadence is unrealistic", body: "Ambition outruns capacity." },
-          { title: "Review takes too long", body: "Publishing slips when the week gets busy." },
-        ],
-      },
-      { type: "heading", text: "Build a repeatable LinkedIn rhythm" },
-      {
-        type: "table",
-        headers: ["System part", "Practical action", "Result"],
-        rows: [
-          ["Brand profile", "Define tone, audience and offer", "Posts sound more consistent"],
-          ["Content pillars", "Choose recurring themes", "Ideas become easier to find"],
-          ["Weekly queue", "Prepare drafts in batches", "Publishing depends less on mood"],
-          ["Review window", "Edit before the week starts", "Quality improves without daily pressure"],
-          ["Publishing path", "Export or auto-publish where supported", "Content moves forward reliably"],
-        ],
-      },
-      { type: "heading", text: "Turn one idea into several posts" },
-      {
-        type: "paragraph",
-        text: "A strong LinkedIn rhythm does not require a completely new idea every day. One useful thought can become a founder story, a practical lesson, a short framework, a client-facing insight and a longer blog angle.",
-      },
-      {
-        type: "ideaOutputs",
-        core: "Marketing works best when it is built as a system.",
-        outputs: [
-          { channel: "LinkedIn", format: "A founder-style post explaining why scattered content stops compounding." },
-          { channel: "X", format: "A short thread on why faster writing does not solve inconsistent strategy." },
-          { channel: "Blog", format: "A deeper article on content systems for small businesses." },
-          { channel: "Meta", format: "A visual-first post showing the difference between scattered content and a connected workflow." },
-        ],
-      },
-      { type: "heading", text: "How CRISP helps LinkedIn consistency" },
-      {
-        type: "paragraph",
-        text: "CRISP Content Engine helps users build a brand profile, generate LinkedIn drafts from strategy and move approved work into a practical publishing rhythm. Creator, Growth and Pro plans include LinkedIn auto-publishing where the account connection and plan support it.",
-      },
-      {
-        type: "paragraph",
-        text: "LinkedIn consistency becomes easier when the system does more of the preparation. The user still provides judgement and direction, but the blank page, scattered notes and weekly restart are no longer carrying the whole process.",
-      },
-      {
-        type: "faq",
-        items: [
-          {
-            question: "How often should founders post on LinkedIn?",
-            answer:
-              "The right cadence depends on capacity and strategy. CRISP helps users set a realistic rhythm based on plan limits and review workflow rather than forcing daily posting.",
-          },
-          {
-            question: "Does CRISP write LinkedIn posts automatically without review?",
-            answer:
-              "No. CRISP supports human review before export or auto-publishing. The user approves what fits the brand and the channel.",
-          },
-        ],
-      },
+      { type: "paragraph", text: "People rarely stop posting because they’re lazy. They stop because each post starts from nothing, and starting from nothing on a Tuesday morning is hard." },
+      { type: "heading", text: "Decide what you want to be known for", id: "known-for" },
+      { type: "paragraph", text: "Pick two or three subjects you can talk about without preparing. Each should sit close to something you sell. If a post doesn’t belong to one of them, it can wait, however good the idea feels at the time." },
+      { type: "heading", text: "Keep raw material, not finished posts", id: "raw-material" },
+      { type: "paragraph", text: "A drawer full of half-written posts goes stale. A list of observations doesn’t. Write down the thing a customer misunderstood, the advice you gave twice, the job that went differently from the plan. Two lines each." },
+      { type: "cards", items: [
+        { title: "A question you answered", body: "Explain it as you did in the meeting, including the part that surprised them." },
+        { title: "A decision you made", body: "Say what you chose, what you gave up and how you knew." },
+        { title: "A mistake worth sharing", body: "Yours, not a client’s. Say what you do differently now." },
+        { title: "A common belief you’d challenge", body: "Be fair to it first, then explain what it misses." },
+      ] },
+      { type: "heading", text: "Separate writing from posting", id: "separate" },
+      { type: "steps", items: [
+        { title: "Collect during the week", body: "Two lines at a time, whenever something happens." },
+        { title: "Write in one sitting", body: "Choose the three strongest notes and draft them together. It’s easier once you’ve started." },
+        { title: "Leave them overnight", body: "Read them again the next day. Cut the first sentence if the second one is better. It often is." },
+        { title: "Post, then stay a while", body: "Answer the replies. That’s where the next notes come from." },
+      ] },
+      { type: "heading", text: "Make the first line do some work", id: "first-line" },
+      { type: "paragraph", text: "People skim. In a well-known study of web pages, 79% of the people tested scanned any new page, and only 16% read word by word. A shorter version of the same page scored 58% better for usability. It was published in 1997 and it wasn’t about LinkedIn, so treat it as a principle and not as a forecast. The principle holds up: say the useful thing first.", cite: 1 },
+      { type: "table", headers: ["First line that waits", "First line that works"], rows: [
+        ["“I’ve been thinking a lot lately about pricing…”", "“We lost a job last month because our quote was too short.”"],
+        ["“Excited to share some thoughts on hiring!”", "“Ask what they’d stop doing. It tells you more than their CV.”"],
+      ] },
+      { type: "heading", text: "Set the pace by your worst week", id: "pace" },
+      { type: "paragraph", text: "Choose a number you could manage in a week with two deadlines and a sick child. You can always do more. What people notice is the silence after a busy patch." },
+      { type: "try", text: "Write down three things you explained to someone this week. Don’t improve them. That’s next week’s material." },
+      { type: "heading", text: "Where CRISP fits", id: "crisp" },
+      { type: "paragraph", text: `When CRISP prepares an article, it can draft a supporting post from the same research. You approve it, add the part only you could know and post it yourself. ${statusSentence("linkedin")}` },
+      { type: "faq", items: [
+        { question: "Do I need to post every day?", answer: "No. Post when you have something useful to say, at a pace you can keep. Most people would do better with fewer posts and more thought." },
+        { question: "Should I use AI to write my posts?", answer: "It can help with structure and a first draft. Give it something real to work from, and take out anything you wouldn’t say out loud." },
+      ] },
     ],
   },
 ];
@@ -313,6 +192,9 @@ const coreBlogPosts: BlogPost[] = [
 export const blogPosts: BlogPost[] = [...coreBlogPosts, ...additionalBlogPosts].sort(
   (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
 );
+
+/** The 1200×630 card shown when an article is shared. One per article. */
+export const articleCard = (slug: string) => `/brand/insights/${slug}.jpg`;
 
 export const blogSlugs = blogPosts.map((post) => post.slug);
 

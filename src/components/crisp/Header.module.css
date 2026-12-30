@@ -1,0 +1,85 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-alpine);
+  color: var(--color-mineral);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bar {
+  min-height: calc(var(--site-header-size) - 1px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.review .bar { min-height: 71px; }
+.logo { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+
+.nav, .actions { display: flex; align-items: center; gap: clamp(.55rem, 1.25vw, 1.3rem); }
+.actions { justify-self: end; gap: var(--space-4); white-space: nowrap; }
+
+.nav a, .actions a, .compactActions a, .toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 var(--font-size-ui)/var(--line-height-ui) var(--font-display);
+}
+
+.nav a, .actions a:first-child, .menuNav > a { position: relative; transition: color var(--motion-fast) var(--ease-crisp), translate var(--motion-press) var(--ease-crisp); }
+.nav a:active, .actions a:first-child:active { translate: 0 1px; }
+/* One lime edge, drawn from the left. It stays under the page you are on. */
+.nav a::after, .actions a:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--color-summit); box-shadow: 0 1px 0 var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale 280ms var(--ease-glide); }
+.nav a:is(:hover, :focus-visible, [aria-current])::after, .actions a:first-child:is(:hover, :focus-visible)::after { scale: 1; }
+.actions a:last-child, .shortAccess, .toggle {
+  border: 1px solid var(--color-mineral);
+  border-radius: var(--radius-control);
+  padding-inline: var(--space-3);
+  transition: color var(--motion-fast) var(--ease-crisp), background-color var(--motion-fast) var(--ease-crisp), scale var(--motion-standard) var(--ease-glide);
+}
+.actions a:last-child:hover, .shortAccess:hover, .toggle:hover { background: var(--color-mineral); color: var(--color-alpine); }
+
+.actions a:last-child:active, .shortAccess:active, .toggle:active { scale: var(--press-scale); }
+.compactActions, .menu { display: none; }
+
+@media (max-width: 1023px) {
+  .bar { grid-template-columns: auto auto; justify-content: space-between; gap: var(--space-3); }
+  .nav, .actions { display: none; }
+  .compactActions { display: flex; align-items: center; gap: var(--space-2); }
+  /* Above the cookie notice, which waits behind the menu and returns unchanged. */
+  .header[data-menu-open] { z-index: 60; }
+  .menu:not([hidden]) {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: block;
+    height: calc(100dvh - var(--site-header-size));
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--color-alpine);
+    animation: menu-in var(--motion-standard) var(--ease-crisp);
+  }
+  .menuNav { display: flex; flex-direction: column; min-height: 100%; padding-block: var(--space-3) var(--space-5); }
+  .menuNav > a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--color-line);
+    font: 600 clamp(1.35rem, 6vw, 1.7rem)/1.2 var(--font-display);
+    letter-spacing: -.02em;
+    padding-block: .45rem;
+  }
+  .menuNav > a::before { content: ""; position: absolute; left: 0; top: 50%; width: .95rem; height: .45rem; margin-top: -.22rem; background: var(--color-summit); outline: 1px solid var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale var(--motion-standard) var(--ease-glide); }
+  .menuNav > a[aria-current] { padding-left: 1.6rem; }
+  .menuNav > a[aria-current]::before { scale: 1; }
+  .menuNav > a:active { background: var(--color-line); }
+  .menuNav > * { animation: item-in 260ms var(--ease-glide) both; animation-delay: calc(var(--i, 0) * 22ms); }
+  .menuActions { display: grid; gap: var(--space-2); margin-top: auto; padding-top: var(--space-5); }
+}
+@media (max-width: 355px) { .compactActions .shortAccess { display: none; } }
+
+@keyframes menu-in { from { opacity: 0; } }
+@keyframes item-in { from { opacity: 0; translate: 0 -.5rem; filter: blur(5px); } }
+@media (prefers-reduced-motion: reduce) { .menuNav > * { animation: none !important; } }
+@media (max-height: 480px) and (max-width: 1023px) { .menuNav > a { font-size: 1.1rem; min-height: 44px; padding-block: 0; } }

@@ -1,30 +1,15 @@
-/**
- * Prints route registry data as JSON for verify-public-routes.mjs.
- * Run: npx tsx scripts/get-routes.ts
- */
-import { blogSlugs } from "../src/content/blog";
-import {
-  buildLlmsPagePaths,
-  buildSitemapPaths,
-  blogArticleRoutes,
-  compareRoutes,
-  featureRoutes,
-  useCaseRoutes,
-  utilityRoutes,
-} from "../src/content/routes";
+/** Prints the route registry, article anchors and llms files as JSON for the route scripts. */
+import { site } from "../src/config/site";
+import { blogPosts } from "../src/content/blog";
+import { legacyArticleAnchors } from "../src/content/legacy-anchors";
+import { llmsFullText, llmsText } from "../src/content/llms";
+import { publicRoutes } from "../src/content/routes";
 
-const payload = {
-  blogSlugs,
-  blogCount: blogSlugs.length,
-  sitemapPaths: buildSitemapPaths(),
-  sitemapCount: buildSitemapPaths().length,
-  llmsPaths: buildLlmsPagePaths(),
-  llmsCount: buildLlmsPagePaths().length,
-  useCasePaths: useCaseRoutes.map((r) => r.path),
-  featurePaths: featureRoutes.map((r) => r.path),
-  comparePaths: compareRoutes.map((r) => r.path),
-  utilityPaths: utilityRoutes.map((r) => r.path),
-  blogPaths: blogArticleRoutes.map((r) => r.path),
-};
-
-console.log(JSON.stringify(payload, null, 2));
+console.log(JSON.stringify({
+  canonicalOrigin: site.url,
+  sitemapPaths: publicRoutes.map(({ path }) => path),
+  routes: publicRoutes,
+  articles: blogPosts.map(({ slug, publishedAt, blocks }) => ({ slug, publishedAt, anchors: blocks.flatMap((block) => block.type === "heading" && block.id ? [block.id] : []) })),
+  legacyArticleAnchors,
+  llms: { "/llms.txt": llmsText(), "/llms-full.txt": llmsFullText() },
+}));

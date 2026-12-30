@@ -3,7 +3,7 @@ import {
   getCompareLandingPage,
   getCompareLandingSlugs,
 } from "@/content/landing-pages/compare-pages";
-import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
+import { faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { MarketingLandingLayout } from "@/components/marketing/MarketingLandingLayout";
 import { notFound } from "next/navigation";
@@ -33,13 +33,6 @@ export default async function ComparePageRoute({ params }: Props) {
 
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare/chatgpt-vs-crisp-content-engine" },
-          { name: page.headline, path: page.path },
-        ])}
-      />
       {page.faq ? <StructuredData data={faqPageSchema(page.faq)} /> : null}
       <MarketingLandingLayout page={page} />
     </>

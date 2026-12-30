@@ -3,7 +3,7 @@ import {
   getUseCaseLandingPage,
   getUseCaseLandingSlugs,
 } from "@/content/landing-pages/use-cases-pages";
-import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
+import { faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { MarketingLandingLayout } from "@/components/marketing/MarketingLandingLayout";
 import { notFound } from "next/navigation";
@@ -31,17 +31,8 @@ export default async function UseCaseDetailPage({ params }: Props) {
   const page = getUseCaseLandingPage(slug);
   if (!page) notFound();
 
-  const label = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Use cases", path: "/use-cases" },
-          { name: label, path: page.path },
-        ])}
-      />
       {page.faq ? <StructuredData data={faqPageSchema(page.faq)} /> : null}
       <MarketingLandingLayout page={page} />
     </>

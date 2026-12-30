@@ -1,12 +1,13 @@
 import { createMetadata } from "@/lib/metadata";
 import { cookiesPolicyPage } from "@/content/legal-pages";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
-import { Section } from "@/components/marketing/Section";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
+import { CookiePreferencesTrigger } from "@/components/crisp/ConsentProvider";
+import { legalContext } from "@/content/legal-context";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
 
 export const metadata = createMetadata({
-  title: cookiesPolicyPage.seoTitle,
+  title: "Cookies Policy | CRISP",
   description: cookiesPolicyPage.description,
   path: cookiesPolicyPage.path,
 });
@@ -14,20 +15,21 @@ export const metadata = createMetadata({
 export default function CookiesPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Cookies Policy", path: "/cookies" },
-        ])}
+      <PageHero
+        heading={cookiesPolicyPage.title}
+        body={`Optional analytics on crisp.you stay off until you agree to them. ${cookiesPolicyPage.updated}.`}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Trust", href: "/trust" },
+          { label: "Cookies Policy" },
+        ]}
       />
-      <Section className="pt-12 sm:pt-16">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {cookiesPolicyPage.title}
-        </h1>
-        <p className="mt-3 text-sm text-muted">{cookiesPolicyPage.updated}</p>
-        <div className="mt-10">
-          <LegalPageRenderer page={cookiesPolicyPage} />
+      <Section tone="snow" compact>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 bg-[var(--color-alpine)] p-6">
+          <p className="max-w-[48ch]"><strong className="block font-display text-lg">Change your choice</strong>You can turn optional analytics on or off at any time.</p>
+          <CookiePreferencesTrigger label="Open cookie preferences" className="crisp-button inline-flex min-h-11 cursor-pointer items-center rounded-[4px] bg-[var(--color-summit)] px-5 font-display font-semibold" />
         </div>
+        <LegalPageRenderer page={cookiesPolicyPage} context={legalContext.cookies} />
       </Section>
     </>
   );

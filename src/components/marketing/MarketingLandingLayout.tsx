@@ -1,134 +1,134 @@
-import { ResponsiveDataTable } from "@/components/marketing/ResponsiveDataTable";
-import { PageHero } from "@/components/marketing/PageHero";
-import { Section, SectionHeader } from "@/components/marketing/Section";
-import { FAQSection } from "@/components/marketing/FAQSection";
-import { Button } from "@/components/marketing/Button";
-import { RelatedLinks } from "@/components/marketing/RelatedLinks";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
-import { site, cta as siteCta } from "@/config/site";
-import type { LandingPageContent } from "@/content/landing-page";
-import { resolveCtaHref } from "@/content/landing-page";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import type { LandingPageContent, LandingSection } from "@/content/landing-page";
+import type { ShotId } from "@/content/northline";
+import { cta } from "@/config/site";
+import { PageHero } from "@/components/crisp/PageHero";
+import { Section } from "@/components/crisp/Section";
+import { FaqAccordion } from "@/components/crisp/FaqAccordion";
+import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
+import { ProductShot } from "@/components/crisp/product/ProductShot";
 
-function ctaUrl(target: "start" | "contact" | "billing") {
-  if (target === "contact") return "/contact";
-  if (target === "billing") return site.billingUrl;
-  return site.startUrl;
+/** The product view that makes each page's own point. */
+const pageShots: Record<string, ShotId> = {
+  "/use-cases/founders": "signals",
+  "/use-cases/lean-teams": "inbox",
+  "/use-cases/consultants": "review",
+  "/use-cases/agencies": "brand",
+  "/features/linkedin-content-system": "article",
+};
+
+function RenderSection({ section, index }: { section: LandingSection; index: number }) {
+  const tone = index % 2 === 0 ? "snow" : "alpine";
+  const intro = (
+    <>
+      <h2 className="crisp-h2 max-w-[18ch]">{section.heading}</h2>
+      {section.body ? <p className="crisp-body mt-4 max-w-[52ch] text-[var(--color-muted)]">{section.body}</p> : null}
+    </>
+  );
+
+  if (section.type === "cards") {
+    return (
+      <Section tone={tone}>
+        <div className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+          <div>{intro}</div>
+          <dl className="crisp-editorial-list">
+            {section.cards.map((card) => (
+              <div key={card.title} className="border-t border-[var(--color-line)] py-5">
+                <dt className="crisp-h3">{card.title}</dt>
+                <dd className="mt-2 max-w-[60ch] text-[var(--color-muted)]">{card.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Section>
+    );
+  }
+
+  if (section.type === "example") {
+    return (
+      <Section tone={tone}>
+        {intro}
+        <div className="crisp-example mt-8">
+          <div>
+            <h3>{section.business}</h3>
+            <p className="idea mt-3">{section.idea}</p>
+          </div>
+          <div>
+            <h3>Why CRISP would suggest it</h3>
+            <ul>{section.because.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h3>What it would prepare</h3>
+            <ul>{section.prepares.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div className="decide"><strong>Your decision</strong><span>{section.decision}</span></div>
+        </div>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">Illustrative example. The business is fictional.</p>
+      </Section>
+    );
+  }
+
+  if (section.type === "steps") {
+    return (
+      <Section tone={tone}>
+        {intro}
+        <ol className="crisp-sequence mt-8">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <h3 className="crisp-h3">{step.title}</h3>
+              <p className="mt-2 max-w-[46ch] text-[var(--color-muted)]">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    );
+  }
+
+  const { headers, rows } = section.table;
+  return (
+    <Section tone={tone}>
+      {intro}
+      <div className="crisp-versus mt-8" role="table" aria-label={section.heading} data-columns={headers.length}>
+        <div role="row">{headers.map((header, i) => <span role="columnheader" key={i}>{header || <span className="sr-only">Topic</span>}</span>)}</div>
+        {rows.map((row) => (
+          <div role="row" key={row[0]}>
+            {row.map((cell, i) => <span role={i === 0 ? "rowheader" : "cell"} key={i}>{i > 0 && headers.length > 2 ? <b aria-hidden="true">{headers[i]}</b> : null}{cell}</span>)}
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
 }
 
 export function MarketingLandingLayout({ page }: { page: LandingPageContent }) {
-  const primaryHref = resolveCtaHref(page.primaryCtaHref);
-  const finalHref = ctaUrl(page.finalCtaHref ?? page.primaryCtaHref);
-  const finalEvent = page.finalCtaEvent ?? page.primaryCtaEvent;
-
+  const shot = pageShots[page.path];
   return (
     <>
       <PageHero
-        eyebrow={page.eyebrow}
+        aside={shot ? <ProductShot id={shot} eager /> : undefined}
         heading={page.headline}
         body={page.heroCopy}
-        primaryCta={{
-          label: page.primaryCta,
-          href: primaryHref,
-          event: page.primaryCtaEvent,
-        }}
-        secondaryCta={
-          page.secondaryCta && page.secondaryCtaHref
-            ? {
-                label: page.secondaryCta,
-                href: page.secondaryCtaHref,
-                event: page.secondaryCtaEvent ?? "cce_pricing_cta_click",
-              }
-            : undefined
-        }
+        breadcrumbs={[{ label: "Home", href: "/" }, page.parent, { label: page.crumb }]}
+        primaryCta={{ label: cta.primary, href: cta.href, event: "hero_cta_click" }}
+        secondaryCta={{ label: "See CRISP in action", href: "/demo" }}
       />
 
-      {page.sections.map((section, index) => (
-        <Section key={section.heading} tone={index % 2 === 1 ? "warm" : index % 2 === 0 && index > 0 ? "deep" : undefined}>
-          <SectionHeader heading={section.heading} body={section.body} />
-          {section.type === "cards" && section.cards.length > 0 && (
-            <div
-              className={cn(
-                "grid gap-3",
-                section.cards.length <= 4 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3",
-              )}
-            >
-              {section.cards.map((card) => (
-                <div key={card.title} className="glass-panel p-5">
-                  <h3 className="text-sm font-semibold text-navy">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
-                </div>
-              ))}
-            </div>
-          )}
-          {section.type === "table" && (
-            <ResponsiveDataTable
-              headers={section.table.headers}
-              rows={section.table.rows}
-            />
-          )}
-          {section.type === "steps" && (
-            <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {section.steps.map((step, stepIndex) => (
-                <li key={step.title} className="glass-panel p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                    Step {stepIndex + 1}
-                  </p>
-                  <h3 className="mt-2 text-sm font-semibold text-navy">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-          )}
-          {section.type === "ideaOutputs" && (
-            <div className="glass-panel p-5 sm:p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                Core theme
-              </p>
-              <p className="mt-2 text-lg font-semibold text-navy">{section.module.core}</p>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                {section.module.outputs.map((output) => (
-                  <div
-                    key={output.channel}
-                    className="rounded-xl border border-border-subtle bg-surface-muted/40 p-3"
-                  >
-                    <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">
-                      {output.channel}
-                    </span>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      {output.format}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </Section>
-      ))}
+      {page.sections.map((section, index) => <RenderSection key={section.heading} section={section} index={index} />)}
 
-      {page.faq && page.faq.length > 0 ? (
-        <FAQSection heading="Frequently asked questions" items={page.faq} />
+      {page.faq?.length ? (
+        <Section tone={page.sections.length % 2 === 0 ? "snow" : "alpine"}>
+          <div className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+            <h2 className="crisp-h2 max-w-[12ch]">Before you ask.</h2>
+            <FaqAccordion items={page.faq} />
+          </div>
+        </Section>
       ) : null}
 
-      <Section tone="deep">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-semibold text-navy sm:text-3xl">{page.finalCtaHeading}</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{page.finalCtaCopy}</p>
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
-            <Button href={finalHref} size="lg" className="w-full sm:w-auto" event={finalEvent}>
-              {page.finalCta}
-            </Button>
-            {page.primaryCtaHref !== "start" ? (
-              <Button href={site.startUrl} variant="secondary" size="lg" className="w-full sm:w-auto" event="cce_start_free_click">
-                {siteCta.primary}
-              </Button>
-            ) : null}
-          </div>
-        </div>
+      <Section tone={page.sections.length % 2 === 0 ? "alpine" : "snow"} compact>
+        <nav aria-label="Related pages" className="flex flex-wrap gap-x-10 gap-y-1">
+          {page.relatedLinks.map((link) => <Link key={link.href} href={link.href} className="crisp-arrow-link">{link.label}</Link>)}
+        </nav>
       </Section>
 
-      <RelatedLinks links={page.relatedLinks} />
-      <FinalCTA />
+      <FinalCtaBand heading={page.finalCtaHeading} body={page.finalCtaCopy} />
     </>
   );
 }

@@ -1,0 +1,49 @@
+.section { scroll-margin-top: var(--site-header-size); padding-block: var(--section-space); background: var(--color-snow); }
+.head { display: grid; gap: var(--space-3) var(--space-7); }
+.head p { max-width: 50ch; color: var(--color-muted); }
+
+.routes { margin-top: var(--space-6); }
+.route { display: grid; gap: .6rem 1.25rem; justify-items: start; align-items: start; padding-block: var(--space-4) var(--space-5); font: 500 clamp(1.08rem, 1.5vw, 1.28rem)/1.45 var(--font-display); }
+.route > span:last-child { max-width: 74ch; }
+
+.diagram { display: grid; }
+.diagram h3 { font: 600 1rem/1.3 var(--font-display); color: var(--color-muted); }
+.diagram ul { list-style: none; }
+.side { padding: var(--space-5); background: var(--color-alpine); }
+.side ul { margin-top: var(--space-2); }
+.side ul + h3 { margin-top: var(--space-5); }
+
+/* A lit part carries the lime edge as well as the fill, so it never depends on colour alone. */
+.diagram li { position: relative; isolation: isolate; display: grid; gap: .15rem; padding: .7rem 0 .75rem 1.5rem; }
+.side li { border-top: 1px solid var(--color-line); }
+.diagram li strong { font: 600 1.15rem/1.25 var(--font-display); letter-spacing: -.01em; }
+.diagram li span { font-size: var(--font-size-ui); line-height: 1.4; color: var(--color-muted); }
+.diagram li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .95rem; height: .45rem; background: var(--color-summit); outline: 1px solid var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale var(--motion-travel) var(--ease-glide); }
+.diagram li[data-on]::before { scale: 1; }
+
+.core { padding: var(--space-6) var(--space-5); background: var(--color-mineral); color: var(--color-alpine); }
+.core h3 { color: var(--color-glacier); }
+.core ul { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.core li strong { font: 700 clamp(1.65rem, 2.5vw, 2.3rem)/1.05 var(--font-display); letter-spacing: var(--tracking-section); }
+.core li span { max-width: 32ch; font-size: 1rem; color: var(--color-glacier); }
+.core li::before { top: 1.3rem; outline: 0; }
+
+/* Human control is the ground everything else stands on. */
+.gate { display: grid; gap: .3rem var(--space-6); padding: var(--space-5); background: var(--color-summit); line-height: 1.45; }
+.gate strong { font: 700 clamp(1.4rem, 2.2vw, 2rem)/1.1 var(--font-display); letter-spacing: var(--tracking-section); }
+.links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-top: var(--space-4); }
+
+@media (min-width: 700px) { .route { grid-template-columns: auto 1fr; } .route > span:first-child { margin-top: .25rem; } }
+@media (min-width: 900px) {
+  .head { grid-template-columns: 1.1fr .9fr; align-items: end; }
+  .diagram { grid-template-columns: 1fr 1.35fr 1.1fr; }
+  .side { padding: var(--space-6); }
+  /* Cut on the brand diagonal, overlapping both sides it connects. */
+  .core { margin-inline: calc(var(--space-6) * -1); padding: var(--space-7) calc(var(--space-6) * 2); clip-path: polygon(var(--space-6) 0, 100% 0, calc(100% - var(--space-6)) 100%, 0 100%); z-index: 1; }
+  .side:first-child { padding-right: var(--space-7); }
+  .side:nth-child(3) { padding-left: var(--space-7); }
+  .gate { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; padding: var(--space-5) var(--space-6); }
+}
+/* Without scripting nothing can be chosen, so every route is listed and no part is singled out. */
+@media (scripting: none) { .diagram li::before { display: none; } .diagram li { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .diagram li::before { transition: none; } }

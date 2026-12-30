@@ -1,29 +1,30 @@
 import { createMetadata } from "@/lib/metadata";
+import { sales } from "@/config/commercial";
 import { site, cta } from "@/config/site";
-import { Section } from "@/components/marketing/Section";
-import { Button } from "@/components/marketing/Button";
+import { Section } from "@/components/crisp/Section";
+import { CrispButton } from "@/components/crisp/Button";
 
 export const metadata = createMetadata({
-  title: "Login | CRISP Content Engine",
-  description: "Sign in to CRISP Content Engine to manage your brand profile, content queue and publishing workflow.",
+  title: "Sign in | CRISP",
+  description:
+    "Sign in to your CRISP workspace at app.crispdigital.io, or find out how to get started.",
   path: "/login",
+  noIndex: true,
 });
 
 export default function LoginPage() {
   return (
-    <Section className="pt-12 sm:pt-16">
-      <div className="mx-auto max-w-md text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy">Login</h1>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          Sign in to CRISP Content Engine to manage your brand profile, content queue and publishing workflow.
-        </p>
-        <div className="mt-8 flex flex-col gap-3">
-          <Button href={site.loginUrl} event="cce_login_click">
-            Go to app login
-          </Button>
-          <Button href={site.startUrl} variant="secondary" event="cce_start_free_click">
-            {cta.primary}
-          </Button>
+    <Section tone="alpine">
+      <div className="grid gap-10 md:grid-cols-2 md:gap-0">
+        <div className="md:pr-14">
+          <h1 className="crisp-h1">Sign in to CRISP</h1>
+          <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-muted)]">You’ll continue to your workspace at <strong className="text-[var(--color-mineral)]">app.crispdigital.io</strong>.</p>
+          <CrispButton href={site.signInHref} external={false} size="lg" className="mt-7" event="signin_click" eventProps={{ location: "login_page" }}>Continue to sign in</CrispButton>
+        </div>
+        <div className="border-t border-[var(--color-mineral)] pt-8 md:border-l md:border-t-0 md:pl-14 md:pt-0">
+          <h2 className="crisp-h3">New to CRISP?</h2>
+          <p className="mt-3 max-w-[42ch] text-[var(--color-muted)]">{sales.newHere}</p>
+          <CrispButton href={cta.href} variant="secondary" size="lg" className="mt-6" event="hero_cta_click" eventProps={{ location: "login_page_request_access" }}>{cta.primary}</CrispButton>
         </div>
       </div>
     </Section>
