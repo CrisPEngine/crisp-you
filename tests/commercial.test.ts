@@ -5,7 +5,7 @@ import { cta } from "../src/config/site";
 import { exampleCatalogue } from "../src/content/example-catalogue";
 import { core, modules, planned, building } from "../src/content/roadmap";
 import { campaignFields, publicAddress, startAddress } from "../src/lib/attribution";
-import { parseCatalogue, price } from "../src/lib/catalogue";
+import { isCurrent, isFresh, parseCatalogue, price } from "../src/lib/catalogue";
 import { softwareApplicationSchema } from "../src/lib/schema";
 
 /** The example plans with real-looking fields, to test the rules for an approved catalogue. No price here is proposed. */
@@ -54,6 +54,8 @@ test("a catalogue that isn’t right is refused whole", () => {
     ["price as text", (d) => { d.plans[0].offers[0].amountMinor = "111.00"; }],
     ["part of a penny", (d) => { d.plans[0].offers[0].amountMinor = 11.5; }],
     ["Stripe price ID", (d) => { d.plans[0].offers[0].offerId = "price_1AbCdEfGhIjKlMnOp"; }],
+    ["private ID in an unused field", (d) => { d.plans[0].note = "prod_AbCdEfGh1234"; }],
+    ["key in an unused field", (d) => { d.debug = { key: "sk_live_AbCdEfGh1234" }; }],
     ["repeated offer", (d) => { d.plans[1].offers[0].offerId = d.plans[0].offers[0].offerId; }],
     ["two monthly offers", (d) => { d.plans[0].offers[1].interval = "month"; }],
     ["markup", (d) => { d.plans[0].name = "<b>One</b>"; }],
@@ -73,6 +75,14 @@ test("an offer disappears when it ends", () => {
   assert.equal(parseCatalogue(input, Date.parse(ends)).plans.length, 2);
 });
 
+test("an old price or an ended offer can’t be chosen", () => {
+  const at = Date.parse("2027-01-01T12:00:00Z");
+  assert.deepEqual([0, 14, 16, -16].map((minutes) => isFresh(at, at + minutes * 60_000)), [true, true, false, false]);
+  assert.equal(isFresh(Number.NaN, at), false);
+  const offer = { offerId: "one", interval: "month", currency: "EUR", amountMinor: 1, tax: "added", special: { name: "Founding", endsAt: "2027-01-01T12:05:00Z", priceHeld: true } } as const;
+  assert.deepEqual([isCurrent(offer, at), isCurrent(offer, at + 300_000)], [true, false]);
+});
+
 test("prices reach search engines only from an approved catalogue that’s open", () => {
   const schema = (value?: Parameters<typeof softwareApplicationSchema>[0]) => JSON.stringify(softwareApplicationSchema(value));
   assert.doesNotMatch(schema(), /offers/);
@@ -82,15 +92,15 @@ test("prices reach search engines only from an approved catalogue that’s open"
 });
 
 test("campaign details are short codes and nothing else", () => {
-  assert.deepEqual(campaignFields("?utm_source=LinkedIn&utm_medium=social&utm_campaign=spring_launch&ref=partner-one"), { utm_source: "linkedin", utm_medium: "social", utm_campaign: "spring_launch", ref: "partner-one" });
+  assert.deepEqual(campaignFields("?utm_source=LinkedIn&utm_medium=social&utm_campaign=spring_launch&ref=partner-one"), { utm_source: "linkedin", utm_medium: "social", utm_campaign: "spring_launch" });
   for (const value of ["someone@example.com", "https://example.com", "a b", "07700900123", "ref-07700900123", "<script>", "x".repeat(41), "../admin"])
-    assert.deepEqual(campaignFields(`?ref=${encodeURIComponent(value)}`), {}, value);
+    assert.deepEqual(campaignFields(`?utm_source=${encodeURIComponent(value)}`), {}, value);
   assert.equal(publicAddress("https://crisp.you/pricing?email=a%40b.com&utm_source=news&token=abc#plans"), "https://crisp.you/pricing?utm_source=news#plans");
 });
 
 test("the application receives an offer name, never a price or a return address", () => {
   const id = "00000000-0000-4000-8000-000000000000";
-  const url = new URL(startAddress("core-monthly-v1", "2027-01", { id, at: 0, utm_source: "news", ref: "someone@example.com" }));
+  const url = new URL(startAddress("core-monthly-v1", "2027-01", { id, at: 0, utm_source: "news", utm_campaign: "someone@example.com" }));
   assert.equal(url.origin + url.pathname, "https://app.crispdigital.io/start");
   assert.deepEqual(Object.fromEntries(url.searchParams), { offer: "core-monthly-v1", catalogue: "2027-01", utm_source: "news", visit: id });
 });

@@ -23,6 +23,14 @@ export type Catalogue = {
   terms: { renews: "automatically"; cancel: "end_of_period"; termsVersion: string };
   plans: Plan[];
 };
+/** A catalogue, and when the application sent it. */
+export type Reading = { catalogue: Catalogue; readAt: number };
+
+/** How old a price may be and still lead to a checkout. */
+export const FRESH_FOR = 15 * 60_000;
+/** Checked in the visitor’s browser, at the moment it matters. A wrong clock on either side counts as stale. */
+export const isFresh = (readAt: number, now: number) => Math.abs(now - readAt) <= FRESH_FOR;
+export const isCurrent = (offer: Offer, now: number) => !offer.special?.endsAt || Date.parse(offer.special.endsAt) > now;
 
 class Refused extends Error {}
 function need(ok: unknown, what: string): asserts ok { if (!ok) throw new Refused(`Plan catalogue refused: ${what}`); }
@@ -39,6 +47,8 @@ const publicId = (value: unknown, what: string) => { need(typeof value === "stri
 
 export function parseCatalogue(input: unknown, now = Date.now(), allowExample = false): Catalogue {
   const raw = object(input, "not an object");
+  // The website never needs these. If one arrives, the application has published something by mistake.
+  need(!/["\s](price|prod|cus|sub|si|pi|cs|in|acct|sk|rk|pk|whsec)_[A-Za-z0-9_]{8,}/.test(JSON.stringify(raw)), "a private identifier");
   need(raw.schemaVersion === 1, "unknown schemaVersion");
   const status = one(raw.status, allowExample ? ["approved", "example"] : ["approved"], "not approved");
   const terms = object(raw.terms, "terms");
@@ -104,19 +114,32 @@ function source() {
   return { url: url.href, rehearsal: true };
 }
 
-/**
- * Throws if there’s no valid catalogue. During a build that stops the release. Later, Next.js keeps
- * serving the last page that worked and tries again.
- */
-export async function readCatalogue(): Promise<Catalogue> {
+/** Throws if there’s no valid, current catalogue. */
+async function read(): Promise<Reading> {
   const { url, rehearsal } = source();
-  const response = await fetch(url, { headers: { accept: "application/json" }, redirect: "error", signal: AbortSignal.timeout(6000), next: { revalidate: 300 } });
+  const response = await fetch(url, { headers: { accept: "application/json" }, redirect: "error", credentials: "omit", signal: AbortSignal.timeout(6000), next: { revalidate: 300 } });
   need(response.ok, `HTTP ${response.status}`);
   const body = await response.text();
   need(body.length <= 64_000, "too large");
   let json: unknown;
   try { json = JSON.parse(body); } catch { need(false, "not JSON"); }
-  return parseCatalogue(json, Date.now(), rehearsal);
+  // The application’s own time, so a copy kept by a cache in between counts from when it was sent.
+  const readAt = Date.parse(response.headers.get("date") ?? "");
+  need(isFresh(readAt, Date.now()), "out of date");
+  return { catalogue: parseCatalogue(json, Date.now(), rehearsal), readAt };
+}
+
+/**
+ * A selling build with no catalogue stops, so the site that’s already live stays live. A running site
+ * gets nothing back, and shows no plans: an old price must never lead to a payment.
+ */
+export async function readCatalogue(): Promise<Reading | undefined> {
+  try {
+    return await read();
+  } catch (error) {
+    if (process.env.NEXT_PHASE === "phase-production-build") throw error;
+    console.error(error instanceof Refused ? error.message : "Plan catalogue refused: no answer");
+  }
 }
 
 const digits = (currency: string) => new Intl.NumberFormat("en-GB", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;

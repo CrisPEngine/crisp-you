@@ -2,7 +2,7 @@ import Link from "next/link";
 import { salesCopyFor, talkHref, talkLabel, actionLabel, plansHref } from "@/config/commercial";
 import { site } from "@/config/site";
 import { building, planned, stage, statusSentence } from "@/content/roadmap";
-import type { Catalogue } from "@/lib/catalogue";
+import type { Reading } from "@/lib/catalogue";
 import { faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { CorePlatform } from "../CorePlatform";
@@ -79,10 +79,12 @@ const faqs = (state: "enquiry" | "selling"): readonly FaqItem[] => [
 ];
 
 /** /pricing in either state. The launch preview passes example plans, so both states can be reviewed early. */
-export function PricingView({ catalogue }: { catalogue?: Catalogue }) {
-  const state = catalogue ? "selling" : "enquiry";
+export function PricingView({ reading, unavailable = false }: { reading?: Reading; unavailable?: boolean }) {
+  const catalogue = reading?.catalogue;
+  const state = catalogue || unavailable ? "selling" : "enquiry";
   const copy = salesCopyFor(state);
-  const faq = faqs(state);
+  // Answers about price and terms belong beside the plans they describe.
+  const faq = unavailable ? faqs("enquiry").slice(1) : faqs(state);
   const later = [...building, ...planned].filter(({ id }) => id !== "checkout");
   const startingPoints = (
     <Section tone="snow">
@@ -115,7 +117,9 @@ export function PricingView({ catalogue }: { catalogue?: Catalogue }) {
   return (
     <>
       <StructuredData data={faqPageSchema(faq)} />
-      {catalogue ? (
+      {unavailable ? (
+        <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="We can’t show current plans right now." body="So we’re not showing prices that might be wrong. Talk to us and we’ll help you start, or sign in if you’re already a customer." primaryCta={{ label: talkLabel, href: talkHref }} secondaryCta={{ label: "Sign in", href: site.signInHref }} />
+      ) : catalogue ? (
         <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="Choose your plan." body="Every plan includes CRISP Core: business knowledge, opportunities, research, content, approvals and the record of what happened. Plans differ in how much they cover." primaryCta={{ label: "Choose your plan", href: plansHref, event: "pricing_intent" }} secondaryCta={{ label: talkLabel, href: talkHref }} />
       ) : (
         <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="Start with one marketing goal." body="CRISP Core is a complete platform. Tell us what you want more of, and we’ll agree what’s included, the cost and the terms before you commit. Prices will be published here when you can buy online." primaryCta={{ label: copy.primary, href: copy.primaryHref, event: "pricing_intent" }} secondaryCta={{ label: actionLabel, href: "/demo" }} />
@@ -124,7 +128,7 @@ export function PricingView({ catalogue }: { catalogue?: Catalogue }) {
         <Section tone="snow" id="plans" className="scroll-mt-16">
           <OlderAnchors ids={["compare-plans"]} />
           <h2 className="sr-only">Plans and prices</h2>
-          <PlanSelector catalogue={catalogue} />
+          <PlanSelector catalogue={catalogue} readAt={reading.readAt} />
           <p className="mt-6 max-w-[72ch] text-[var(--color-muted)]">Plans renew automatically until you cancel. Cancel at any time and you keep access until the end of the period you’ve paid for. <Link href="/terms" className="underline underline-offset-4">Terms of Service</Link></p>
         </Section>
       )}
@@ -144,7 +148,7 @@ export function PricingView({ catalogue }: { catalogue?: Catalogue }) {
           <OlderAnchors ids={["compare-plans"]} />
           <div className="crisp-split-head">
             <h2 className="crisp-h2">What we put in writing.</h2>
-            <p className="crisp-body text-[var(--color-muted)]">You’ll have these answers before you commit. When you can buy online, each plan will show them beside its price.</p>
+            <p className="crisp-body text-[var(--color-muted)]">You’ll have these answers before you commit.{!unavailable && " When you can buy online, each plan will show them beside its price."}</p>
           </div>
           <dl className="crisp-facts crisp-facts-light mt-8">{covers.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
         </Section>

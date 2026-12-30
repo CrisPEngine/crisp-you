@@ -2,14 +2,17 @@ import { selling } from "../config/commercial";
 import { site } from "../config/site";
 
 /**
- * Which campaign or referral brought someone here. Kept only after a visitor accepts optional storage,
+ * Which campaign brought someone here. Kept only after a visitor accepts optional storage,
  * and only once the site is selling. It never holds a name, an email address, a page address or
  * anything typed into a form. It grants no discount, reward or marketing permission.
  */
 const KEY = "crisp_attribution_v1";
 const KEEP_FOR = 90 * 86_400_000;
-/** The only address parameters the website, its analytics and the application are allowed to see. */
-const allowed = ["utm_source", "utm_medium", "utm_campaign", "ref"] as const;
+/**
+ * The only address parameters the website, its analytics and the application are allowed to see.
+ * Referral codes are left out on purpose, so none reaches analytics or a log.
+ */
+const allowed = ["utm_source", "utm_medium", "utm_campaign"] as const;
 type Field = (typeof allowed)[number];
 export type Attribution = Partial<Record<Field, string>> & { id: string; at: number };
 

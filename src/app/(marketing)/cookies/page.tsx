@@ -3,6 +3,7 @@ import { cookiesPolicyPage } from "@/content/legal-pages";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { CookiePreferencesTrigger } from "@/components/crisp/ConsentProvider";
+import { legalContext } from "@/content/legal-context";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
 
 export const metadata = createMetadata({
@@ -28,7 +29,7 @@ export default function CookiesPage() {
           <p className="max-w-[48ch]"><strong className="block font-display text-lg">Change your choice</strong>You can turn optional analytics on or off at any time.</p>
           <CookiePreferencesTrigger label="Open cookie preferences" className="crisp-button inline-flex min-h-11 cursor-pointer items-center rounded-[4px] bg-[var(--color-summit)] px-5 font-display font-semibold" />
         </div>
-        <LegalPageRenderer page={cookiesPolicyPage} />
+        <LegalPageRenderer page={cookiesPolicyPage} context={legalContext.cookies} />
       </Section>
     </>
   );

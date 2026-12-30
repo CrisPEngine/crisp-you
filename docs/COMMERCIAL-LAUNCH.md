@@ -2,7 +2,9 @@
 
 What the website does before and after CRISP goes on sale, and what the application needs to provide. The application owns plans, prices, checkout, subscriptions and entitlements. The website shows them and passes on a choice.
 
-**Status:** the website side is built and tested against made-up plans. The two application addresses below are proposals and don't exist yet.
+**Status:** the website side is built and tested against made-up plans. The two application addresses below are the agreed interface. The application doesn't serve them yet, and the website stays in the `enquiry` state until it does.
+
+This is the only catalogue interface. The application owns the approved, versioned plans, grandfathered offers, prices, limits, workspace entitlements, terms and AI funding rules. The website keeps no copy.
 
 ## Two states, one switch
 
@@ -23,7 +25,7 @@ The state is fixed when the site is built, so a page, its metadata and the brows
 
 `GET https://app.crispdigital.io/api/public/catalogue/v1`
 
-Public, read-only JSON with no cookies, redirects or personal data. At most 64 KB, answered within six seconds. The website asks from its server, at most every five minutes.
+Public, read-only JSON with no cookies, redirects or personal data. At most 64 KB, answered within six seconds. The website asks from its server, at most every five minutes, at this fixed address and without the visitor's cookies or details. Send an accurate `Date` header: the website uses it to tell how old a price is.
 
 ```json
 {
@@ -62,25 +64,36 @@ Zeros and names above are placeholders. The website refuses the whole catalogue 
 - `plan` and `offer` names are lower-case public names, 3 to 64 characters. A payment provider's price or product ID is refused.
 - `funding` includes `own-key` only when the capability registry says it's available.
 - `atLimit` is `stops` or `asks`. If work can cost extra, it must ask first.
+- No payment provider ID or key appears anywhere, even in a field the website doesn't use.
 
 An offer past `endsAt` disappears. The application must refuse it too. A customer who already has a founding or older price isn't in this catalogue: that belongs to their subscription, and new plans don't change it. An optional module isn't in it either. Adding modules needs `schemaVersion` 2.
 
-If the application can't answer, a build stops. A running site keeps its last good page and tries again. `checkout: "closed"` turns every plan button into "Talk to us".
+When something goes wrong, the website never shows made-up or older prices:
+
+| What happened | What visitors see |
+| --- | --- |
+| No valid catalogue while building | The build stops, and the site that's already live stays live |
+| No valid catalogue on a running site | No plans or prices, with "Talk to us" and "Sign in". It tries again after five minutes |
+| A page whose prices are more than 15 minutes old | The page asks for newer ones. If it can't get them, the same as above |
+| An offer that has ended | That offer goes. Another one isn't chosen in its place |
+| `checkout: "closed"` | Plans, with "Talk to us" on every button |
+| JavaScript is off | Plans, with a link to talk to us. Buttons work only after the browser has checked the price is recent |
 
 ## 2. Choosing a plan
 
 `GET https://app.crispdigital.io/start?offer=<offerId>&catalogue=<version>`
 
-With consent, it may also carry `utm_source`, `utm_medium`, `utm_campaign`, `ref` and `visit`, a random ID. The website never sends a price, a payment provider ID, a return address, an email address or a name.
+With consent, it may also carry `utm_source`, `utm_medium`, `utm_campaign` and `visit`, a random ID. The website never sends a price, a payment provider ID, a return address, an email address or a name.
 
 The application should:
 
-1. Look up the offer in its own catalogue. If it's unknown, expired or from an older version, show the current plans and say that the choice changed.
+1. Look up the offer in its own catalogue. If it's unknown, ended, changed or from an older version, ask the customer to choose again. Don't pick a replacement.
 2. Keep the choice through registration, email confirmation and sign-in. A signed-in customer goes to the same choice for the workspace they pick, and someone who already pays goes to billing.
 3. Show the plan, price, tax, renewal and terms again. Record which version of the terms was accepted.
 4. Create the checkout on the server from the stored offer. Take no price, plan or return address from the browser.
-5. Give access only after the payment provider's signed notice, once, to one workspace. Returning from checkout proves nothing: show "Confirming your payment" until the notice arrives.
-6. Treat campaign values as untrusted text. They never set a price, discount, reward or marketing permission.
+5. Give access only after the payment provider's signed notice, once, to one workspace. Returning from checkout proves nothing: show "Confirming your payment" until the notice arrives. Handling the same notice twice must change nothing.
+6. Treat the first useful piece of work as its own milestone. It isn't proof of payment, and payment isn't proof of it.
+7. Treat campaign values as untrusted text. They never set a price, discount, reward or marketing permission.
 
 ## 3. Who records what
 
@@ -97,7 +110,7 @@ The application should:
 
 Join them with `visit`, when it's present. Don't send it to Google Analytics as a user ID, and never put an email address, account ID or payment ID in website analytics. Names for the application's events are the application's to choose.
 
-The website removes every other address parameter before any analytics tool loads. Declining analytics, or changing your mind, deletes the stored campaign details and never blocks a purchase.
+The website removes every other address parameter before any analytics tool loads. That includes referral codes: it doesn't read, store or pass them on. If the application supports referrals, it should give each one its own link and keep the code out of logs. Declining analytics, or changing your mind, deletes the stored campaign details and never blocks a purchase.
 
 ## 4. Before the switch
 

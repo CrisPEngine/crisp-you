@@ -102,7 +102,7 @@ test("the application's own email provider needs a verified sender and a message
   const deliver = context.mock.method(globalThis, "fetch", async (_url: RequestInfo | URL, init?: RequestInit) => {
     const sent = JSON.parse(String(init?.body));
     assert.equal(new Headers(init?.headers).get("Idempotency-Key"), requestId);
-    assert.deepEqual([sent.from, sent.to, sent.reply_to, sent.subject], ["CRISP website <website@sender.example.invalid>", ["enquiries@crispdigital.io"], fixture.email, "CRISP access request"]);
+    assert.deepEqual([sent.from, sent.to, sent.reply_to, sent.subject], ["CRISP website <website@sender.example.invalid>", ["enquiries@crispdigital.io"], fixture.email, "CRISP website enquiry"]);
     assert.match(sent.text, /A synthetic brief\./);
     return receipts.shift()!();
   });
@@ -121,7 +121,7 @@ test("a hosted preview delivers only with its own flag, and marks the message as
   Object.assign(process.env, { WEBSITE_ACCESS_DELIVERY_URL: "https://api.resend.com/emails", WEBSITE_ACCESS_DELIVERY_FROM: "website@sender.example.invalid", VERCEL_ENV: "preview" });
   const deliver = context.mock.method(globalThis, "fetch", async (_url: RequestInfo | URL, init?: RequestInit) => {
     const sent = JSON.parse(String(init?.body));
-    assert.equal(sent.subject, "[TEST] CRISP access request");
+    assert.equal(sent.subject, "[TEST] CRISP website enquiry");
     assert.equal(sent.reply_to, fixture.email, "preview must not change envelope routing");
     for (const part of [sent.html, sent.text]) {
       assert.match(part, /Preview test/);
@@ -201,7 +201,7 @@ test("sends one internal branded message, safe HTML and equivalent text; no visi
     assert.deepEqual(sent.to, ["enquiries@crispdigital.io"]);
     assert.equal(sent.cc, undefined); assert.equal(sent.bcc, undefined);
     assert.equal(sent.reply_to, fixture.email);
-    assert.equal(sent.subject, "CRISP access request");
+    assert.equal(sent.subject, "CRISP website enquiry");
     assert.match(sent.text, /A&B <Studio>\nOur goal/);
     assert.match(sent.html, /A&amp;B &lt;Studio&gt;<br>Our goal/);
     for (const part of [sent.html, sent.text]) {

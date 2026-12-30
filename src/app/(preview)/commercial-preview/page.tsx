@@ -15,7 +15,7 @@ export default function CommercialPreview() {
   return (
     <>
       <p role="note" className="border-b-4 border-[var(--color-mineral)] bg-[var(--color-summit)] px-[var(--page-gutter)] py-4 font-semibold">Launch preview. The plans, prices and limits below are made up, the currency is a test code, and the buttons are switched off. Nothing here is on sale or proposed.</p>
-      <PricingView catalogue={parseCatalogue(exampleCatalogue, undefined, true)} />
+      <PricingView reading={{ catalogue: parseCatalogue(exampleCatalogue, undefined, true), readAt: 0 }} />
       <Footer />
     </>
   );

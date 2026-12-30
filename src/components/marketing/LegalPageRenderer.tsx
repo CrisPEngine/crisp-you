@@ -35,8 +35,10 @@ function LegalSectionBlock({ section }: { section: LegalSection }) {
   );
 }
 
-export function LegalPageRenderer({ page }: { page: LegalPageContent }) {
+export function LegalPageRenderer({ page, context }: { page: LegalPageContent; context: string }) {
   return (
+    <>
+    <p role="note" className="mb-10 max-w-[78ch] border-l-4 border-[var(--color-summit)] bg-[var(--color-alpine)] p-5"><strong className="font-display">Before you read this.</strong> {context}</p>
     <div className="crisp-article-layout">
       <aside><Rail items={page.sections.map(({ heading }) => ({ id: anchor(heading), label: heading }))} label="On this page" /></aside>
       <div className="crisp-legal min-w-0">
@@ -44,5 +46,6 @@ export function LegalPageRenderer({ page }: { page: LegalPageContent }) {
         {page.sections.map((section) => <LegalSectionBlock key={section.heading} section={section} />)}
       </div>
     </div>
+    </>
   );
 }

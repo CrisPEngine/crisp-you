@@ -2,6 +2,7 @@ import { createMetadata } from "@/lib/metadata";
 import { privacyPolicyPage } from "@/content/legal-pages";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
+import { legalContext } from "@/content/legal-context";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
 
 export const metadata = createMetadata({
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
         ]}
       />
       <Section tone="snow" compact>
-        <LegalPageRenderer page={privacyPolicyPage} />
+        <LegalPageRenderer page={privacyPolicyPage} context={legalContext.privacy} />
       </Section>
     </>
   );

@@ -32,7 +32,7 @@ test("a capability’s status is written only in the registry", () => {
 test("no page makes a claim we can’t support", () => {
   for (const claim of [/risk taken out/i, /CRISP can’t send work anywhere else/, /always (excludes?|rules? out|catches)/i, /won’t (invent|carry on past)/i, /free (plan|trial|tier)/i, /\b(Starter|Creator|Growth) plan\b/, /[£$€]\s?\d/, /pilot/i, /Crisp Desk/i, /unlimited (use|usage|posts)/i])
     assert.deepEqual(using(claim), [], String(claim));
-  assert.deepEqual(using(/Content Engine/, ["src/content/routes.ts", "src/content/roadmap.ts"]).filter((path) => !/blog/.test(path)), []);
+  assert.deepEqual(using(/Content Engine/, ["src/content/legal-context.ts", "src/content/routes.ts", "src/content/roadmap.ts"]).filter((path) => !/blog/.test(path)), []);
 });
 
 test("CRISP is sold as a finished product, not a waiting list", () => {

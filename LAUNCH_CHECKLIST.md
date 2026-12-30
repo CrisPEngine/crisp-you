@@ -46,7 +46,7 @@ Then redeploy the approved commit. A build without a valid catalogue fails and l
 2. Choose each plan and confirm that the application shows the same plan and price. Make one authorised purchase, then cancel and refund it.
 3. Send the enquiry form once. It stays available.
 
-To stop selling at once, set `checkout` to `closed` in the catalogue: the buttons become "Talk to us" after about five minutes and one more visit. To take prices down, set `WEBSITE_COMMERCIAL_LAUNCH=false` and redeploy.
+To stop selling at once, set `checkout` to `closed` in the catalogue: the buttons become "Talk to us" within about 15 minutes. If the catalogue can’t be read, prices come down by themselves. To take them down on purpose, set `WEBSITE_COMMERCIAL_LAUNCH=false` and redeploy.
 
 ## Search, in the weeks after
 
