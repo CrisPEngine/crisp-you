@@ -71,7 +71,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
               aria-label="CRISP home"
               className="inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4F53C]"
             >
-              <BrandMark variant="horizontal" tone="alpine" className="w-[144px]" />
+              <BrandMark variant="horizontal" tone="alpine" className="-ml-[8px] w-[144px]" />
             </Link>
             <p className="mt-4 font-display text-lg font-semibold tracking-[-0.02em] text-[#F5F4ED]">
               {site.tagline}

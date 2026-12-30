@@ -14,7 +14,7 @@ import { CoreIncluded } from "@/components/crisp/CoreIncluded";
 import { Sectors } from "@/components/crisp/Sectors";
 import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { getBlogPost } from "@/content/blog";
-import { metaAccounts, state, statusSentence } from "@/content/roadmap";
+import { metaAccounts, state, statusSentence, threadsNote } from "@/content/roadmap";
 import { sales, selling } from "@/config/commercial";
 import { site } from "@/config/site";
 import { FolianProof } from "@/components/crisp/FolianProof";
@@ -37,7 +37,7 @@ const receive = [
   ["A short list of what to do next", "New ideas, and improvements to pages you already have. Each one comes with its reason."],
   ["The work, prepared", "Articles, website changes and social posts, drafted from your own facts and rules."],
   ["One version to approve", "Someone on your team reads it and says yes. Nothing is published without that."],
-  ["A way out, and a record", `Approved posts can go to ${metaAccounts}. You move website work across yourself for now. CRISP records what happened.`],
+  ["Deliver approved work and track the result", `Approved posts can go to ${metaAccounts}. You move website work across yourself for now. CRISP records what was sent and what the other system confirmed.`],
 ] as const;
 
 const problems = [
@@ -52,7 +52,7 @@ const faq: readonly FaqItem[] = [
   { question: "Do we need Claude or ChatGPT to use CRISP?", answer: "No. CRISP does its own research and drafting. If your team already uses a compatible assistant, you can connect it as well, through a standard called MCP. It can then answer from what CRISP knows about your business, within the permissions you grant." },
   { question: "Who pays for the AI?", answer: `There are two separate arrangements. Work that CRISP runs in your workspace uses AI that we manage. ${sales.managedAi} If you connect your own assistant, those conversations run on your plan with its provider, and that plan doesn’t pay for the work CRISP runs itself.` },
   { question: "Do we have to change our website?", answer: `No. CRISP works alongside the website and tools you have. ${statusSentence("payload", "wordpress")} For now, you move approved website work across yourself.` },
-  { question: "Will CRISP publish anything without us?", answer: `No. Publishing needs an account you’ve connected and a version someone on your team has approved. Approved posts can then go to ${metaAccounts}. Threads depends on the permissions Meta allows, so we confirm it with you first. CRISP doesn’t publish to your live website.` },
+  { question: "Will CRISP publish anything without us?", answer: `No. Publishing needs an account you’ve connected and a version someone on your team has approved. Approved posts can then go to ${metaAccounts}. ${threadsNote} CRISP doesn’t publish to your live website.` },
   sales.begin,
 ];
 
@@ -72,8 +72,9 @@ export default function HomePage() {
         </div>
         <ol className="crisp-receive mt-7">{receive.map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}</ol>
       </Section>
+      <FolianProof brief />
       <Section id="why" tone="snow">
-        <h2 className="crisp-h2 max-w-[20ch]">Good businesses lose marketing in the gaps.</h2>
+        <h2 className="crisp-h2 max-w-[13.4em]">Good businesses lose marketing in the gaps.</h2>
         <div className="crisp-versus crisp-versus-said mt-7" role="table" aria-label="How marketing work changes with CRISP">
           <div role="row"><span role="columnheader">The problem</span><span role="columnheader">How it usually goes</span><span role="columnheader">With CRISP</span></div>
           {problems.map(([said, usual, crisp]) => (
@@ -84,7 +85,7 @@ export default function HomePage() {
       <OlderAnchors ids={["product", "idea-branch", "platform", "how-it-works"]} />
       <Ascent />
       <IntelligenceLayer />
-      <Section id="solutions" tone="snow" className="scroll-mt-16">
+      <Section id="solutions" tone="snow" className="scroll-mt-28 pt-0">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">What it could prepare for a business like yours.</h2>
           <p className="crisp-body text-[var(--color-muted)]">The problem, the suggestion and a sample of the work. Choose the closest one.</p>
@@ -92,8 +93,7 @@ export default function HomePage() {
         <Sectors page="/" />
         <nav aria-label="Solutions" className="crisp-inline-links mt-5"><strong>More for</strong>{audiences.map(([who, href]) => <Link key={href} href={href}>{who}</Link>)}</nav>
       </Section>
-      <FolianProof brief />
-      <Section id="control" tone="alpine" compact borderTop>
+      <Section id="control" tone="alpine" compact>
         <h2 className="crisp-h2">You stay in charge of what goes out.</h2>
         <dl className="crisp-facts crisp-facts-light mt-6">
           <div><dt>You approve the exact version</dt><dd>If someone edits it afterwards in CRISP, it needs approving again. <Link href="/trust">How control works</Link></dd></div>
@@ -114,7 +114,7 @@ export default function HomePage() {
       </Section>
       <Section id="access" tone="snow" className="scroll-mt-16">
         <OlderAnchors ids={["pricing"]} />
-        <h2 className="crisp-h2 max-w-[18ch]">{selling ? "Start with one marketing goal." : "One product. One price."}</h2>
+        <h2 className="crisp-h2 max-w-[12.1em]">{selling ? "Start with one marketing goal." : "One product. One price."}</h2>
         <div className="mt-6">
           {selling ? <CrispButton href="/pricing" size="lg" event="pricing_intent" eventProps={{ location: "home_access" }}>{sales.pricingLink}</CrispButton> : <LaunchOffer location="home_offer"><CoreIncluded /></LaunchOffer>}
         </div>

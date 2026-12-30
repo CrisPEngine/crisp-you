@@ -72,7 +72,7 @@ export default async function TrustPage() {
       <Section tone="snow">
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="crisp-h2 max-w-[13ch]">Questions worth asking us.</h2>
+            <h2 className="crisp-h2 max-w-[8.7em]">Questions worth asking us.</h2>
             <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-muted)]">Including the ones where the honest answer is no.</p>
             <ul className="mt-6">
               {[["Privacy Policy", "/privacy"], ["Cookies Policy", "/cookies"], ["Terms of Service", "/terms"], ["Send us a question", "/contact"]].map(([label, href]) => <li key={href}><Link href={href} className="crisp-arrow-link">{label}</Link></li>)}

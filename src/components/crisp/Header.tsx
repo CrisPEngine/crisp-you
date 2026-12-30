@@ -112,12 +112,11 @@ export function Header({ editorialLinks }: { editorialLinks?: EditorialLink[] })
         <nav aria-label="Mobile primary" className={`crisp-container ${styles.menuNav}`}>
           {navigation.map((item, index) => (
             <Link key={item.href} ref={index === 0 ? firstLinkRef : undefined} href={item.href}
-              style={{ "--i": index } as React.CSSProperties}
               onClick={() => setMenuOpen(false)} aria-current={isActive(item.href) ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
-          <div className={styles.menuActions} style={{ "--i": navigation.length } as React.CSSProperties}>
+          <div className={styles.menuActions}>
             <CrispButton href={cta.href} event="hero_cta_click" eventProps={{ location: "mobile_menu" }}
               onClick={() => setMenuOpen(false)}>{cta.primary}</CrispButton>
             <CrispButton href={site.signInHref} external={false} variant="ghost" event="signin_click" eventProps={{ location: "mobile_menu" }}

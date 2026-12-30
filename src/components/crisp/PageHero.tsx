@@ -95,8 +95,8 @@ export function PageHero({
           <h1
             className={
               isDark
-                ? "crisp-h1 max-w-[23ch] text-balance text-[#F5F4ED]"
-                : "crisp-h1 max-w-[23ch] text-balance text-[#172522]"
+                ? "crisp-h1 max-w-[15.4em] text-balance text-[#F5F4ED]"
+                : "crisp-h1 max-w-[15.4em] text-balance text-[#172522]"
             }
           >
             {heading}

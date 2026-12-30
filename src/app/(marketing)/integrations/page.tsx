@@ -14,7 +14,7 @@ import { metaScope, roadmapReviewed, stage, statusMeaning, statusSentence, type 
 import { sales } from "@/config/commercial";
 import { cta } from "@/config/site";
 
-const staticMetadata = createMetadata({ title: "Integrations: Social, Websites and AI Assistants | CRISP", description: "How CRISP works with Facebook, Instagram, Threads, LinkedIn, your website system and assistants such as Claude and ChatGPT. What works today and what doesn’t yet.", path: "/integrations" });
+const staticMetadata = createMetadata({ title: "Integrations: Social, Websites and AI Assistants | CRISP", description: "How CRISP works with Facebook, Instagram, LinkedIn, your website system and assistants such as Claude and ChatGPT. What works today and what doesn’t yet.", path: "/integrations" });
 
 export async function generateMetadata() {
   const document = await getPublishedPage("/integrations");
@@ -23,7 +23,7 @@ export async function generateMetadata() {
 
 const systems: readonly { id: CapabilityId; name: string; what: string; limit: string }[] = [
   { id: "mcp", name: "Claude, ChatGPT and other AI assistants", what: "Through MCP, a standard way to connect compatible assistants. Lets one work with your CRISP workspace: read what the business knows, look at opportunities and prepare work for approval.", limit: "You choose the permissions. Whether your assistant can connect depends on its provider, your plan and who manages it. We check that with you." },
-  { id: "meta", name: "Facebook, Instagram and Threads", what: "Publishes approved posts to accounts you’ve connected.", limit: `${metaScope} Instagram posts need an image, and Reels and Stories aren’t included.` },
+  { id: "meta", name: "Facebook and Instagram", what: "Publishes approved posts to accounts you’ve connected.", limit: `${metaScope} Instagram posts need an image, and Reels and Stories aren’t included.` },
   { id: "linkedin", name: "LinkedIn", what: "Publishes approved posts to LinkedIn.", limit: "Built, and being tested live again. Until that’s finished, you post the approved draft yourself." },
   { id: "payload", name: "Payload CMS", what: "A website content system. Receives an approved revision as a draft, then lets CRISP read it back to confirm what was saved.", limit: `Being verified from end to end, including what happens if someone edits the draft at the same time. ${statusSentence("cms-publish")}` },
   { id: "wordpress", name: "WordPress", what: "The same approved-draft delivery, for WordPress sites.", limit: "Not available. Webflow and other systems would follow, each tested separately." },
@@ -98,7 +98,7 @@ export default async function IntegrationsPage() {
       <Section tone="snow">
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="crisp-h2 max-w-[14ch]">Built to sit between systems.</h2>
+            <h2 className="crisp-h2 max-w-[9.4em]">Built to sit between systems.</h2>
             <p className="crisp-body mt-4 max-w-[46ch] text-[var(--color-muted)]">What you know about your business shouldn’t be locked inside one website or one AI tool. CRISP keeps the knowledge, the decisions and the record. The tools around it can be added or changed.</p>
           </div>
           <FaqAccordion items={faq} />

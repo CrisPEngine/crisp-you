@@ -47,7 +47,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
     if (!serverDelivery || pending) return;
     const emailValue = replyTo.trim();
     if (!validAccessMailbox(emailValue)) {
-      setEmailError(emailValue ? "Enter an email address in the format name@example.com." : "Enter an email address so we can reply.");
+      setEmailError(emailValue ? "Use the format name@example.com." : "Enter an email address so we can reply.");
       emailField.current?.focus();
       return;
     }
@@ -120,11 +120,12 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
                 <label htmlFor="access-email" className="mt-5 block text-sm font-bold">Email address</label>
                 <input ref={emailField} id="access-email" type="email" autoComplete="email" required maxLength={254} value={replyTo} disabled={pending}
                   aria-invalid={emailError ? true : undefined} aria-describedby={emailError ? "access-email-error" : undefined}
-                  onChange={(event) => { setReplyTo(event.target.value); setEmailError(""); setResult(undefined); }} className={field} />
-                {emailError && <p id="access-email-error" role="alert" className="crisp-confirm mt-2 text-sm font-bold">{emailError}</p>}
+                  onChange={(event) => { setReplyTo(event.target.value); setEmailError(""); setResult(undefined); }} className={`${field} h-[2.875rem]`} />
+                {/* The line is always there, so a correction never pushes the button away from the pointer. */}
+                <div className="mt-1.5 min-h-5 text-sm font-bold max-[400px]:min-h-10">{emailError && <p id="access-email-error" role="alert" className="crisp-confirm leading-5">{emailError}</p>}</div>
               </>
             )}
-            <label htmlFor="access-workflow" className="mt-5 block text-sm font-bold">What do you want more of, or what would you like to ask? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
+            <label htmlFor="access-workflow" className={`${serverDelivery ? "mt-3.5" : "mt-5"} block text-sm font-bold`}>What do you want more of, or what would you like to ask? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
             <p id="access-workflow-hint" className="mt-1 text-sm text-[var(--color-muted)]">For example: we’re a 20-person clinic that wants more physiotherapy bookings, and our website is out of date. Please leave out anything confidential.</p>
             <textarea id="access-workflow" rows={4} maxLength={1200} aria-describedby="access-workflow-hint" className={field} value={workflow} disabled={pending}
               onChange={(event) => {
@@ -140,10 +141,14 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
                 <input id="access-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
               </div>
             )}
-            {workflow.length > 1000 && <p id="access-workflow-count" className="mt-1 text-sm text-[var(--color-muted)]">{1200 - workflow.length} characters left</p>}
+            {/* Sits in the space above the button, so it never pushes it. */}
+            {workflow.length > 1000 && <p id="access-workflow-count" className="-mb-5 text-sm leading-5 text-[var(--color-muted)]">{1200 - workflow.length} characters left</p>}
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
               {serverDelivery ? (
-                <CrispButton type="submit" disabled={pending} aria-busy={pending || undefined}>{pending ? "Sending request…" : "Send request"}</CrispButton>
+                <CrispButton type="submit" disabled={pending} aria-busy={pending || undefined}>
+                  {/* Both labels hold the width, so the button stays the same size while it sends. */}
+                  <span className="inline-grid text-center *:[grid-area:1/1]"><span className={pending ? "invisible" : undefined}>Send request</span><span className={pending ? undefined : "invisible"}>Sending request…</span></span>
+                </CrispButton>
               ) : <CrispButton href={email} onClick={() => openEmail("open_email")}>Open email</CrispButton>}
               {!serverDelivery && <CrispButton variant="secondary" disabled={!draft} onClick={copy}>Copy note</CrispButton>}
               {serverDelivery && <p role="status" className="text-sm text-[var(--color-muted)]">{pending ? "Waiting for confirmation. Please keep this page open." : ""}</p>}

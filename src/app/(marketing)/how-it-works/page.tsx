@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
       <Section tone="mineral">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>
-            <h2 className="crisp-h2 max-w-[14ch]">Where the work stops and waits.</h2>
+            <h2 className="crisp-h2 max-w-[9.4em]">Where the work stops and waits.</h2>
             <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-glacier)]">Some steps wait for a person. Which of these apply depends on the workflow you’ve set up. Publishing always needs its own approval and permission.</p>
           </div>
           <div>{stops.map(([title, detail]) => <Disclosure key={title} summary={title}>{detail}</Disclosure>)}</div>

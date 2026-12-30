@@ -14,7 +14,7 @@ import { Disclosure } from "@/components/crisp/Disclosure";
 import { Rail } from "@/components/crisp/Rail";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import type { ShotId } from "@/content/northline";
-import { metaAccounts, planned, statusSentence } from "@/content/roadmap";
+import { metaAccounts, planned, statusSentence, threadsNote } from "@/content/roadmap";
 import { cta } from "@/config/site";
 
 const staticMetadata = createMetadata({ title: "Product: What CRISP Core Does | CRISP", description: "See CRISP’s own screens: Brand Brain, opportunities for new and existing pages, research and drafts, editorial review, the Inbox and connections.", path: "/product" });
@@ -77,7 +77,7 @@ const chapters: readonly Chapter[] = [
     answer: `Connect a compatible AI assistant, such as Claude or ChatGPT, and it can work with Brand Brain and your opportunities within the permissions you grant. Approved posts can be published to ${metaAccounts} you’ve connected. CRISP records what each system confirms.`,
     decisions: ["Which accounts and destinations CRISP may use", "What a connected assistant is allowed to see and do", "When website work goes live"],
     example: "Northline’s owner asks their AI assistant what needs deciding this week. It reads the answer from CRISP: the budget guide is ready for approval.",
-    limits: `Threads depends on the permissions Meta allows, so we confirm it with you first. ${statusSentence("linkedin", "payload", "cms-publish", "wordpress")} A delivery record says where work arrived. It doesn’t measure what the work achieved.`,
+    limits: `${threadsNote} ${statusSentence("linkedin", "payload", "cms-publish", "wordpress")} A delivery record says where work arrived. It doesn’t measure what the work achieved.`,
     link: ["See what connects today", "/integrations"],
   },
 ];
@@ -114,7 +114,7 @@ export default async function ProductPage() {
                 </div>
                 <Link href={link[1]} className="crisp-arrow-link mt-3">{link[0]}</Link>
               </div>
-              <div className="crisp-chapter-shot"><ProductShot id={shot} detail={index > 0} note={index === 0} className="crisp-unmask" /></div>
+              <div className="crisp-chapter-shot"><ProductShot id={shot} detail={index > 0} note={index === 0} /></div>
             </section>
           ))}
         </div>

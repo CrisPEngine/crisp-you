@@ -16,7 +16,9 @@
 }
 
 .review .bar { min-height: 71px; }
-.logo { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+/* The supplied logo carries clear space inside its file (25 of 427 units). This stands the mark on the page’s own left edge. */
+.logo { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; margin-left: -7px; }
+@media (min-width: 640px) { .logo { margin-left: -8px; } }
 
 .nav, .actions { display: flex; align-items: center; gap: clamp(.55rem, 1.25vw, 1.3rem); }
 .actions { justify-self: end; gap: var(--space-4); white-space: nowrap; }
@@ -31,15 +33,17 @@
 .nav a, .actions a:first-child, .menuNav > a { position: relative; transition: color var(--motion-fast) var(--ease-crisp), translate var(--motion-press) var(--ease-crisp); }
 .nav a:active, .actions a:first-child:active { translate: 0 1px; }
 /* One lime edge, drawn from the left. It stays under the page you are on. */
-.nav a::after, .actions a:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--color-summit); box-shadow: 0 1px 0 var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale 280ms var(--ease-glide); }
-.nav a:is(:hover, :focus-visible, [aria-current])::after, .actions a:first-child:is(:hover, :focus-visible)::after { scale: 1; }
+.nav a::after, .actions a:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--color-summit); box-shadow: 0 1px 0 var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale var(--motion-standard) var(--ease-glide); }
+.nav a:is(:focus-visible, [aria-current])::after, .actions a:first-child:focus-visible::after { scale: 1; }
+@media (hover: hover) { .nav a:hover::after, .actions a:first-child:hover::after { scale: 1; } }
 .actions a:last-child, .shortAccess, .toggle {
   border: 1px solid var(--color-mineral);
   border-radius: var(--radius-control);
   padding-inline: var(--space-3);
   transition: color var(--motion-fast) var(--ease-crisp), background-color var(--motion-fast) var(--ease-crisp), scale var(--motion-standard) var(--ease-glide);
 }
-.actions a:last-child:hover, .shortAccess:hover, .toggle:hover { background: var(--color-mineral); color: var(--color-alpine); }
+/* Only a real pointer hovers. On a touch screen the button would stay dark after the tap. */
+@media (hover: hover) { .actions a:last-child:hover, .shortAccess:hover, .toggle:hover { background: var(--color-mineral); color: var(--color-alpine); } }
 
 .actions a:last-child:active, .shortAccess:active, .toggle:active { scale: var(--press-scale); }
 .compactActions, .menu { display: none; }
@@ -50,15 +54,25 @@
   .compactActions { display: flex; align-items: center; gap: var(--space-2); }
   /* Above the cookie notice, which waits behind the menu and returns unchanged. */
   .header[data-menu-open] { z-index: 60; }
-  .menu:not([hidden]) {
+  /* One solid sheet, drawn down from under the bar with the links already on it, so its words never mix with the page’s.
+     Closing is quicker, and can start before opening has finished. */
+  .menu {
     position: absolute;
     inset: 100% 0 auto;
-    display: block;
+    clip-path: inset(0 0 100%);
+    pointer-events: none;
+    transition: clip-path var(--motion-fast) var(--ease-crisp), display var(--motion-fast) allow-discrete;
     height: calc(100dvh - var(--site-header-size));
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--color-alpine);
-    animation: menu-in var(--motion-standard) var(--ease-crisp);
+  }
+  .menu:not([hidden]) {
+    display: block;
+    clip-path: inset(0);
+    pointer-events: auto;
+    transition-duration: var(--motion-standard);
+    @starting-style { clip-path: inset(0 0 100%); }
   }
   .menuNav { display: flex; flex-direction: column; min-height: 100%; padding-block: var(--space-3) var(--space-5); }
   .menuNav > a {
@@ -74,12 +88,8 @@
   .menuNav > a[aria-current] { padding-left: 1.6rem; }
   .menuNav > a[aria-current]::before { scale: 1; }
   .menuNav > a:active { background: var(--color-line); }
-  .menuNav > * { animation: item-in 260ms var(--ease-glide) both; animation-delay: calc(var(--i, 0) * 22ms); }
   .menuActions { display: grid; gap: var(--space-2); margin-top: auto; padding-top: var(--space-5); }
 }
 @media (max-width: 355px) { .compactActions .shortAccess { display: none; } }
 
-@keyframes menu-in { from { opacity: 0; } }
-@keyframes item-in { from { opacity: 0; translate: 0 -.5rem; filter: blur(5px); } }
-@media (prefers-reduced-motion: reduce) { .menuNav > * { animation: none !important; } }
 @media (max-height: 480px) and (max-width: 1099px) { .menuNav > a { font-size: 1.1rem; min-height: 44px; padding-block: 0; } }

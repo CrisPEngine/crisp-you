@@ -39,4 +39,7 @@
 @media (min-width: 900px) {
   .offer { grid-template-columns: 1.15fr 1fr; }
   .price, .included { padding: var(--space-7); }
+  /* The conditions sit on the ground line, level with the end of the list beside them. */
+  .price { display: flex; flex-direction: column; align-items: flex-start; }
+  .small { margin-top: auto; padding-top: var(--space-5); }
 }

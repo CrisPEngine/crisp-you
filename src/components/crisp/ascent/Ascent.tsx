@@ -30,9 +30,9 @@ export function Ascent() {
               <path data-ascent="ink" className={styles.ink} />
             </svg>
             <div className={styles.slate} data-ascent="slate" />
-            {journeySteps.map((step) => (
+            {journeySteps.map((step, index) => (
               <a key={step.id} href={`#journey-${step.id}`} tabIndex={-1} className={styles.marker} data-ascent="marker">
-                <span><small>{step.place}</small> {step.name}</span>
+                <span><small>{index + 1}</small> {step.name}</span>
               </a>
             ))}
           </div>

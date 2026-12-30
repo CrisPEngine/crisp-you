@@ -64,8 +64,8 @@ export function frameAt(position: number, stageW: number, stageH: number): Frame
 /** Caption visibility: out then in around each boundary, never two at once. */
 export function captionAt(index: number, position: number) {
   const local = clamp(position, 0, STEPS) - index;
-  const enter = index === 0 ? 1 : smooth((local - .005) / .105);
-  const leave = index === STEPS - 1 ? 1 : 1 - smooth((local - .89) / .105);
+  const enter = index === 0 ? 1 : smooth((local - .005) / .15);
+  const leave = index === STEPS - 1 ? 1 : 1 - smooth((local - .845) / .15);
   return local < 0 && index > 0 ? 0 : Math.min(enter, leave);
 }
 

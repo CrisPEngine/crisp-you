@@ -51,7 +51,7 @@ export default async function AboutPage() {
 
       <Section tone="snow">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.85fr_1.15fr]">
-          <h2 className="crisp-h2 max-w-[14ch]">Why CRISP exists.</h2>
+          <h2 className="crisp-h2 max-w-[9.4em]">Why CRISP exists.</h2>
           <div className="crisp-body grid max-w-[62ch] gap-4">
             <p>AI has made it very easy to produce things. It hasn’t made it any easier to know what’s worth doing, whether it’s true or what became of it afterwards.</p>
             <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. The tools are usually there too: a website, a few channels and, these days, an AI assistant. What’s missing is something that understands the business and keeps the work moving without taking over.</p>
@@ -61,7 +61,7 @@ export default async function AboutPage() {
       </Section>
       <Section tone="alpine" id="company">
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.85fr_1.15fr]">
-          <h2 className="crisp-h2 max-w-[14ch]">Who’s behind it.</h2>
+          <h2 className="crisp-h2 max-w-[9.4em]">Who’s behind it.</h2>
           <div>
             <div className="crisp-body grid max-w-[62ch] gap-4">
               <p>CRISP is made by {site.creator}, a digital growth studio founded in Dubai by {site.founder} after more than two decades in digital marketing, brand, ecommerce and customer experience, across consumer products, finance, automotive, telecommunications and hospitality.</p>
@@ -84,7 +84,7 @@ export default async function AboutPage() {
       <Section tone="alpine">
         <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
           <div>
-            <h2 className="crisp-h2 max-w-[12ch]">How we make decisions.</h2>
+            <h2 className="crisp-h2 max-w-[8.0em]">How we make decisions.</h2>
           </div>
           <dl className="crisp-editorial-list">
             {PRINCIPLES.map((item) => <div key={item.title} className="border-t border-[var(--color-line)] py-6"><dt className="crisp-h3">{item.title}</dt><dd className="mt-2 max-w-[56ch] text-[var(--color-muted)]">{item.body}</dd></div>)}
@@ -94,7 +94,7 @@ export default async function AboutPage() {
 
       <Section tone="snow" id="insights">
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[.85fr_1.15fr]">
-          <h2 className="crisp-h2 max-w-[14ch]">Who writes Insights.</h2>
+          <h2 className="crisp-h2 max-w-[9.4em]">Who writes Insights.</h2>
           <div className="crisp-body grid max-w-[62ch] gap-4">
             <p>Insights articles are published by the CRISP team at CrisP Digital, so they carry the team’s name. We use AI tools to help prepare them, as we’d suggest you do.</p>
             <p>Facts from elsewhere are linked to their source, with the date we checked them. The rest is our opinion. Examples are illustrative unless an article says otherwise. If you find a mistake, tell us and we’ll correct it.</p>

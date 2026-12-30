@@ -5,17 +5,17 @@
 /* Pointing at one part of a view. */
 .explorer { display: grid; gap: var(--space-5) var(--space-7); min-width: 0; }
 .view { min-width: 0; }
-.view img { transform-origin: 0 0; transform: translate(var(--pan-x, 0), var(--pan-y, 0)) scale(var(--zoom, 1)); transition: transform 420ms var(--ease-glide); }
+.view img { transform-origin: 0 0; transform: translate(var(--pan-x, 0), var(--pan-y, 0)) scale(var(--zoom, 1)); transition: transform var(--motion-scene) var(--ease-glide); }
 .parts { list-style: none; align-self: center; }
 .parts li { border-top: 1px solid var(--color-line); padding-block: .35rem .9rem; }
 .parts li:last-child { border-bottom: 1px solid var(--color-line); }
 .parts button {
   position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; padding-right: 2rem; text-align: left; cursor: pointer;
-  font: 600 1.12rem/1.3 var(--font-display); transition: padding var(--motion-standard) var(--ease-crisp);
+  font: 600 1.12rem/1.3 var(--font-display);
 }
 /* A target that fills when it is the part being shown. */
 .parts button::after { content: ""; position: absolute; right: .25rem; width: .8rem; height: .8rem; border: 1.5px solid var(--color-mineral); border-radius: 50%; transition: background-color var(--motion-fast) var(--ease-crisp), scale var(--motion-standard) var(--ease-crisp); }
-.parts button:hover::after { background: var(--color-line); }
+@media (hover: hover) { .parts li:not([data-on]) button:hover::after { background: var(--color-line); } }
 .parts button:active::after { scale: .8; }
 .parts li[data-on] button::after { background: var(--color-summit); scale: 1.25; }
 .parts p { max-width: 46ch; font-size: .97rem; line-height: 1.5; color: var(--color-muted); }

@@ -144,7 +144,7 @@ export const demoNote = "CRISP product screens shown with demo business data.";
 export type StepId = "understand" | "discover" | "decide" | "execute" | "verify";
 export type Moment = { shot: ShotId; title: string; body: string; /** One press away on phones. */ aside?: true };
 export type JourneyStep = {
-  id: StepId; name: string; place: string;
+  id: StepId; name: string;
   /** What the business gains. Read on its own in the Ascent. */
   outcome: string;
   /** What happens, in one or two sentences. */
@@ -158,7 +158,7 @@ export type JourneyStep = {
 
 export const journeySteps: readonly JourneyStep[] = [
   {
-    id: "understand", name: "Understand", place: "Valley", shot: "brand",
+    id: "understand", name: "Understand", shot: "brand",
     outcome: "Stop explaining your business from scratch.",
     payoff: "Brand Brain keeps your services, customers and rules in one place, so each piece of work starts with what’s true.",
     crisp: "Organises what your business sells, who it serves, how it sounds and what it won’t say.",
@@ -169,7 +169,7 @@ export const journeySteps: readonly JourneyStep[] = [
     ],
   },
   {
-    id: "discover", name: "Discover", place: "Foothills", shot: "signals",
+    id: "discover", name: "Discover", shot: "signals",
     outcome: "Find the work that would bring in the right customers.",
     payoff: "CRISP compares what customers need with what you offer and what you’ve published. It puts the ideas in order and shows what each one is based on.",
     crisp: "Looks for gaps between what customers ask, what you offer and what you’ve already published.",
@@ -179,7 +179,7 @@ export const journeySteps: readonly JourneyStep[] = [
     ],
   },
   {
-    id: "decide", name: "Decide", place: "Ridge", shot: "opportunity",
+    id: "decide", name: "Decide", shot: "opportunity",
     outcome: "Choose with the reasons in front of you.",
     payoff: "Each recommendation states the customer’s problem and what CRISP looked at. Then someone on your team says yes, no or not now.",
     crisp: "Recommends what to do next, with its evidence, confidence and the action it suggests.",
@@ -189,7 +189,7 @@ export const journeySteps: readonly JourneyStep[] = [
     ],
   },
   {
-    id: "execute", name: "Prepare", place: "Saddle", shot: "article",
+    id: "execute", name: "Prepare", shot: "article",
     outcome: "Get the work prepared, not just suggested.",
     payoff: "CRISP researches the subject, writes the draft and its search details, and checks the result. Your reviewer approves one exact version.",
     crisp: "Gathers research, prepares the draft and search details, runs the checks and stops when a person is needed.",
@@ -203,7 +203,7 @@ export const journeySteps: readonly JourneyStep[] = [
     ],
   },
   {
-    id: "verify", name: "Verify", place: "Summit", shot: "delivery",
+    id: "verify", name: "Verify", shot: "delivery",
     outcome: "Know what actually happened.",
     payoff: "CRISP records what was approved, what was sent and what the other system confirmed. A draft is never described as published.",
     crisp: "Sends approved work where you’ve authorised and records what each system confirms.",

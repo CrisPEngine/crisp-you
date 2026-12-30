@@ -78,7 +78,7 @@ export default function UseCasesPage() {
         <ul className="crisp-situations">
           {problems.map((item) => (
             <li key={item.says}>
-              <h3 className="crisp-sharpen">“{item.says}”</h3>
+              <h3>“{item.says}”</h3>
               <div>
                 <p className="crisp-body text-[var(--color-muted)]">{item.why}</p>
                 <p className="crisp-body mt-4">{item.does}</p>

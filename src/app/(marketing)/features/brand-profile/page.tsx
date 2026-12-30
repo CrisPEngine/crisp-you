@@ -59,7 +59,7 @@ export default function BrandProfilePage() {
       </Section>
       <BrandProofComparison analyticsPage="/features/brand-profile" />
       <Section tone="mineral">
-        <h2 className="crisp-h2 max-w-[20ch]">Written down once, used three times over.</h2>
+        <h2 className="crisp-h2 max-w-[13.4em]">Written down once, used three times over.</h2>
         <dl className="crisp-facts mt-9">{uses.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
       </Section>
       <Section tone="alpine">

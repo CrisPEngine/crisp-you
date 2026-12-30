@@ -39,7 +39,8 @@ export function AscentController({ children, className }: { children: React.Reac
       active = next;
       links.forEach((link, i) => i === next ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current"));
       captions.forEach((caption, i) => { caption.toggleAttribute("data-active", i === next); });
-      markers.forEach((marker, i) => { marker.toggleAttribute("data-active", i === next); });
+      markers.forEach((marker, i) => { marker.toggleAttribute("data-active", i === next); marker.toggleAttribute("data-passed", i < next); });
+      track.toggleAttribute("data-summit", next === STEPS - 1);
       if (next > furthest) {
         furthest = next;
         trackEvent("capability_explored", { page: "/", location: `ascent_${links[next]?.dataset.step ?? next}` }, { onceKey: `ascent:${next}` });
@@ -88,7 +89,6 @@ export function AscentController({ children, className }: { children: React.Reac
       captions.forEach((caption, i) => {
         const shown = captionAt(i, position);
         caption.style.opacity = shown.toFixed(3);
-        caption.style.filter = shown > 0 && shown < 1 ? `blur(${((1 - shown) * 7).toFixed(2)}px)` : "none";
         caption.style.transform = `translate3d(0,${((1 - shown) * (position < i + .5 ? 18 : -12)).toFixed(1)}px,0)`;
       });
       setActive(frame.active);

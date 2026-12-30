@@ -19,13 +19,15 @@ export function Disclosure({ summary, children, className, open }: { summary: Re
     event.preventDefault();
     const opening = !details.open || details.dataset.closing !== undefined;
     const from = details.open ? panel.getBoundingClientRect().height : 0;
+    const shown = details.open ? getComputedStyle(panel).opacity : 0;
     running.current?.cancel();
     details.open = true;
     details.toggleAttribute("data-closing", !opening);
     const to = opening ? panel.scrollHeight : 0;
     const animation = panel.animate(
-      [{ height: `${from}px`, opacity: from ? 1 : 0 }, { height: `${to}px`, opacity: opening ? 1 : 0 }],
-      { duration: Math.min(380, 220 + Math.abs(to - from) * .4), easing: "cubic-bezier(.22,.9,.24,1)" },
+      [{ height: `${from}px`, opacity: shown }, { height: `${to}px`, opacity: opening ? 1 : 0 }],
+      // Opening takes a little longer for a longer answer. Closing is quicker.
+      { duration: opening ? Math.min(300, 200 + Math.abs(to - from) * .4) : 180, easing: "cubic-bezier(.22,.9,.24,1)" },
     );
     running.current = animation;
     animation.onfinish = () => {
