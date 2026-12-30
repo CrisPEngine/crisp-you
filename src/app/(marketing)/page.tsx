@@ -6,15 +6,17 @@ import { CommercialHero } from "@/components/crisp/CommercialHomepage";
 import { Ascent } from "@/components/crisp/ascent/Ascent";
 import { CrispButton } from "@/components/crisp/Button";
 import { Capabilities } from "@/components/crisp/capabilities/Capabilities";
+import { OlderAnchors } from "@/components/crisp/OlderAnchors";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion, type FaqItem } from "@/components/crisp/FaqAccordion";
 import { IntelligenceLayer } from "@/components/crisp/IntelligenceLayer";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { getBlogPost } from "@/content/blog";
+import { statusSentence } from "@/content/roadmap";
 
 export const metadata = createMetadata({
-  title: "CRISP | Intelligence. Orchestrated.",
+  title: "CRISP | AI marketing intelligence and orchestration",
   description: "Your technology. Your AI. One intelligence layer. CRISP connects the tools and assistants you already use to what your business knows, then coordinates the marketing worth doing.",
   path: "/",
 });
@@ -28,7 +30,8 @@ const audiences = [
 
 const problems = [
   ["Choosing what to do", "Ideas come from meetings, competitors and whoever spoke last. The loudest one wins.", "Ideas are judged against what you sell, what customers need and what your site is missing. You see the reasons before you choose."],
-  ["Getting it done", "Someone explains the business to three tools and an AI assistant, then tidies up the differences.", "Every tool and assistant you connect starts from the same record of your business, and the work runs in order."],
+  ["Getting it done", "Someone explains the business to three tools and an AI assistant, then tidies up the differences.", "Every tool and assistant you connect starts from the same record of your business. One goal becomes an article, a better page and the posts that support them, prepared in order."],
+  ["Improving what you have", "The page for your best service hasn’t changed in two years. Nobody remembers writing its search title.", "CRISP recommends a specific change to a page you already have, including the title and description people see in search, with the evidence beside it."],
   ["Knowing what happened", "The answer is in an inbox, a spreadsheet or somebody’s memory.", "Each decision, approval and delivery is recorded, and you can ask about it in plain English."],
 ] as const;
 
@@ -37,8 +40,8 @@ const featuredInsights = ["how-to-build-a-content-system-for-your-business", "ai
 const faq: readonly FaqItem[] = [
   { question: "We already use Claude or ChatGPT. Why add CRISP?", answer: "Keep using them. An assistant answers the question you ask it. CRISP holds what your business knows, recommends what to work on, coordinates the approvals and keeps the record. Connect a supported assistant through MCP and it can work with that knowledge, within the permissions you grant." },
   { question: "Does my AI subscription pay for the work CRISP does?", answer: "No, they’re separate. When you use Claude or ChatGPT with CRISP, that conversation runs on your plan with that provider. It doesn’t power the work CRISP runs by itself, such as researching or drafting inside your workspace. What’s included for that is agreed with your access." },
-  { question: "Do we have to change our website or CMS?", answer: "No. CRISP works alongside the website, CMS and marketing tools you have. Draft delivery to Payload CMS is in final checks, and WordPress is planned. With any other CMS, you can do everything up to approval in CRISP and move the finished work across yourself." },
-  { question: "Will CRISP publish anything without us?", answer: "No. A person chooses the opportunity and approves one exact version. Approved posts can go to an eligible Facebook Page or Instagram account that you’ve connected. Website work is handed over as a draft, and your editor decides when it goes live." },
+  { question: "Do we have to change our website or CMS?", answer: `No. CRISP works alongside the website, CMS and marketing tools you have. ${statusSentence("payload", "wordpress")} For now, you do everything up to approval in CRISP and move finished website work across yourself.` },
+  { question: "Will CRISP publish anything without us?", answer: "Publishing needs two things from you: a connection you’ve authorised and an approved version. Approved posts can then go to an eligible Facebook Page or Instagram account. CRISP doesn’t publish to your live website." },
   { question: "What happens after I request access?", answer: "The CRISP team replies by email. We’ll ask about your business, the tools you use and one marketing goal. If CRISP is a good fit, we agree what’s included and the terms before you commit to anything." },
 ];
 
@@ -61,7 +64,9 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
+      <OlderAnchors ids={["product", "idea-branch"]} />
       <Capabilities />
+      <OlderAnchors ids={["how-it-works"]} />
       <Ascent />
       <Section id="solutions" tone="snow" className="scroll-mt-16">
         <div className="crisp-split-head">
@@ -72,11 +77,12 @@ export default function HomePage() {
           {audiences.map(([who, detail, href]) => <li key={who}><Link href={href}><strong>{who}</strong><span>{detail}</span><i aria-hidden="true" /></Link></li>)}
         </ul>
       </Section>
+      <OlderAnchors ids={["pricing"]} />
       <Section id="access" tone="alpine" className="scroll-mt-16">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[.85fr_1.15fr]">
           <div>
             <h2 className="crisp-h2 max-w-[14ch]">Start with one marketing goal.</h2>
-            <p className="crisp-body mt-4 max-w-[44ch] text-[var(--color-muted)]">CRISP is available by request, and it’s in active development. We set up Brand Brain with you, connect what makes sense and look for the first opportunity that supports your goal.</p>
+            <p className="crisp-body mt-4 max-w-[44ch] text-[var(--color-muted)]">Access to the new plans is by request, and CRISP is in active development. We set up Brand Brain with you, connect what makes sense and look for the first opportunity that supports your goal.</p>
             <CrispButton href="/pricing" variant="secondary" className="mt-6" event="pricing_intent" eventProps={{ location: "home_access" }}>See access &amp; plans</CrispButton>
           </div>
           <div><h3 className="sr-only">Common questions</h3><FaqAccordion items={faq} /></div>

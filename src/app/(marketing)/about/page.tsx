@@ -2,8 +2,6 @@ import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { getPublishedPage } from "@/cms/public-content";
 import { ManagedPage, managedMetadata } from "@/cms/ManagedPage";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
@@ -12,7 +10,7 @@ import { site, cta } from "@/config/site";
 const staticMetadata = createMetadata({
   title: "About CRISP | Intelligence. Orchestrated.",
   description:
-    "CRISP is one intelligence layer for the technology and AI a business already uses. Created by CrisP Digital (ABL International FZE).",
+    "CRISP is one intelligence layer for the technology and AI a business already uses. Meet the company behind it and how we decide what to build.",
   path: "/about",
 });
 
@@ -24,7 +22,7 @@ const words = [
 const PRINCIPLES = [
   { title: "Know the business first", body: "CRISP asks what you sell, who you serve and what you’d never say before it recommends anything. Advice that would suit any business is rarely worth much to yours." },
   { title: "Show the reasoning", body: "You should be able to disagree with a recommendation, which means you need to see what it’s based on. If demand is inferred and not measured, we say so." },
-  { title: "Leave decisions with people", body: "AI is good at preparation. It isn’t accountable for your reputation. Approval belongs to someone with a name, and applies to the exact version they read." },
+  { title: "Leave decisions with people", body: "AI is good at preparation. It isn’t accountable for your reputation. Approval belongs to someone with a name, and to the numbered version they read." },
   { title: "Say what isn’t ready", body: "Our roadmap separates what’s available from what’s being built and what’s planned. We have no customer results to publish yet, so we haven’t published any." },
 ] as const;
 
@@ -38,13 +36,6 @@ export default async function AboutPage() {
   if (document) return <ManagedPage document={document} label="About" />;
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ])}
-      />
-
       <PageHero
         heading="Clarity at every altitude."
         body="Most businesses don’t need more marketing. They need to know which piece of it matters now, and a dependable way to get it done. That’s what we’re building."
@@ -84,6 +75,16 @@ export default async function AboutPage() {
         </div>
       </Section>
 
+      <Section tone="snow" id="insights">
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[.85fr_1.15fr]">
+          <h2 className="crisp-h2 max-w-[14ch]">Who writes Insights.</h2>
+          <div className="crisp-body grid max-w-[62ch] gap-4">
+            <p>Insights articles are published by the CRISP team at CrisP Digital, so they carry the team’s name. We use AI tools to help prepare them, as we’d suggest you do.</p>
+            <p>Facts from elsewhere are linked to their source, with the date we checked them. The rest is our opinion. Examples are illustrative unless an article says otherwise. If you find a mistake, tell us and we’ll correct it.</p>
+            <p><a href={`mailto:${site.contactEmail}`} className="crisp-arrow-link break-all">{site.contactEmail}</a></p>
+          </div>
+        </div>
+      </Section>
       <JourneyLinks page="/about" routes={["demo", "product", "roadmap"]} />
       <FinalCtaBand heading="Talk to the people building it." body="You’ll deal with us directly, and what you tell us shapes what comes next. Tell us about your business." />
     </>

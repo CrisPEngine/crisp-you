@@ -4,12 +4,13 @@ import { createMetadata } from "@/lib/metadata";
 import { faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
+import { OlderAnchors } from "@/components/crisp/OlderAnchors";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion, type FaqItem } from "@/components/crisp/FaqAccordion";
 import { Tabs } from "@/components/crisp/Tabs";
 import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
-import { available } from "@/content/roadmap";
+import { available, capability, type CapabilityId } from "@/content/roadmap";
 import { site } from "@/config/site";
 
 export const metadata = createMetadata({ title: "Access & Plans | CRISP", description: "How to get access to CRISP, what’s included today, how plans are being designed and where existing customers sign in.", path: "/pricing" });
@@ -32,12 +33,7 @@ const starts = [
   },
 ] as const;
 
-const notYet = [
-  ["LinkedIn publishing and Payload CMS drafts", "In final checks"],
-  ["WordPress and other CMS connections", "Planned"],
-  ["CRISP Reviews and CRISP Growth", "Planned"],
-  ["Online sign-up and checkout", "Not open yet"],
-] as const;
+const notYet: readonly CapabilityId[] = ["linkedin", "payload", "cms-publish", "checkout", "wordpress", "reviews", "growth", "byok"];
 
 const plans = [
   { name: "Connect", line: "For teams who want their own AI assistant to know the business.", detail: "Brand Brain, opportunities and approvals, used through an assistant you already pay for." },
@@ -53,11 +49,11 @@ const steps = [
 ] as const;
 
 const faq: readonly FaqItem[] = [
-  { question: "What does it cost?", answer: "We agree the cost with you directly before you commit to anything. We’ll publish plans and prices when they’re settled and you can buy them here." },
+  { question: "What does it cost?", answer: "We agree the cost with you directly before you commit to anything. We’ll publish plans and prices once they’re settled." },
   { question: "How will plans work?", answer: "We’re designing base plans, with optional modules such as CRISP Reviews and CRISP Growth, and an allowance for the AI work CRISP runs itself. The three plans on this page show the direction. They aren’t on sale." },
   { question: "Do we need our own AI subscription?", answer: "Only if you want to use your own assistant with CRISP. That conversation runs on your plan with the assistant’s provider. The work CRISP runs inside your workspace is separate, and we agree what’s included for it with your access." },
   { question: "Which tools do we need?", answer: "None in particular. CRISP works alongside the website and marketing tools you have. Tell us what you use and we’ll say what connects today." },
-  { question: "How much time will we need to give it?", answer: "Most at the start, when you confirm what’s true about the business. After that it’s mainly decisions: which opportunity, which sources and whether the work is ready." },
+  { question: "How much time will we need to give it?", answer: "Most at the start, when you confirm what’s true about the business. After that it’s mainly decisions: which opportunity to pursue, what to correct and whether the work is ready." },
   { question: "I’m already a customer. Does this change anything?", answer: "No. Sign in as usual. If you have a question about your account, email us and we’ll answer it there." },
 ];
 
@@ -66,7 +62,7 @@ export default function PricingPage() {
     <>
       <PageViewTracker event="pricing_view" props={{ page: "/pricing" }} />
       <StructuredData data={faqPageSchema(faq)} />
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Access & plans" }]} heading="Start with one marketing goal." body="Access to CRISP is by request, so we can check that it fits and set it up properly with you. Tell us what you want more of, and we’ll show you where it would start." primaryCta={{ label: "Request access", href: site.requestAccessHref, event: "pricing_intent" }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Access & plans" }]} heading="Start with one marketing goal." body="Access to the new commercial plans is by request. Existing customers can sign in; new plan checkout is not open yet. Tell us what you want more of, and we’ll reply about where CRISP would start." primaryCta={{ label: "Request access", href: site.requestAccessHref, event: "pricing_intent" }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} />
       <Section tone="mineral" compact>
         <p className="flex flex-wrap items-baseline gap-x-6 gap-y-1"><strong className="font-display text-xl font-semibold">Already a customer?</strong> <Link href={site.signInHref} className="inline-flex min-h-11 items-center font-display font-semibold underline underline-offset-4 hover:text-[var(--color-summit)]">Sign in to your workspace</Link></p>
       </Section>
@@ -94,7 +90,7 @@ export default function PricingPage() {
           </div>
           <div className="bg-[var(--color-snow)] p-6 sm:p-9">
             <h3 className="crisp-h3">Not available yet</h3>
-            <ul className="mt-4">{notYet.map(([item, state]) => <li key={item} className="border-t border-[var(--color-line)] py-3"><strong className="font-display font-semibold">{item}</strong><span className="mt-1 block text-[.95rem] text-[var(--color-muted)]">{state}</span></li>)}</ul>
+            <ul className="mt-4">{notYet.map(capability).map(({ id, name, status }) => <li key={id} className="border-t border-[var(--color-line)] py-3"><strong className="font-display font-semibold">{name}</strong><span className="mt-1 block text-[.95rem] text-[var(--color-muted)]">{status}</span></li>)}</ul>
             <Link href="/roadmap" className="crisp-arrow-link mt-3">See the roadmap</Link>
           </div>
         </div>
@@ -107,6 +103,7 @@ export default function PricingPage() {
           <div><h3 className="crisp-h3">Not the right fit today</h3><p className="mt-2 max-w-[50ch] text-[var(--color-muted)]">Teams that need a WordPress connection now, publishing with nobody checking it, or a security certification for procurement.</p></div>
         </div>
       </Section>
+      <OlderAnchors ids={["compare-plans"]} />
       <Section tone="alpine" id="plans">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">Plans we’re designing.</h2>

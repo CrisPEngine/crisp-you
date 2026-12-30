@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "cms": "payload",
     "test:cms": "node --import tsx --test tests/cms/contract.test.ts",
+    "test:content": "node --import tsx --test tests/content.test.ts",
     "test:access": "node --import tsx --test tests/access-request.test.ts",
     "test:ascent": "node --import tsx --test tests/ascent.test.ts",
     "test:cms:postgres": "node --import tsx --test tests/cms/postgres.test.ts",

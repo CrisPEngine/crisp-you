@@ -1,53 +1,38 @@
-# Launch checklist
+# Release steps
 
-Pre-deploy verification for the CRISP Content Engine marketing site.
+The site is live at `crisp.you`. These steps replace it with a new version and can be reversed in minutes.
 
-## Local checks
+## Before
 
-1. Run `npm run lint`
-2. Run `npm run build`
-3. Run `npm run verify:routes`
-4. Optional: start the dev server and run `BASE_URL=http://localhost:3000 npm run verify:routes`
-5. Optional: run `BASE_URL=https://crisp-you.vercel.app npm run check:live-routes`
+1. Checks pass on the exact commit: `npm ci`, `lint`, `typecheck`, `verify:routes`, `test:content`, `test:access`, `test:ascent`, `test:cms`, `build`.
+2. The owner has looked at the preview for that commit, on a phone and a computer, and approved it.
+3. Note the current production deployment. That's the one to go back to.
+4. In the website's Vercel project, Production scope only, set the four `WEBSITE_ACCESS_DELIVERY_*` values described in the [README](README.md). `WEBSITE_ACCESS_DELIVERY_PREVIEW_TEST` must be absent. Leave every CMS setting off.
+5. Check that analytics variables are the ones already in use. Don't create new ones.
 
-## Deploy
+## Release
 
-1. Push to main (or merge the release branch)
-2. Confirm the Vercel deployment matches the latest commit SHA
-3. Confirm the production domain points at the correct Vercel project
+1. Merge the approved pull request. Production deploys from `main`.
+2. Confirm that the deployment's commit is the approved one.
 
-## Post-deploy smoke test
+## Straight after
 
-1. Open `/blog` and confirm **10** articles are listed
-2. Open `/sitemap.xml` and confirm all core, use-case, feature, compare, free planner and blog URLs are present
-3. Open `/llms.txt` and `/llms-full.txt` and confirm URLs use `https://crisp.you`
-4. Spot-check use-case pages: `/use-cases/founders`, `/use-cases/consultants`, `/use-cases/agencies`, `/use-cases/lean-teams`
-5. Spot-check feature pages: `/features/brand-profile`, `/features/content-queue`, `/features/linkedin-content-system`, `/features/ai-image-prompts`
-6. Spot-check comparison pages: `/compare/chatgpt-vs-crisp-content-engine`, `/compare/content-calendar-vs-content-engine`
-7. Open `/free-ai-content-planner`
-8. Open legal pages: `/privacy`, `/cookies`, `/terms`
+1. `BASE_URL=https://crisp.you npm run verify:routes`. It requests every old and new address, the old section links, the sitemap and the llms files.
+2. Open the home page and check that it has no `noindex`, in the page or the `X-Robots-Tag` header, and that `/robots.txt` allows crawling. A preview blocks both.
+3. Send one enquiry from `/contact`, then find it in the enquiries mailbox. The message on the page only means that the sending service accepted it.
+4. Decline analytics and confirm that nothing loads. Accept, and confirm one page view. Decline again and confirm that it stops.
+5. Sign in from the header and land on `https://app.crispdigital.io/sign-in`.
 
-## App legal links
+## Go back
 
-This repo does not control the app footer at app.crispdigital.io. Before launch, update app footer legal links to:
+If the home page, sign-in or the form fails and can't be fixed in a few minutes, use Vercel's Instant Rollback to the deployment noted earlier. Then revert the merge on `main`, so the next deployment doesn't bring the problem back. To stop only the form, set `WEBSITE_ACCESS_DELIVERY_ENABLED=false` and redeploy: the page offers email in its place.
 
-- https://crisp.you/privacy
-- https://crisp.you/cookies
-- https://crisp.you/terms
+## Search, in the weeks after
 
-## If production shows old content
+The addresses haven't changed, so this is a redesign and not a site move. Don't use Change of Address.
 
-- Trigger a fresh Vercel deploy from the latest commit
-- Check domain → project mapping in Vercel (custom domain vs preview URL)
-- Compare production `/blog` article count with preview; stale deploy is the most common cause when code is correct locally
-
-## Source of truth
-
-- Blog posts: `src/content/blog.ts` + `src/content/blog-extra.ts`
-- Landing pages: `src/content/landing-pages/`
-- Route registry: `src/content/routes.ts`
-- Sitemap: `src/app/sitemap.ts` (uses route registry)
-- Legal pages: `src/content/legal-pages.ts`
-- LLMs files: `public/llms.txt`, `public/llms-full.txt`
-
-Legacy files under `src/content/` (for example `compare.ts`, `features-extra.ts`) are not used by current routes. Do not delete without confirming imports.
+1. In Search Console, confirm ownership of `crisp.you` and submit `https://crisp.you/sitemap.xml`.
+2. Inspect the home page, `/product`, `/pricing` and two articles. Request indexing for those only.
+3. Export the pages and queries report for the 28 days before release. Compare it at two, four and eight weeks.
+4. Look at Pages for new 404s, "Crawled, currently not indexed" and duplicate canonicals.
+5. Check one article in the Rich Results Test. Expect some movement while pages are crawled again. Investigate a page only if it's still down after four weeks.

@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { Disclosure } from "@/components/crisp/Disclosure";
@@ -19,14 +17,14 @@ const problems = [
   {
     says: "We get enquiries, but not the ones we want.",
     why: "Your website probably attracts people before they understand what you do, or draws them in with subjects you don’t sell.",
-    does: "CRISP compares your services and goals with what your pages say. It recommends work that helps the right customer take the next step, and sets aside topics that would bring the wrong one.",
+    does: "CRISP compares your services and goals with what your pages say. It recommends work that helps the right customer take the next step, and is designed to set aside topics that would bring the wrong one.",
     first: "A guide that answers the question good customers ask just before they get in touch.",
     link: ["/use-cases/founders", "For founders and owners"],
   },
   {
     says: "Our website describes the business we were three years ago.",
     why: "Updating it is nobody’s job, and it’s hard to see where to begin.",
-    does: "The Idea Engine looks at existing pages as well as new ideas. An improvement is a small, specific piece of work with a reason attached, so it can be finished between other things.",
+    does: "The Idea Engine looks at existing pages as well as new ideas. An improvement is a small, specific piece of work with a reason attached, such as a clearer service page or a better search title and description. It can be finished between other things.",
     first: "One service page, brought up to date with how you work now.",
     link: ["/use-cases/founders", "For founders and owners"],
   },
@@ -63,7 +61,6 @@ const problems = [
 export default function UseCasesPage() {
   return (
     <>
-      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }])} />
       <PageHero
         heading="Start with the problem you recognise."
         body="CRISP is for businesses with real expertise and limited marketing time. These are the situations it’s built for, and what it would do first in each one."
@@ -94,7 +91,7 @@ export default function UseCasesPage() {
           <p className="crisp-body text-[var(--color-muted)]">We’d rather say so here than after a call.</p>
         </div>
         <dl className="crisp-facts crisp-facts-light mt-8">
-          <div><dt>You need social scheduling</dt><dd>CRISP plans and approves posts, and publishes to eligible Facebook and Instagram accounts. It isn’t a full social media suite, so keep yours if you rely on one.</dd></div>
+          <div><dt>You need social scheduling</dt><dd>CRISP plans, schedules and approves its own posts, and publishes to eligible Facebook and Instagram accounts. It isn’t a full social media suite, so keep yours if you rely on one.</dd></div>
           <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong choice for hundreds of pages a week.</dd></div>
           <div><dt>Nobody can review the work</dt><dd>Approval by a person is part of how it works. Someone needs an hour now and then to read and decide.</dd></div>
         </dl>

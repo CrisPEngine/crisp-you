@@ -1,115 +1,108 @@
-import { site, brand, socialLinks } from "@/config/site";
-import type { BlogPost } from "@/content/blog";
+import { brand, parentProfiles, site } from "@/config/site";
+import { articleCard, type BlogPost } from "@/content/blog";
+import { available } from "@/content/roadmap";
 
-export function organizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    legalName: site.legalName,
-    url: site.url,
-    logo: `${site.url}${brand.icon512}`,
-    email: site.contactEmail,
-    slogan: site.tagline,
-    parentOrganization: {
-      "@type": "Organization",
-      name: site.creator,
-    },
-    sameAs: socialLinks.map((link) => link.href),
-  };
-}
+const id = (name: string) => `${site.url}/#${name}`;
+const ref = (name: string) => ({ "@id": id(name) });
 
-export function websiteSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: site.name,
-    url: site.url,
-    description:
-      "Your technology. Your AI. One intelligence layer. CRISP connects the tools and AI assistants a business already uses to what the business knows, then coordinates its marketing from opportunity to verified result.",
-    publisher: {
-      "@type": "Organization",
-      name: site.creator,
-    },
-  };
-}
+/** CRISP is the product. CrisP Digital, trading as ABL International FZE, is the company behind it. */
+const company = {
+  "@type": "Organization",
+  "@id": `${site.creatorUrl}/#organization`,
+  name: site.creator,
+  legalName: site.legalName,
+  url: site.creatorUrl,
+  // The profiles belong to the company, so they’re listed here and never as CRISP’s own.
+  sameAs: parentProfiles.map(({ href }) => href),
+};
 
-export function softwareApplicationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: site.name,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: site.url,
-    description:
-      "The intelligence layer between a business’s existing technology, its AI assistants and its marketing. Holds business knowledge, finds opportunities, plans campaigns, coordinates research and editorial work, and records approvals and delivery.",
-  };
-}
+const organization = {
+  "@type": "Organization",
+  "@id": id("organization"),
+  name: site.name,
+  alternateName: site.legacyName,
+  url: site.url,
+  logo: { "@type": "ImageObject", url: `${site.url}${brand.icon512}`, width: 512, height: 512 },
+  email: site.contactEmail,
+  slogan: site.tagline,
+  parentOrganization: company,
+};
+
+export const organizationSchema = () => ({ "@context": "https://schema.org", ...organization });
+
+export const websiteSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": id("website"),
+  name: site.name,
+  url: site.url,
+  inLanguage: "en-GB",
+  description: "CRISP connects the tools and AI assistants a business already uses to what the business knows, then coordinates the marketing worth doing.",
+  publisher: ref("organization"),
+});
+
+/** No price, rating or review: none exists to publish. */
+export const softwareApplicationSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": id("software"),
+  name: site.name,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: `${site.url}/product`,
+  description: "One intelligence layer between a business’s technology, its AI assistants and its marketing.",
+  featureList: available.map(({ name }) => name),
+  provider: ref("organization"),
+});
 
 export function faqPageSchema(items: readonly { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
+    mainEntity: items.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
   };
 }
 
-export function articleSchema(post: BlogPost) {
+type ArticleFacts = { slug: string; title: string; description?: string; publishedAt?: string; updatedAt?: string; image: string; section?: string; sources?: readonly { title: string; url: string }[] };
+
+/** Static and CMS articles use the same shape, so moving one into the CMS doesn’t change its markup. */
+export function articleSchema({ slug, title, description, publishedAt, updatedAt, image, section, sources }: ArticleFacts) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt ?? post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: site.name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${site.url}${brand.icon512}`,
-      },
-    },
-    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
-    image: `${site.url}${brand.ogImage}`,
+    "@type": "BlogPosting",
+    "@id": `${site.url}/blog/${slug}#article`,
+    headline: title,
+    description,
+    datePublished: publishedAt,
+    dateModified: updatedAt ?? publishedAt,
+    inLanguage: "en-GB",
+    articleSection: section,
+    image: { "@type": "ImageObject", url: `${site.url}${image}`, width: 1200, height: 630 },
+    author: { "@type": "Organization", name: "The CRISP team", url: `${site.url}/about#insights` },
+    publisher: organization,
+    mainEntityOfPage: `${site.url}/blog/${slug}`,
+    isPartOf: { "@id": `${site.url}/blog#blog` },
+    ...(sources?.length ? { citation: sources.map(({ title: name, url }) => ({ "@type": "CreativeWork", name, url })) } : {}),
   };
 }
 
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
+export const postSchema = (post: BlogPost) => articleSchema({ ...post, image: articleCard(post.slug), section: post.category });
+
+/** The last item is the page itself, so it may leave out its path. */
+export function breadcrumbSchema(items: readonly { name: string; path?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${site.url}${item.path === "/" ? "" : item.path}`,
-    })),
+    itemListElement: items.map(({ name, path }, index) => ({ "@type": "ListItem", position: index + 1, name, ...(path ? { item: `${site.url}${path}` } : {}) })),
   };
 }
 
-export function blogSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "CRISP Insights",
-    url: `${site.url}/blog`,
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-    },
-  };
-}
+export const blogSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${site.url}/blog#blog`,
+  name: "CRISP Insights",
+  url: `${site.url}/blog`,
+  inLanguage: "en-GB",
+  publisher: organization,
+});

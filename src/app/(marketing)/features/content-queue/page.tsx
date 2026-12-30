@@ -1,40 +1,38 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { ShotExplorer } from "@/components/crisp/product/ShotExplorer";
+import { statusSentence } from "@/content/roadmap";
 import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Editorial Review and Human Approval | CRISP",
-  description: "How editorial review works in CRISP: checks before a person reads, approval of one exact revision and a clear record of where it went.",
+  description: "How editorial review works in CRISP: checks before a person reads, approval of a numbered revision and a clear record of where it went.",
   path: "/features/content-queue",
 });
 
 const life = [
-  ["Drafted", "Prepared from research your team accepted, and saved as a numbered revision."],
+  ["Drafted", "Prepared from the research behind the piece, and saved as a numbered revision."],
   ["Checked", "Compared with your voice, your rules and the sources attached to each claim."],
   ["Read by a person", "The reviewer sees the draft, the results and anything that was taken out."],
   ["Approved or returned", "Approval covers that revision. A return carries a reason, so the next version answers it."],
-  ["Handed over", "An approved post can go to a connected Facebook Page or Instagram account. Website work is handed over as a draft."],
+  ["Handed over", `An approved post can go to a connected Facebook Page or Instagram account. You move website work across yourself for now. ${statusSentence("payload")}`],
 ] as const;
 
 const faq = [
   { question: "What if two people need to approve?", answer: "Tell us how approval works in your business when you request access. We’ll confirm what CRISP supports for your team before you start." },
   { question: "Can an approval be withdrawn?", answer: "Yes, before the work is delivered. After that, it’s in the other system and you change it there." },
   { question: "What do the checks miss?", answer: "Anything that takes real knowledge of the subject or the customer. A check can see that a claim has a source. It can’t tell you the source is out of date, or that a client would object. That’s what the reviewer is for." },
-  { question: "Do small corrections need approving again?", answer: "Yes. It’s a small nuisance that prevents a much larger one, because nobody has to wonder which version was agreed." },
+  { question: "Do small corrections need approving again?", answer: "If you edit the text in CRISP, yes. The change makes a new revision, and the earlier approval doesn’t carry over to publishing. It’s a small nuisance that prevents a much larger one." },
 ] as const;
 
 export default function ContentQueuePage() {
   return (
     <>
-      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Product", path: "/product" }, { name: "Editorial review", path: "/features/content-queue" }])} />
       <PageHero
         status="Available"
         heading="Spend your review time on judgement."

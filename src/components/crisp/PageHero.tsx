@@ -2,12 +2,15 @@ import Link from "next/link";
 import { CrispButton } from "./Button";
 import { StatusTag, type ClaimStatus } from "./StatusTag";
 import type { AnalyticsEvent } from "@/lib/analytics";
+import { StructuredData } from "@/components/marketing/StructuredData";
+import { breadcrumbSchema } from "@/lib/schema";
 
 type PageHeroProps = {
   status?: ClaimStatus;
   statusLabel?: string;
   heading: string;
   body: string;
+  /** Shown above the heading, and published as breadcrumb markup from the same list. */
   breadcrumbs?: readonly { label: string; href?: string }[];
   primaryCta?: { label: string; href: string; event?: AnalyticsEvent };
   secondaryCta?: { label: string; href: string };
@@ -42,6 +45,7 @@ export function PageHero({
           : "crisp-page-hero border-b border-[#D9DED5] bg-[#F5F4ED] py-[var(--section-compact)] text-[#172522]"
       }
     >
+      {breadcrumbs?.length ? <StructuredData data={breadcrumbSchema(breadcrumbs.map(({ label, href }) => ({ name: label, path: href })))} /> : null}
       {photo && (
         <div aria-hidden="true" className="crisp-hero-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}

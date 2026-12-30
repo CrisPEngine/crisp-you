@@ -1,333 +1,61 @@
-import { blogSlugs } from "./blog";
+import { blogPosts } from "./blog";
 import { compareLandingPages } from "./landing-pages/compare-pages";
 import { featureLandingPages } from "./landing-pages/features-pages";
 import { freePlannerLandingPage } from "./landing-pages/free-planner-page";
 import { useCaseLandingPages } from "./landing-pages/use-cases-pages";
+import type { LandingPageContent } from "./landing-page";
 
-export type RouteType =
-  | "core"
-  | "use-case"
-  | "feature"
-  | "compare"
-  | "utility"
-  | "blog"
-  | "legal"
-  | "seo-static";
+/**
+ * Every public page that may be indexed. The sitemap, the llms files and the route checks read from here.
+ * `modified` is the day the main content last changed in a way a reader would notice. Update it by hand
+ * when that happens, never on every release: search engines ignore dates that turn out to be wrong.
+ */
+export type RouteType = "core" | "use-case" | "feature" | "compare" | "guide" | "blog" | "legal";
+export type PublicRoute = { path: string; label: string; type: RouteType; summary: string; modified: string };
 
-export type PublicRoute = {
-  path: string;
-  label: string;
-  type: RouteType;
-  includeInSitemap: boolean;
-  includeInLlms: boolean;
-  changeFrequency?: "weekly" | "monthly";
-  priority?: number;
-};
+const launch = "2026-12-30";
+const core = (path: string, label: string, summary: string, modified = launch): PublicRoute => ({ path, label, type: "core", summary, modified });
+const landing = (type: RouteType) => (page: LandingPageContent): PublicRoute => ({ path: page.path, label: page.crumb, type, summary: page.description, modified: launch });
 
-function defineRoute(route: PublicRoute): PublicRoute {
-  return route;
-}
-
-/** Core marketing pages (static app routes). */
-export const publicRoutes: PublicRoute[] = [
-  defineRoute({
-    path: "",
-    label: "Home",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 1,
-  }),
-  defineRoute({
-    path: "/product",
-    label: "Product",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }),
-  defineRoute({
-    path: "/demo",
-    label: "Demo",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }),
-  defineRoute({
-    path: "/integrations",
-    label: "Integrations",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }),
-  defineRoute({
-    path: "/trust",
-    label: "Trust",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }),
-  defineRoute({
-    path: "/about",
-    label: "About",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-  defineRoute({
-    path: "/pricing",
-    label: "Access & plans",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.9,
-  }),
-  defineRoute({
-    path: "/roadmap",
-    label: "Roadmap",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }),
-  defineRoute({
-    path: "/how-it-works",
-    label: "How it works",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-  defineRoute({
-    path: "/use-cases",
-    label: "Use cases",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-  defineRoute({
-    path: "/blog",
-    label: "Blog",
-    type: "blog",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }),
-  defineRoute({
-    path: "/contact",
-    label: "Contact",
-    type: "core",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
+export const coreRoutes: readonly PublicRoute[] = [
+  core("", "Home", "What CRISP is, who it’s for and how one opportunity becomes finished work."),
+  core("/product", "Product", "Each part of CRISP: what it works from, an example and where it stops."),
+  core("/demo", "Demo", "One opportunity followed from start to finish, using a fictional business."),
+  core("/how-it-works", "How it works", "What CRISP prepares, what your team decides and where work stops for a person."),
+  core("/integrations", "Integrations", "What connects today, what doesn’t yet and how AI is paid for."),
+  core("/roadmap", "Roadmap", "The current status of every capability, with the date it was last checked."),
+  core("/pricing", "Access & plans", "How to get access, what’s included today and which plans are being designed."),
+  core("/trust", "Trust", "Human approval, AI permissions, business data and what CRISP doesn’t claim."),
+  core("/about", "About CRISP", "Why CRISP exists, who makes it and how Insights articles are written."),
+  core("/contact", "Request access", "Ask for access, or ask whether CRISP fits your business."),
 ];
 
-/** Static feature pages (not driven by landing-pages/[slug]). */
-export const staticFeatureRoutes: PublicRoute[] = [
-  defineRoute({
-    path: "/features/brand-profile",
-    label: "Brand profile",
-    type: "feature",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-  defineRoute({
-    path: "/features/content-queue",
-    label: "Content queue",
-    type: "feature",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
+export const useCaseRoutes: readonly PublicRoute[] = [
+  { path: "/use-cases", label: "Solutions", type: "use-case", summary: "Six marketing problems CRISP is built for, and when something else would serve you better.", modified: launch },
+  ...useCaseLandingPages.map(landing("use-case")),
 ];
 
-/** Dynamic feature landing pages from landing-pages/features-pages.ts */
-export const dynamicFeatureRoutes: PublicRoute[] = featureLandingPages.map((page) =>
-  defineRoute({
-    path: page.path,
-    label: page.headline,
-    type: "feature",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-);
-
-export const featureRoutes: PublicRoute[] = [...staticFeatureRoutes, ...dynamicFeatureRoutes];
-
-/** Use case landing pages from landing-pages/use-cases-pages.ts */
-export const useCaseRoutes: PublicRoute[] = useCaseLandingPages.map((page) =>
-  defineRoute({
-    path: page.path,
-    label: page.headline,
-    type: "use-case",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-);
-
-/** Comparison landing pages from landing-pages/compare-pages.ts */
-export const compareRoutes: PublicRoute[] = compareLandingPages.map((page) =>
-  defineRoute({
-    path: page.path,
-    label: page.headline,
-    type: "compare",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
-);
-
-/** Free acquisition page from landing-pages/free-planner-page.ts */
-export const utilityRoutes: PublicRoute[] = [
-  defineRoute({
-    path: freePlannerLandingPage.path,
-    label: freePlannerLandingPage.headline,
-    type: "utility",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }),
+export const featureRoutes: readonly PublicRoute[] = [
+  { path: "/features/brand-profile", label: "Brand Brain", type: "feature", summary: "The shared record of what you sell, who you serve, how you sound and what you won’t say.", modified: launch },
+  { path: "/features/content-queue", label: "Editorial review", type: "feature", summary: "Checks before a person reads, then a decision on a numbered revision.", modified: launch },
+  ...featureLandingPages.map(landing("feature")),
 ];
 
-export const legalRoutes: PublicRoute[] = [
-  defineRoute({
-    path: "/privacy",
-    label: "Privacy Policy",
-    type: "legal",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }),
-  defineRoute({
-    path: "/cookies",
-    label: "Cookies Policy",
-    type: "legal",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }),
-  defineRoute({
-    path: "/terms",
-    label: "Terms of Service",
-    type: "legal",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }),
+export const compareRoutes: readonly PublicRoute[] = compareLandingPages.map(landing("compare"));
+export const guideRoutes: readonly PublicRoute[] = [landing("guide")(freePlannerLandingPage)];
+
+export const blogRoutes: readonly PublicRoute[] = [
+  { path: "/blog", label: "Insights", type: "blog", summary: "Practical guides for businesses that do their own marketing.", modified: launch },
+  ...blogPosts.map((post): PublicRoute => ({ path: `/blog/${post.slug}`, label: post.title, type: "blog", summary: post.description, modified: post.updatedAt ?? post.publishedAt })),
 ];
 
-/** Blog article routes derived from blogPosts via blogSlugs in blog.ts */
-export const blogArticleRoutes: PublicRoute[] = blogSlugs.map((slug) =>
-  defineRoute({
-    path: `/blog/${slug}`,
-    label: slug,
-    type: "blog",
-    includeInSitemap: true,
-    includeInLlms: true,
-    changeFrequency: "weekly",
-    priority: 0.75,
-  }),
-);
-
-export const blogRoutes: PublicRoute[] = [
-  ...publicRoutes.filter((route) => route.path === "/blog"),
-  ...blogArticleRoutes,
+export const legalRoutes: readonly PublicRoute[] = [
+  { path: "/privacy", label: "Privacy Policy", type: "legal", summary: "How personal data is collected, used and protected.", modified: "2026-12-29" },
+  { path: "/cookies", label: "Cookies Policy", type: "legal", summary: "Essential storage and optional analytics.", modified: "2026-05-29" },
+  { path: "/terms", label: "Terms of Service", type: "legal", summary: "The terms that govern use of the website and application.", modified: "2026-05-29" },
 ];
 
-/** SEO static files served from /public (not Next.js pages). */
-export const seoStaticRoutes: PublicRoute[] = [
-  defineRoute({
-    path: "/sitemap.xml",
-    label: "Sitemap",
-    type: "seo-static",
-    includeInSitemap: false,
-    includeInLlms: false,
-  }),
-  defineRoute({
-    path: "/robots.txt",
-    label: "Robots",
-    type: "seo-static",
-    includeInSitemap: false,
-    includeInLlms: false,
-  }),
-  defineRoute({
-    path: "/llms.txt",
-    label: "LLMs summary",
-    type: "seo-static",
-    includeInSitemap: false,
-    includeInLlms: false,
-  }),
-  defineRoute({
-    path: "/llms-full.txt",
-    label: "LLMs extended",
-    type: "seo-static",
-    includeInSitemap: false,
-    includeInLlms: false,
-  }),
+/** One entry per address. A path listed twice is a mistake, and `npm run verify:routes` reports it. */
+export const publicRoutes: readonly PublicRoute[] = [
+  ...coreRoutes, ...useCaseRoutes, ...featureRoutes, ...compareRoutes, ...guideRoutes, ...blogRoutes, ...legalRoutes,
 ];
-
-const allRegisteredRoutes: PublicRoute[] = [
-  ...publicRoutes,
-  ...useCaseRoutes,
-  ...featureRoutes,
-  ...compareRoutes,
-  ...utilityRoutes,
-  ...legalRoutes,
-  ...blogArticleRoutes,
-];
-
-export function buildSitemapPaths(): string[] {
-  const paths = allRegisteredRoutes.filter((route) => route.includeInSitemap).map((route) => route.path);
-  return [...new Set(paths)];
-}
-
-/** Precomputed sitemap paths for consumers that need a static array. */
-export const sitemapPaths = buildSitemapPaths();
-
-export function buildLlmsPagePaths(): string[] {
-  const paths = allRegisteredRoutes.filter((route) => route.includeInLlms).map((route) => route.path);
-  return [...new Set(paths)];
-}
-
-export function getRouteMeta(path: string): Pick<PublicRoute, "changeFrequency" | "priority"> {
-  const route = allRegisteredRoutes.find((entry) => entry.path === path);
-  return {
-    changeFrequency: route?.changeFrequency ?? "monthly",
-    priority: route?.priority ?? 0.7,
-  };
-}
-
-/** All internal marketing paths (excludes app URLs and SEO static files). */
-export function getAllMarketingPaths(): string[] {
-  return buildSitemapPaths();
-}

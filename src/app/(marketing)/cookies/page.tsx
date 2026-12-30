@@ -1,7 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
 import { cookiesPolicyPage } from "@/content/legal-pages";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { CookiePreferencesTrigger } from "@/components/crisp/ConsentProvider";
@@ -16,12 +14,6 @@ export const metadata = createMetadata({
 export default function CookiesPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Cookies Policy", path: "/cookies" },
-        ])}
-      />
       <PageHero
         heading={cookiesPolicyPage.title}
         body={`Optional analytics on crisp.you stay off until you agree to them. ${cookiesPolicyPage.updated}.`}

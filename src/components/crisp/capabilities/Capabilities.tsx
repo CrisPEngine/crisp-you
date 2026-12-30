@@ -40,7 +40,7 @@ function TwoIdeas() {
 
 /** Every handover, and who holds the work at each one. */
 function WhoHasIt() {
-  const rows = [["Research gathered", "CRISP", "Done"], ["Sources accepted", "Your team", "Done"], ["Article and search details drafted", "CRISP", "Done"], ["Approve revision 2", "Your team", "Your turn"], ["Send the draft to the CMS", "CRISP", "After approval"]];
+  const rows = [["Research gathered", "CRISP", "Done"], ["Sources reviewed", "Your team", "Done"], ["Article and search details drafted", "CRISP", "Done"], ["Approve revision 2", "Your team", "Your turn"], ["Send the draft to the CMS", "CRISP", "After approval"]];
   return (
     <div className={styles.sheet}>
       <p className={styles.caption}>Kitchen budget guide <span>Illustrative</span></p>
@@ -53,7 +53,7 @@ const items = [
   {
     id: "brand", name: "Brand intelligence", image: img("approach"), position: "78% 40%", Visual: OneRule,
     question: "Does it know our business?",
-    text: "Brand Brain holds what you sell, who you serve, how you sound and what you’ll never say. It isn’t a document people forget to open. Each recommendation, draft and check reads from it, so changing a fact in one place changes the work that follows.",
+    text: "Brand Brain holds what you sell, who you serve, how you sound and what you’ll never say. It isn’t a document people forget to open. Each recommendation, draft and check reads from it, so when a fact changes, new work starts from the corrected version.",
     link: ["/features/brand-profile", "Explore Brand Brain"],
   },
   {
@@ -65,7 +65,7 @@ const items = [
   {
     id: "orchestration", name: "Orchestration", image: img("traverse"), position: "34% 40%", Visual: WhoHasIt,
     question: "Who keeps it moving?",
-    text: "One article involves research, drafting, search details, checks, approval and delivery. CRISP runs that sequence, passes the work on and stops whenever it needs a person. You can see whose turn it is without asking around.",
+    text: "One article involves research, drafting, search details, checks, approval and delivery. CRISP runs that sequence, passes the work on and waits where your workflow needs a person. You can see whose turn it is without asking around.",
     link: ["/how-it-works", "See who does what"],
   },
 ] as const;

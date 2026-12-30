@@ -1,0 +1,69 @@
+import { site } from "@/config/site";
+import { available, building, modules, planned, roadmapReviewed, statusSentence, type RoadmapItem } from "./roadmap";
+import { blogRoutes, compareRoutes, coreRoutes, featureRoutes, guideRoutes, legalRoutes, useCaseRoutes, type PublicRoute } from "./routes";
+
+/**
+ * /llms.txt and /llms-full.txt, in the format described at llmstxt.org. Both are written from the
+ * route and capability registries, so they can’t disagree with the site. Google Search doesn’t use
+ * these files. They’re for assistants that choose to read them.
+ */
+const intro = `# ${site.name}
+
+> ${site.proposition} CRISP connects the technology and AI assistants a business already uses to what that business knows, finds the marketing worth doing, coordinates the work and records what happened. People make the decisions.
+
+CRISP doesn’t replace a CMS, marketing tools or an AI assistant, and it isn’t only an article generator. It’s made for established small and medium-sized businesses and lean marketing teams, then consultants and agencies. It was previously called ${site.legacyName}. CRISP is created and developed by ${site.creator}, trading as ${site.legalName}, Dubai, United Arab Emirates.
+
+Access to the new commercial plans is by request. Existing customers can sign in. ${statusSentence("checkout")} There are no published prices.`;
+
+const links = (heading: string, routes: readonly PublicRoute[]) =>
+  `## ${heading}\n\n${routes.map(({ path, label, summary }) => `- [${label}](${site.url}${path || "/"}): ${summary}`).join("\n")}`;
+
+const pages = [
+  links("Product", [...coreRoutes, ...featureRoutes]),
+  links("Solutions", useCaseRoutes),
+  links("Comparisons and guides", [...compareRoutes, ...guideRoutes]),
+  links("Insights", blogRoutes),
+  links("Legal", legalRoutes),
+];
+
+const names = (items: readonly { name: string; status: string }[]) => items.map(({ name, status }) => `${name} (${status.toLowerCase()})`).join("; ");
+
+export function llmsText() {
+  return [
+    intro,
+    `Status, last checked ${roadmapReviewed}. Available: ${available.map(({ name }) => name).join("; ")}. Not available yet: ${names([...building, ...modules, ...planned])}. The [roadmap](${site.url}/roadmap) is the current record.`,
+    ...pages,
+  ].join("\n\n") + "\n";
+}
+
+const describe = (items: readonly RoadmapItem[]) => items.map(({ name, status, outcome, detail }) => `- **${name}** (${status}): ${outcome} ${detail}`).join("\n");
+
+export function llmsFullText() {
+  return [
+    intro,
+    "This is a longer summary of the product. It isn’t a copy of the website. The full articles and pages are at the links below.",
+    `## How CRISP works
+
+1. Understand: Brand Brain holds what the business sells, who it serves, its goals, its voice and its limits.
+2. Identify: CRISP recommends new work and improvements to existing pages, with evidence and a confidence level.
+3. Decide: a person chooses what to pursue.
+4. Execute: CRISP plans related work, gathers research, prepares drafts and runs checks. The decisions that need a person depend on the workflow. Publishing always needs its own permission.
+5. Verify: CRISP records what each connected system confirms. A confirmation of delivery isn’t evidence of traffic, enquiries or sales.`,
+    `## What’s available\n\nLast checked ${roadmapReviewed}.\n\n${describe(available)}`,
+    `## In verification or development\n\n${describe(building)}`,
+    `## Planned, not available\n\n${modules.map(({ name, outcome, limit }) => `- **${name}** (Planned): ${outcome} ${limit}`).join("\n")}\n${describe(planned)}`,
+    `## AI assistants and who pays
+
+- A supported assistant, such as Claude or ChatGPT, can connect to a CRISP workspace through a permission-scoped MCP connection that the customer authorises. Whether it can connect depends on the assistant’s provider, product and plan.
+- Connecting an assistant doesn’t give it permission to approve or publish.
+- Conversations in the customer’s assistant use the customer’s own plan. They don’t pay for work that CRISP runs itself, which has a separate, agreed allowance.
+- ${statusSentence("byok")}`,
+    `## Limits worth knowing
+
+- Checks and sources reduce mistakes. They don’t guarantee accuracy, and a person who knows the subject still needs to read the work.
+- The Inbox answers from workspace records. It’s read-only and isn’t a general AI chat.
+- ${statusSentence("payload", "cms-publish", "linkedin")}
+- Northline Interiors, used in examples across the site, is a fictional business. Nothing on the site describes a customer’s results.`,
+    ...pages,
+  ].join("\n\n") + "\n";
+}

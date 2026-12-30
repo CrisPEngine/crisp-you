@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 import { SectionViewEvent } from "./SectionViewEvent";
 import { StatusTag } from "./StatusTag";
 import { Tabs } from "./Tabs";
-import type { Stage } from "@/content/roadmap";
+import { stage, statusSentence, type Stage } from "@/content/roadmap";
 import styles from "./IntelligenceLayer.module.css";
 
 type Node = readonly [id: string, name: string, detail: string];
@@ -26,22 +26,22 @@ const layer: readonly Node[] = [
 const outcomes: readonly Node[] = [
   ["content", "Content and campaigns", "Planned around one goal"],
   ["tools", "Action in your marketing tools", "Sent where you’ve authorised"],
-  ["results", "Verified results", "What was approved, sent and confirmed"],
+  ["results", "A record you can check", "What was approved, sent and confirmed"],
 ];
 
 /** Three real ways in. Each lights the parts it uses. */
 const routes: readonly { id: string; label: string; status: Stage; uses: readonly string[]; text: string }[] = [
   {
-    id: "ask", label: "Ask from your AI", status: "Available", uses: ["ai", "brain", "opportunity", "results"],
+    id: "ask", label: "Ask from your AI", status: stage("mcp"), uses: ["ai", "brain", "opportunity", "results"],
     text: "You ask your assistant what to work on next. Through a connection you authorised, it reads Brand Brain and your current opportunities, so the answer is about your business. It sees only what you’ve allowed.",
   },
   {
-    id: "plan", label: "Act on an opportunity", status: "Available", uses: ["site", "brain", "opportunity", "orchestration", "content"],
+    id: "plan", label: "Act on an opportunity", status: stage("campaigns"), uses: ["site", "brain", "opportunity", "orchestration", "content"],
     text: "CRISP notices that customers need something your website doesn’t explain. You decide it matters. CRISP plans the work around that goal, gathers research and prepares each piece for approval.",
   },
   {
-    id: "publish", label: "Publish and check", status: "Available", uses: ["social", "orchestration", "tools", "results"],
-    text: "Someone approves one exact version. CRISP publishes it to an eligible Facebook Page or Instagram account you’ve connected, then records what happened. LinkedIn and CMS drafts are in final checks.",
+    id: "publish", label: "Publish and check", status: stage("meta"), uses: ["social", "orchestration", "tools", "results"],
+    text: `Someone approves a numbered version. CRISP publishes it to an eligible Facebook Page or Instagram account you’ve connected, then records what happened. ${statusSentence("linkedin", "payload")}`,
   },
 ];
 
@@ -77,7 +77,7 @@ export function IntelligenceLayer({ page = "/" }: { page?: string }) {
             <h3>What you get</h3>
             {list(outcomes)}
           </div>
-          <p className={styles.gate}><strong>People make the decisions.</strong> <span>Your team chooses what to pursue, approves the exact version and authorises every connection.</span></p>
+          <p className={styles.gate}><strong>People make the decisions.</strong> <span>Your team chooses what to pursue, approves what gets published and authorises every connection.</span></p>
         </div>
         <p className={styles.links}>
           {page !== "/integrations" && <Link href="/integrations" className="crisp-arrow-link">See what connects today</Link>}

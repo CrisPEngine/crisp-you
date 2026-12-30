@@ -10,6 +10,7 @@ export const site = {
   proposition: "Your technology. Your AI. One intelligence layer.",
   legalName: "ABL International FZE",
   creator: "CrisP Digital",
+  creatorUrl: "https://www.crispdigital.io",
   contactEmail: "enquiries@crispdigital.io",
   privacyEmail: "privacy@abl.international",
   legalEmail: "legal@abl.international",
@@ -42,29 +43,24 @@ export const brand = {
   icon512: "/brand/icons/crisp-512.png",
   ridgeline1536: "/brand/imagery/crisp-mineral-ridgeline-1536.webp",
   ridgeline768: "/brand/imagery/crisp-mineral-ridgeline-768.webp",
-  ogImage: "/brand/crisp-social-2.jpg",
+  ogImage: "/brand/crisp-social-3.jpg",
   // Legacy aliases retained for backward compatibility
   logo: "/brand/logos/crisp-horizontal-alpine.svg",
   wordmark: "/brand/logos/crisp-wordmark-alpine.svg",
 } as const;
 
-export const socialLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/crispdigital/",
-  },
-  {
-    label: "X",
-    href: "https://x.com/crisp_digi",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/crisp_digital/",
-  },
-  {
-    label: "CrisP Digital Insights",
-    href: "https://www.crispdigital.io/insights",
-  },
+/**
+ * Public profiles of the company behind CRISP. CRISP has none of its own yet.
+ * Checked 30 Dec 2026. X (@crisp_digi) is a personal founder account, and Instagram (@crisp_digital)
+ * hasn’t been confirmed as a company profile, so neither is listed.
+ */
+export const parentProfiles = [
+  { label: "CrisP Digital on LinkedIn", href: "https://www.linkedin.com/company/crispdigital/" },
+] as const;
+
+export const footerLinks = [
+  ...parentProfiles,
+  { label: "CrisP Digital Insights", href: "https://www.crispdigital.io/insights" },
 ] as const;
 
 export const navLinks = [

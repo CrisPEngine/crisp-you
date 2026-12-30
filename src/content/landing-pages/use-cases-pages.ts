@@ -37,8 +37,8 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         body: "How long each part takes depends on your business. The split between you and CRISP doesn’t change.",
         steps: [
           { title: "Pick one", body: "See a recommendation with its reasons. Say yes, no or not now." },
-          { title: "Correct the details", body: "Accept the sources you trust and add what only you know." },
-          { title: "Approve or send back", body: "Read the finished draft with the checks already done. Nothing moves until you say so." },
+          { title: "Correct the details", body: "Question any source you don’t trust and add what only you know." },
+          { title: "Approve or send back", body: "Read the finished draft with the checks already done. Nothing is published to a connected account without an approval." },
         ],
       },
     ],
@@ -69,8 +69,9 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
           headers: ["Today", "With CRISP"],
           rows: [
             ["Everyone’s request is urgent", "Each opportunity shows its evidence and confidence, so you can explain why one comes first"],
-            ["Research starts from an empty tab", "Sources are gathered for you to accept or reject before drafting"],
+            ["Research starts from an empty tab", "Sources are gathered around the questions the piece has to answer, for you to review"],
             ["“Which version is this?”", "Work is reviewed as numbered revisions, and approval belongs to one of them"],
+            ["Existing pages never reach the top of the list", "Improvements to pages you have are recommended beside new ideas, with the search title and description included"],
             ["Chasing people for a status", "Ask the Inbox what’s waiting, what’s held up and what happened next"],
           ],
         },
@@ -89,7 +90,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         type: "cards",
         heading: "What stays yours.",
         cards: [
-          { title: "Your calendar", body: "Keep planning dates wherever you plan them now." },
+          { title: "Your calendar", body: "CRISP schedules its own work. Keep the calendar that holds everything else." },
           { title: "Your channels", body: "Connect an eligible Facebook Page or Instagram account and approved posts can go straight there. Use your existing tools for the rest." },
           { title: "Your judgement", body: "CRISP recommends. The team decides, and can always set a recommendation aside." },
         ],
@@ -111,26 +112,26 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "Consultants",
     seoTitle: "CRISP for Consultants and Advisers",
-    description: "For consultants and advisers whose reputation rests on what they publish: your rules on every draft, sources attached and approval by a named person.",
+    description: "For consultants and advisers whose reputation rests on what they publish: your rules behind every draft, sources you can inspect and approval by a named person.",
     headline: "Publish what you know without risking what you’ve built",
-    heroCopy: "Clients hire you because you’re careful. CRISP helps turn your expertise into useful articles, and keeps your sources, your rules and your sign-off attached to every one.",
+    heroCopy: "Clients hire you because you’re careful. CRISP helps turn your expertise into useful articles, and keeps your sources, your rules and your sign-off together.",
     sections: [
       {
         type: "cards",
         heading: "Careful by design.",
         cards: [
-          { title: "Your rules come first", body: "No valuations. No promises about outcomes. No client names. Tell Brand Brain once and it applies to each draft." },
-          { title: "Claims need a source", body: "Sources stay with the draft, so a reviewer can see where a statement came from. Unsupported ones are flagged." },
-          { title: "One revision, one approval", body: "If a colleague edits an approved article, it needs approving again. Nobody signs off something they haven’t read." },
+          { title: "Your rules come first", body: "No valuations. No promises about outcomes. No client names. Tell Brand Brain once and each new draft starts from it." },
+          { title: "Claims need a source", body: "Sources stay with the draft, so a reviewer can see where a statement came from. The checks are designed to flag unsupported ones, and they can miss some." },
+          { title: "Approval has a version number", body: "If a colleague edits an approved article in CRISP, the new revision needs its own decision. You can see which version was agreed, and by whom." },
         ],
       },
       {
         type: "example",
-        heading: "Expertise, with the risk taken out.",
+        heading: "Expertise, with review and evidence built in.",
         business: "An accountancy practice that advises owner-managed firms",
         idea: "What a buyer will ask to see before they make an offer",
         because: ["Partners answer this question in most first meetings", "It reaches owners a few years before a sale, when advice is still useful", "It leads to the review the practice wants to sell"],
-        prepares: ["Research with a source beside each factual statement", "An article that follows the “no valuations” rule", "A flagged list of anything that needs a partner’s view"],
+        prepares: ["Research with a source beside each factual statement", "An article drafted to the “no valuations” rule", "A list of anything flagged for a partner’s view"],
         decision: "A named partner reads the exact version, adds their own judgement and approves it.",
       },
       {
@@ -145,7 +146,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     ],
     faq: [
       { question: "Will it sound like me?", answer: "It works from the voice, examples and rules you provide, which gives it far more to go on than a one-line prompt. You’ll still want to edit, and the more specific your input, the less you’ll change." },
-      { question: "Does CRISP check regulated content for compliance?", answer: "No. It checks a draft against your rules and flags unsupported claims. Your own compliance review still applies." },
+      { question: "Does CRISP check regulated content for compliance?", answer: "No. It checks a draft against your rules and is designed to flag unsupported claims. Your own compliance review still applies." },
       { question: "Can it help with longer articles?", answer: "Yes, including the research behind them. Tell us which topics matter to your practice when you request access." },
     ],
     relatedLinks: [
@@ -159,7 +160,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "Agencies",
     seoTitle: "CRISP for Agencies",
-    description: "For agencies: keep one client’s voice, facts and approvals intact, from the first recommendation to approved work.",
+    description: "For agencies: start with one client and see whether its voice, facts and approvals hold up, from the first recommendation to approved work.",
     headline: "Start with your most particular client",
     heroCopy: "Every client has their own language, limits and approvers. Bring one to CRISP and see how well their brief survives planning, drafting and review.",
     sections: [
@@ -193,7 +194,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can we run several client brands?", answer: "Not as a standard offer yet. We suggest starting with one. An Agency plan is forthcoming, so tell us how you separate clients and reviewers." },
+      { question: "Can we run several client brands?", answer: "Not as a standard offer yet. We suggest starting with one. An Agency plan is being designed and isn’t on sale. Tell us how you separate clients and reviewers, because it will shape what we build." },
       { question: "Is there agency pricing?", answer: "Not yet. We agree the scope, cost and terms with you before any commitment." },
     ],
     finalCtaHeading: "Bring us one client brief.",

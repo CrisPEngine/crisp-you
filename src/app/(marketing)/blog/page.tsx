@@ -4,7 +4,7 @@ import { categories } from "@/cms/taxonomy";
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { blogPosts } from "@/content/blog";
-import { blogSchema, breadcrumbSchema } from "@/lib/schema";
+import { blogSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
@@ -23,18 +23,11 @@ export default async function BlogPage() {
     slug: article.slug, title: article.title, excerpt: article.dek, publishedAt: article.publishedAt,
     category: categories.find(({ id }) => id === article.category)?.name ?? "Editorial",
   }] : []);
-  const posts = [...published, ...blogPosts];
+  // A static article wins if the CMS holds the same address, so nothing is listed twice.
+  const posts = [...published.filter(({ slug }) => !blogPosts.some((post) => post.slug === slug)), ...blogPosts];
   return (
     <>
-      <StructuredData
-        data={[
-          blogSchema(),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Insights", path: "/blog" },
-          ]),
-        ]}
-      />
+      <StructuredData data={blogSchema()} />
 
       <PageHero
         heading="Better marketing decisions, one at a time."

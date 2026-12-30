@@ -162,9 +162,6 @@
 }
 
 /* Keep Unicode mathematical X glyph legible */
-.platform-x-text {
-  font-variant-ligatures: none;
-}
 
 /* Editorial hierarchy shared by the marketing routes. */
 .crisp-arrow-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .65rem; font-weight: 700; }
@@ -481,7 +478,7 @@
 .crisp-systems p { grid-column: 1 / -1; max-width: 54ch; }
 .crisp-systems p + p { color: var(--color-muted); }
 .crisp-systems [data-planned] h3 { color: var(--color-muted); }
-@media (min-width: 900px) { .crisp-systems li { grid-template-columns: 1.1fr 6rem 1.25fr 1.25fr; } .crisp-systems p { grid-column: auto; } }
+@media (min-width: 900px) { .crisp-systems li { grid-template-columns: 1.1fr 8.5rem 1.25fr 1.25fr; } .crisp-systems p { grid-column: auto; } }
 .crisp-sequence-dark > li { border-color: var(--color-summit); }
 .crisp-sequence-dark > li::before { color: var(--color-summit); }
 @media (min-width: 900px) and (max-width: 1099px) { .crisp-sequence-dark { gap: 0 1.4rem; } }
@@ -609,6 +606,14 @@
 .crisp-article-idea dl > div { padding-block: .8rem; border-top: 1px solid var(--color-dark-line); }
 .crisp-article-idea dt { font: 600 1.05rem/1.4 var(--font-display); }
 .crisp-article-idea dd { color: var(--color-glacier); font-size: 1rem; }
+
+.crisp-anchor { position: absolute; scroll-margin-top: calc(var(--site-header-size) + 1.5rem); }
+.crisp-cite { display: inline-block; min-width: 1.5rem; padding: 0 .4rem; background: var(--color-glacier); color: var(--color-mineral); font: 600 .85rem/1.5rem var(--font-display); text-align: center; vertical-align: .12em; }
+.crisp-cite:hover { background: var(--color-summit); }
+.crisp-sources { margin-top: .9rem; list-style: none; }
+.crisp-sources li { padding-block: .8rem; border-top: 1px solid var(--color-line); scroll-margin-top: calc(var(--site-header-size) + 1.5rem); }
+.crisp-sources a { font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
+.crisp-sources span { display: block; color: var(--color-muted); font-size: .97rem; }
 
 /* Legal pages */
 .crisp-legal { max-width: 46rem; line-height: 1.7; }

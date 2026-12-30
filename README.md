@@ -11,12 +11,32 @@ npm run dev
 npm run lint
 npm run typecheck
 npm run verify:routes
+npm run test:content
 npm run test:cms
 npm run build
 ```
 
-Open [localhost:3000](http://localhost:3000). The [creative recovery handover](docs/website/review/recovery/RELEASE-CANDIDATE.md) links to the browser captures, URL inventory and release checks. The [Payload handover](docs/website/review/recovery/PAYLOAD.md) describes isolated setup, versioned migrations, editor preview and the held integration boundaries. Environment variable names are in [.env.example](.env.example).
+Open [localhost:3000](http://localhost:3000). Environment variable names are in [.env.example](.env.example).
 
+| Check | What it covers |
+| --- | --- |
+| `npm run verify:routes` | Every address, section link and file from the previous website, the sitemap and both llms files. Add `BASE_URL=http://localhost:3000` to request them from a running production build |
+| `npm run test:content` | Statuses come from one place, unsupported claims stay out, and articles have sources |
+| `npm run test:access`, `test:ascent`, `test:cms` | The request form, the scroll story and the CMS rules |
+| `npm run cms:rehearse` | Migrations and CMS tests against a temporary database |
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| What CRISP can and can't do yet | `src/content/roadmap.ts`. Every page, `/llms.txt` and the structured data read from it. Change a status only with evidence, and update the date |
+| Addresses, summaries and modification dates | `src/content/routes.ts` |
+| Articles | `src/content/blog.ts` and `src/content/blog-extra.ts` |
+| Solution, comparison and feature pages | `src/content/landing-pages/` |
+| Legal pages | `src/content/legal-pages.ts`, only with approved wording |
+| Old section links | `src/content/legacy-anchors.ts`. The frozen record is `scripts/live-inventory.mjs` |
+
+More: [release steps](LAUNCH_CHECKLIST.md), [CMS runbook](docs/PAYLOAD.md) and [content API](docs/CONTENT-API.md).
 
 ## Website enquiries: launch and recovery
 

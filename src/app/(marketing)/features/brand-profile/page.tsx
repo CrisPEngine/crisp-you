@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion } from "@/components/crisp/FaqAccordion";
@@ -12,7 +10,7 @@ import { site, cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Brand Brain: Your Business Context | CRISP",
-  description: "Brand Brain holds what you sell, who you serve, how you sound and what you won’t say, so every CRISP recommendation and draft starts from the facts.",
+  description: "Brand Brain holds what you sell, who you serve, how you sound and what you won’t say, so CRISP’s recommendations and drafts start from the facts.",
   path: "/features/brand-profile",
 });
 
@@ -27,7 +25,7 @@ const holds = [
 const uses = [
   ["Choosing", "The Idea Engine uses your services and goal to judge whether an idea is worth pursuing."],
   ["Preparing", "Research and drafting use your customers, your voice and the facts you’ve confirmed."],
-  ["Checking", "Editorial review compares a draft with your rules before anyone is asked to approve it."],
+  ["Checking", "Editorial review compares a draft with your rules, so the reviewer starts with the likely problems already marked."],
 ] as const;
 
 const faq = [
@@ -40,7 +38,6 @@ const faq = [
 export default function BrandProfilePage() {
   return (
     <>
-      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Product", path: "/product" }, { name: "Brand Brain", path: "/features/brand-profile" }])} />
       <PageHero
         status="Available"
         aside={<ProductShot id="brand" eager />}

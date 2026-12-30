@@ -1,4 +1,5 @@
 import type { LandingPageContent } from "@/content/landing-page";
+import { statusSentence } from "@/content/roadmap";
 
 // The slugs keep an earlier product name so that existing links and rankings survive.
 const parent = { label: "Product", href: "/product" };
@@ -23,7 +24,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
             ["Choosing what to work on", "Can suggest ideas when you ask", "Recommends an opportunity with its evidence and confidence"],
             ["Your brand", "Can use instructions, files and memory that you set up", "Works from a shared brand record that your team confirms"],
             ["Review", "You decide how to handle it", "Checks, numbered revisions and approval by a person"],
-            ["Acting on the result", "You move the work yourself, or connect other tools", "Publishes approved posts to eligible Facebook and Instagram accounts. CMS drafts are in final checks"],
+            ["Acting on the result", "You move the work yourself, or connect other tools", `Publishes approved posts to eligible Facebook and Instagram accounts. ${statusSentence("payload")}`],
             ["Everything else", "Coding, analysis, images and much more", "Not what it’s for"],
           ],
         },
@@ -34,7 +35,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         body: "A renovation firm wants more kitchen enquiries.",
         cards: [
           { title: "With ChatGPT", body: "Someone asks for ideas, picks one, describes the business, asks for a draft, checks the facts and pastes it into the CMS. It’s quick, and it relies on that person asking the right things." },
-          { title: "With CRISP", body: "The business is already described. CRISP recommends where to start and says why, plans the work around it, prepares each piece and holds it until a named person approves." },
+          { title: "With CRISP", body: "The business is already described. CRISP recommends where to start and says why, plans the work around it, prepares each piece and asks a named person to approve it before it’s published." },
           { title: "What to compare", body: "Look at who chose the subject, who checked the claims and what you could prove about it a month later. The draft itself may be the smallest difference." },
         ],
       },
@@ -58,7 +59,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can I use both?", answer: "Yes. Where your ChatGPT plan supports custom MCP connections, you can authorise it to work with your CRISP workspace. Your ChatGPT subscription covers those conversations. It doesn’t power the work CRISP runs itself." },
+      { question: "Can I use both?", answer: "Yes, if your ChatGPT plan supports custom MCP connections. On 30 December 2026, OpenAI’s help centre listed them for Business, Enterprise and Edu workspaces, on the web, with an administrator’s involvement. You then authorise it to work with your CRISP workspace. Your ChatGPT subscription covers those conversations. It doesn’t power the work CRISP runs itself." },
       { question: "Is CRISP more expensive than ChatGPT?", answer: "CRISP doesn’t have public pricing yet. We agree the scope, cost and terms with you before any commitment." },
       { question: "How current is this comparison?", answer: "We last reviewed it in December 2026. ChatGPT changes often, so check OpenAI’s own documentation before you decide." },
     ],
@@ -73,9 +74,9 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "Calendars and CRISP",
     seoTitle: "Content Calendar vs CRISP: Do You Need Both?",
-    description: "A content calendar tells you when. CRISP helps you decide what, and why. How the two fit together.",
+    description: "A content calendar tells you when. CRISP helps you decide what and why, and schedules its own approved work. How the two fit together.",
     headline: "A calendar plans the dates. Something has to choose the work.",
-    heroCopy: "A content calendar is a good place to plan dates. It can’t tell you which idea deserves the slot, or whether the work behind it is ready.",
+    heroCopy: "A content calendar is a good place to plan dates. It can’t tell you which idea deserves the slot, or whether the work behind it is ready. CRISP has a schedule too, but it starts with the choice.",
     sections: [
       {
         type: "table",
@@ -83,7 +84,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         table: {
           headers: ["Question", "Calendar", "CRISP"],
           rows: [
-            ["When does it go out?", "Yes", "No. Keep your calendar"],
+            ["When does it go out?", "Yes, for everything your team does", "Yes, for work prepared in CRISP, as a list or a calendar"],
             ["What should we do next, and why?", "No", "Recommends an opportunity and shows its reasons"],
             ["Who prepares it?", "Shows who’s assigned", "Plans the work and prepares it for your team"],
             ["Is it approved?", "Only if someone updates it", "Approval is attached to an exact revision"],
@@ -96,7 +97,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
         heading: "How they work together.",
         steps: [
           { title: "Decide in CRISP", body: "Choose the opportunity and agree why it matters before it gets a date." },
-          { title: "Plan in the calendar", body: "Give it a realistic slot, once you know who has to review it and when they’re free." },
+          { title: "Give it a date", body: "Use the CRISP schedule for the work itself. Add it to your team’s calendar if launches, events and holidays live there." },
           { title: "Check in the Inbox", body: "Ask where it stands before the date arrives. Move it if it isn’t approved." },
         ],
       },
@@ -111,7 +112,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Does CRISP have a calendar?", answer: "CRISP plans what to do and why. Keep the calendar your team already uses for dates." },
+      { question: "Does CRISP have a calendar?", answer: "Yes. The schedule shows work prepared in CRISP as a list or a calendar. It isn’t a planner for everything your business does, so many teams will want to keep the one they have." },
       { question: "Can it send work to our calendar?", answer: "Not today. Tell us which one you use when you request access." },
     ],
     relatedLinks: [

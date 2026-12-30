@@ -7,19 +7,19 @@ import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { journeySteps } from "@/content/northline";
 import { site } from "@/config/site";
 
-export const metadata = createMetadata({ title: "How It Works | CRISP", description: "Who does what in CRISP: the preparation it takes on, the decisions that stay with your team and the points where work stops and waits for a person.", path: "/how-it-works" });
+export const metadata = createMetadata({ title: "How CRISP Works: Who Prepares and Who Decides | CRISP", description: "Who does what in CRISP: the preparation it takes on, the decisions that stay with your team and the points where work stops and waits for a person.", path: "/how-it-works" });
 
 const stops = [
-  ["Nobody has chosen the opportunity", "A recommendation stays a recommendation. Research begins once a person decides it’s worth pursuing."],
-  ["The sources haven’t been accepted", "The draft relies on research your team has agreed to use. If a source is weak, reject it and say why."],
-  ["A claim can’t be supported", "It’s flagged or left out, and the reviewer can see that it happened. You might know the answer yourself, in which case add it."],
-  ["Someone edited an approved piece", "The approval belonged to the earlier version. The new one goes back for review, however small the change."],
+  ["Nobody has chosen the opportunity", "A recommendation is only advice until a person decides it’s worth pursuing. You can say no, or not now, and give a reason."],
+  ["The research needs a closer look", "Sources are shown with the work. Where your workflow includes a research review, the piece waits for it. If a source is weak, reject it and say why."],
+  ["A claim can’t be supported", "The checks are designed to flag it, so the reviewer can remove it or find the source. They won’t catch everything. You might know the answer yourself, in which case add it."],
+  ["Someone edited an approved piece", "The approval belonged to the earlier revision. When the text is edited in CRISP, the new revision needs its own decision before it’s published to a connected account."],
   ["The other system hasn’t confirmed", "CRISP waits for an answer from the tool it sent the work to. Until then the record doesn’t call it delivered."],
 ] as const;
 
 const week = [
   ["Look", "Read the recommendation and its reasons. Say yes, no or not now."],
-  ["Correct", "Accept or reject sources, and add the thing only your team would know."],
+  ["Correct", "Look at the sources, and add the thing only your team would know."],
   ["Approve", "Read one finished version with the checks already done. Approve it or send it back."],
 ] as const;
 
@@ -44,7 +44,7 @@ export default function HowItWorksPage() {
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 className="crisp-h2 max-w-[14ch]">Where the work stops and waits.</h2>
-            <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-glacier)]">Orchestration is as much about stopping as it is about moving. CRISP won’t carry on past any of these.</p>
+            <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-glacier)]">Orchestration is as much about stopping as it is about moving. Which of these apply depends on the workflow you’ve set up. Publishing always needs its own approval and permission.</p>
           </div>
           <div>{stops.map(([title, detail]) => <Disclosure key={title} summary={title}>{detail}</Disclosure>)}</div>
         </div>

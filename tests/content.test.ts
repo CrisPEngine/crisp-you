@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { articleCard, blogPosts } from "../src/content/blog";
+const legalPages = ["src/content/legal-pages.ts"];
+import { compareLandingPages } from "../src/content/landing-pages/compare-pages";
+import { featureLandingPages } from "../src/content/landing-pages/features-pages";
+import { useCaseLandingPages } from "../src/content/landing-pages/use-cases-pages";
+import { llmsFullText, llmsText } from "../src/content/llms";
+import { available, building, planned, statusSentence } from "../src/content/roadmap";
+import { publicRoutes } from "../src/content/routes";
+import { articleSchema, postSchema, softwareApplicationSchema } from "../src/lib/schema";
+
+const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
+  const path = join(dir, name);
+  return statSync(path).isDirectory() ? files(path) : /\.tsx?$/.test(path) ? [path] : [];
+});
+const copy = [...files("src/content"), ...files("src/app/(marketing)"), ...files("src/components")]
+  .filter((path) => !legalPages.includes(path) && !/product-evidence|creative-|immersive|FirstPartyRecord/.test(path))
+  .map((path) => ({ path, text: readFileSync(path, "utf8") }));
+const using = (pattern: RegExp, except: readonly string[] = []) => copy.filter(({ path, text }) => !except.includes(path) && pattern.test(text)).map(({ path }) => path);
+
+test("a capability’s status is written only in the registry", () => {
+  const registry = ["src/content/roadmap.ts"];
+  assert.deepEqual(using(/in final (checks|verification)/i, registry), []);
+  assert.deepEqual(using(/(LinkedIn|WordPress|Payload|BYOK|CRISP Reviews|CRISP Growth)[^.;"`]{0,60}\b(is|are) (now )?(available|live|planned|in development)/, registry), []);
+  assert.match(statusSentence("linkedin", "x"), /^LinkedIn publishing is .+\. X publishing is .+\.$/);
+  assert.equal(new Set([...available, ...building, ...planned].map(({ id }) => id)).size, available.length + building.length + planned.length);
+});
+
+test("no page makes a claim we can’t support", () => {
+  for (const claim of [/risk taken out/i, /CRISP can’t send work anywhere else/, /always (excludes?|rules? out|catches)/i, /won’t (invent|carry on past)/i, /free (plan|trial|tier)/i, /\b(Starter|Creator|Growth) plan\b/, /[£$€]\s?\d/, /pilot/i, /Crisp Desk/i, /unlimited (use|usage|posts)/i])
+    assert.deepEqual(using(claim), [], String(claim));
+  assert.deepEqual(using(/Content Engine/, ["src/content/routes.ts", "src/content/roadmap.ts"]).filter((path) => !/blog/.test(path)), []);
+});
+
+test("every article has a source that can be followed, a card and working old links", () => {
+  assert.equal(blogPosts.length, 10);
+  for (const post of blogPosts) {
+    assert.ok(post.sources?.length, `${post.slug} has no source`);
+    const cited = post.blocks.flatMap((block) => block.type === "paragraph" && block.cite ? [block.cite] : []);
+    assert.deepEqual([...new Set(cited)].sort(), post.sources.map((_, index) => index + 1), `${post.slug} cites each source`);
+    for (const { url } of post.sources) assert.equal(new URL(url).protocol, "https:");
+    assert.ok(statSync(join("public", articleCard(post.slug))).size > 10_000);
+    const schema = postSchema(post);
+    assert.equal(schema.datePublished, post.publishedAt);
+    assert.equal(schema.author["@type"], "Organization");
+  }
+});
+
+test("titles and descriptions are distinct", () => {
+  const pages = [...blogPosts, ...compareLandingPages, ...featureLandingPages, ...useCaseLandingPages];
+  for (const key of ["seoTitle", "description"] as const) assert.equal(new Set(pages.map((page) => page[key])).size, pages.length);
+});
+
+test("modification dates are real days, not in the future", () => {
+  for (const { path, modified } of publicRoutes) {
+    assert.match(modified, /^\d{4}-\d{2}-\d{2}$/, path);
+    assert.ok(new Date(modified).getTime() <= Date.now() + 86_400_000, path);
+  }
+});
+
+test("llms files follow the published format and stay public", () => {
+  for (const text of [llmsText(), llmsFullText()]) {
+    assert.match(text, /^# CRISP\n\n> .+\n\n/);
+    assert.equal(text.match(/^# /gm)?.length, 1);
+    assert.doesNotMatch(text, /vercel\.app|\/admin|\/login|editorial-preview|undefined/);
+  }
+  assert.match(llmsFullText(), /isn’t a copy of the website/);
+});
+
+test("structured data has no offers, ratings or invented people", () => {
+  const all = JSON.stringify([softwareApplicationSchema(), articleSchema({ slug: "a", title: "A", image: "/a.jpg" })]);
+  assert.doesNotMatch(all, /"(offers|aggregateRating|review)"|"Person"/);
+});

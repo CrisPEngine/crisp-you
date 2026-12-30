@@ -12,10 +12,10 @@ import { Disclosure } from "@/components/crisp/Disclosure";
 import { Rail } from "@/components/crisp/Rail";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import type { ShotId } from "@/content/northline";
-import { modules, planned } from "@/content/roadmap";
+import { modules, planned, statusSentence } from "@/content/roadmap";
 import { site } from "@/config/site";
 
-const staticMetadata = createMetadata({ title: "Product | CRISP", description: "One intelligence layer between your tools, your AI and your marketing: Brand Brain, opportunities, campaign planning, review, the Inbox and connections.", path: "/product" });
+const staticMetadata = createMetadata({ title: "Product: Brand Brain to Verified Delivery | CRISP", description: "See each part of CRISP with a worked example: Brand Brain, opportunities for new and existing pages, campaign planning, editorial review, the Inbox and connections.", path: "/product" });
 
 type Chapter = {
   id: string; name: string; from: string; gives: string;
@@ -38,30 +38,30 @@ const chapters: readonly Chapter[] = [
     id: "idea-engine", name: "Idea Engine", shot: "signals",
     from: "Brand Brain, your existing pages and market signals", gives: "Prioritised opportunities, each with its reasons",
     problem: "There’s always something you could publish. It’s harder to know what would help.",
-    answer: "The Idea Engine compares what your customers need with what you offer and what you’ve already covered. It recommends new work and improvements to existing pages, says how confident it is, and sets aside subjects that don’t lead to anything you sell.",
+    answer: "The Idea Engine compares what your customers need with what you offer and what you’ve already covered. It recommends new work and improvements to existing pages, says how confident it is, and is designed to set aside subjects that don’t lead to anything you sell. You can always overrule it.",
     decisions: ["What to work on next, and what to leave", "Whether to write something new or fix a page you have", "How much weight to give a recommendation"],
     example: "For Northline it recommends a kitchen budget guide, suggests a clearer kitchen page and rules out loft conversions. The last one may be popular, but Northline doesn’t offer it.",
-    limits: "Demand is sometimes inferred from what was reviewed. When it is, the opportunity says so. No recommendation promises traffic or revenue.",
+    limits: "Demand is sometimes inferred from what was reviewed. When it is, the opportunity says so. A judgement about fit can be wrong, so a person makes the choice. No recommendation promises traffic or revenue.",
     link: ["Follow this decision in the demo", "/demo#discover"],
   },
   {
     id: "content", name: "Planning and content", shot: "article",
-    from: "An opportunity you chose and sources you accepted", gives: "A plan, and each piece of it prepared for review",
+    from: "An opportunity you chose, and the research behind it", gives: "A plan, and each piece of it prepared for review",
     problem: "A good idea usually turns into five jobs, done by different people from different briefs.",
-    answer: "CRISP turns the opportunity you chose into a plan of related work with one goal behind it. It gathers research and shows you the sources. Then it prepares each piece, from a clearer page to an article or a post. They share the same facts, so they don’t contradict one another.",
+    answer: "CRISP turns the opportunity you chose into a plan of related work with one goal behind it. It gathers research and shows you the sources. Then it prepares each piece: an article, a post, or a change to a page you already have. For an existing page, that includes a proposed search title and description, shown beside the evidence for the change, which you apply yourself.",
     decisions: ["What belongs in the plan, and what can wait", "Which sources are good enough to rely on", "What needs your own expertise added", "Whether the angle is right before time goes into wording"],
-    example: "Northline’s plan has three parts: a budget guide, a clearer kitchen page that links to it and a Facebook post. All three follow the same rule about prices. A claim about timescales had no reliable source, so it was left out everywhere.",
-    limits: "It prepares the work. It doesn’t replace your designer or photographer, and it won’t invent a fact to fill a gap.",
+    example: "Northline’s plan has three parts: a budget guide, a clearer kitchen page that links to it and a Facebook post. All three follow the same rule about prices. The kitchen page also gets a clearer search title and description, because the old ones never mentioned planning or budget.",
+    limits: "It prepares the work. It doesn’t replace your designer or photographer. AI can still get a fact wrong, which is why sources stay visible and a person reads the result.",
     link: ["See the work take shape", "/demo#execute"],
   },
   {
     id: "review", name: "Editorial review", shot: "review",
     from: "One numbered revision and your own rules", gives: "Checked work and an approval you can point to",
     problem: "Approval by email leaves nobody sure which version was agreed.",
-    answer: "Checks run before a reviewer opens the piece, so their time goes on judgement. They see what passed, what was flagged and what changed. Then they approve that exact revision or send it back with a reason.",
+    answer: "Checks run before a reviewer opens the piece, so their time goes on judgement. They see what passed, what was flagged and what changed. Then they approve that numbered revision or send it back with a reason.",
     decisions: ["Whether this version is ready", "Who should look at a sensitive claim", "What has to change before it goes further"],
-    example: "Northline’s editor opens revision 2 and sees that an unsupported claim about timescales was removed. If someone changes the text after approval, it returns for review.",
-    limits: "It checks against your rules and sources. It isn’t legal, medical or regulatory advice, and it doesn’t replace your own compliance process.",
+    example: "Northline’s editor opens revision 2 and sees that an unsupported claim about timescales was removed. The editor approves it. A later edit in CRISP creates a new revision, which needs its own decision.",
+    limits: "It checks against your rules and sources, and it can miss things. It isn’t legal, medical or regulatory advice, and it doesn’t replace your own compliance process.",
     link: ["Explore editorial review", "/features/content-queue"],
   },
   {
@@ -71,7 +71,7 @@ const chapters: readonly Chapter[] = [
     answer: "Ask the Inbox in plain English. What’s waiting for me? Why did this stop? What happened to the guide? It answers from what was recorded and you can follow up in the same conversation.",
     decisions: ["What needs your attention today", "Who to speak to about a delay", "Whether something is finished or only looks it"],
     example: "Northline’s owner asks what’s waiting. There’s one decision: approve revision 2 of the budget guide. The bathroom page is held up because of a correction nobody has made yet.",
-    limits: "The Inbox is read-only. It can’t write content, approve a revision or publish.",
+    limits: "The Inbox answers questions about your workspace and nothing else. It’s read-only: it can’t write content, approve a revision or publish. When something needs doing, it takes you to the right screen.",
     link: ["Watch it work in the demo", "/demo#execute"],
   },
   {
@@ -81,7 +81,7 @@ const chapters: readonly Chapter[] = [
     answer: "Connect a supported assistant, such as Claude or ChatGPT, and it can work with Brand Brain and your opportunities within the permissions you grant. Connect an eligible Facebook Page or Instagram account, and approved posts can be published there. CRISP records what each system confirms.",
     decisions: ["Which accounts and destinations CRISP may use", "What a connected assistant is allowed to see and do", "When website work goes live"],
     example: "Northline’s owner asks their AI assistant what needs deciding this week. It reads the answer from CRISP: the budget guide is ready for approval, and the post that supports it is ready to follow.",
-    limits: "LinkedIn publishing and Payload CMS drafts are in final checks. WordPress is planned. CRISP doesn’t publish to your live website.",
+    limits: `${statusSentence("linkedin", "payload", "cms-publish", "wordpress")} A delivery record says where work arrived. It doesn’t measure what the work achieved.`,
     link: ["See what connects today", "/integrations"],
   },
 ];
@@ -102,7 +102,7 @@ export default async function ProductPage() {
       <Section tone="snow">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">How it fits together.</h2>
-          <p className="crisp-body text-[var(--color-muted)]">Each part works from what the one before it established. Your team can step in at any point, and has to at several.</p>
+          <p className="crisp-body text-[var(--color-muted)]">Each part works from what the one before it established. Your team can step in at any point, and some steps wait until it does.</p>
         </div>
         <div className="crisp-parts mt-8" role="table" aria-label="The parts of CRISP">
           <div role="row"><span role="columnheader">Part</span><span role="columnheader">Works from</span><span role="columnheader">Gives you</span></div>
@@ -136,7 +136,7 @@ export default async function ProductPage() {
       <Section tone="mineral" id="status">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">What’s next.</h2>
-          <p className="crisp-body text-[var(--color-glacier)]">New capabilities are released regularly. The ones below are planned and aren’t available yet. The roadmap shows everything, including what’s in final checks.</p>
+          <p className="crisp-body text-[var(--color-glacier)]">New capabilities are released regularly. The ones below are planned and aren’t available yet. The roadmap shows everything, including what’s being verified.</p>
         </div>
         <dl className="crisp-direction mt-9">
           {next.map(({ id, name, outcome, status }) => <div key={id}><dt>{name}<StatusTag status={status} surface="dark" /></dt><dd>{outcome}</dd></div>)}

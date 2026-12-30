@@ -1,7 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
 import { termsOfServicePage } from "@/content/legal-pages";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
@@ -15,12 +13,6 @@ export const metadata = createMetadata({
 export default function TermsPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Terms of Service", path: "/terms" },
-        ])}
-      />
       <PageHero
         heading={termsOfServicePage.title}
         body={`The terms that apply when you use crisp.you and app.crispdigital.io. ${termsOfServicePage.updated}.`}

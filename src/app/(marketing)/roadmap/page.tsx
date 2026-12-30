@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { JourneyLinks } from "@/components/crisp/JourneyLinks";
@@ -15,7 +13,7 @@ import { cta, site } from "@/config/site";
 import styles from "./roadmap.module.css";
 
 export const metadata = createMetadata({
-  title: "Product Roadmap | CRISP",
+  title: "Product Roadmap: Available, In Development, Planned | CRISP",
   description: "What CRISP can do today, what’s in development and what’s planned, including CRISP Reviews, CRISP Growth, competitor monitoring and more CMS connections.",
   path: "/roadmap",
 });
@@ -29,8 +27,9 @@ const stages = [
 ] as const;
 
 const faq = [
-  { question: "Why aren’t there any dates?", answer: "Because a date is a promise, and we’d have to make it before the testing is finished. Something moves to Available when it works in the live product, and this page changes that day." },
-  { question: "What does “final checks” mean?", answer: "The capability is built, and we’re testing it again from end to end in the live product. We don’t ask you to rely on it until that’s done." },
+  { question: "Why aren’t there any dates?", answer: "Because a date is a promise, and we’d have to make it before the testing is finished. Something moves to Available when it works in the live product and we have the evidence. The date at the top shows when we last checked." },
+  { question: "What does “final verification” mean?", answer: "The capability is built, and we’re testing it again from end to end in the live product. We don’t ask you to rely on it until that’s done." },
+  { question: "Do features change after they’re available?", answer: "Yes. Available means you can use it, not that it’s finished. We keep improving what’s live, and each status is checked again when something important changes." },
   { question: "Should I choose CRISP for something that’s planned?", answer: "No. Choose it for what’s available today. If something planned would decide it for you, tell us, and we’ll be straight about where it stands." },
   { question: "Can we influence what comes next?", answer: "Yes. Tell us which system, review source or check would make the biggest difference to your business. It helps us decide the order." },
 ] as const;
@@ -53,7 +52,6 @@ export default function RoadmapPage() {
   return (
     <>
       <PageViewTracker event="landing_view" props={{ page: "/roadmap" }} />
-      <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Roadmap", path: "/roadmap" }])} />
       <PageHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Roadmap" }]}
         heading="What you can use now, and where CRISP is going."
@@ -79,7 +77,7 @@ export default function RoadmapPage() {
           <div className="crisp-container">
             <header className={styles.head}>
               <h2 id="building-title" className="crisp-h2">In development</h2>
-              <p>Being built or tested now. “Final checks” means it’s built and we’re proving it again in the live product.</p>
+              <p>Being built or tested now. <strong>Final verification.</strong> {statusMeaning["Final verification"]}</p>
             </header>
             <Rows items={building} />
           </div>

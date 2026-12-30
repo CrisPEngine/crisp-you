@@ -1,237 +1,66 @@
 #!/usr/bin/env node
 /**
- * Verifies public route wiring before deploy.
- * Run: npm run verify:routes
- * Optional live check: BASE_URL=http://localhost:3000 npm run verify:routes
+ * Checks that nothing on the previous website stops working, and that the sitemap and llms files match the pages.
+ * npm run verify:routes                                  reads the source
+ * BASE_URL=http://localhost:3000 npm run verify:routes   also requests every address from a production build
  */
-
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { liveArticleDates, liveExtras, liveFiles, liveFragments, livePaths } from "./live-inventory.mjs";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, "..");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const registry = JSON.parse(execFileSync(process.execPath, ["--import", "tsx", "scripts/get-routes.ts"], { cwd: root, encoding: "utf8", maxBuffer: 1e7 }));
+const { canonicalOrigin, sitemapPaths, articles, legacyArticleAnchors, llms } = registry;
 
-const CANONICAL_DOMAIN = "https://crisp.you";
+let passed = 0;
+const failures = [];
+const check = (label, problems) => {
+  const list = [problems].flat().filter(Boolean);
+  if (list.length) failures.push(`[fail] ${label}: ${list.join(", ")}`);
+  else { passed += 1; console.log(`[ok] ${label}`); }
+};
+const without = (all, some) => all.filter((item) => !some.includes(item));
+const repeated = (all) => all.filter((item, index) => all.indexOf(item) !== index);
+const pathOf = (url) => { const { pathname } = new URL(url); return pathname === "/" ? "" : pathname; };
+/** Every address in a text file that belongs to this site, as exact paths. */
+const sitePaths = (text) => [...new Set([...text.matchAll(/https:\/\/[^\s)<]+/g)].map(([url]) => url).filter((url) => new URL(url).origin === canonicalOrigin).map(pathOf))];
 
-/** Required public paths (no domain prefix). */
-const REQUIRED_PATHS = [
-  "",
-  "/pricing",
-  "/roadmap",
-  "/how-it-works",
-  "/use-cases",
-  "/blog",
-  "/contact",
-  "/privacy",
-  "/cookies",
-  "/terms",
-  "/use-cases/founders",
-  "/use-cases/consultants",
-  "/use-cases/agencies",
-  "/use-cases/lean-teams",
-  "/features/brand-profile",
-  "/features/content-queue",
-  "/features/linkedin-content-system",
-  "/features/ai-image-prompts",
-  "/compare/chatgpt-vs-crisp-content-engine",
-  "/compare/content-calendar-vs-content-engine",
-  "/free-ai-content-planner",
-  "/blog/content-system-for-founders",
-  "/blog/ai-content-generator-vs-content-system",
-  "/blog/how-to-stay-consistent-on-linkedin",
-  "/blog/how-to-build-a-content-system-for-your-business",
-  "/blog/content-calendar-vs-content-engine",
-  "/blog/best-ai-content-tools-for-founders",
-  "/blog/turn-one-idea-into-a-month-of-content",
-  "/blog/ai-content-with-brand-voice",
-  "/blog/content-workflow-for-consultants",
-  "/blog/multi-brand-content-management-for-agencies",
-];
+check("inventory holds the 30 addresses that were live", livePaths.length !== 30 || repeated(livePaths).length ? `${livePaths.length} entries` : []);
+check("every live address is still in the sitemap registry", without(livePaths, sitemapPaths));
+check("no address is listed twice", repeated(sitemapPaths));
+check("no private or utility address is listed", sitemapPaths.filter((path) => /^\/(login|admin|api|editorial-preview|creative-review)(\/|$)/.test(path)));
+check("every live article keeps its publication date", Object.entries(liveArticleDates).filter(([slug, date]) => articles.find((post) => post.slug === slug)?.publishedAt !== date).map(([slug]) => slug));
+for (const { slug, anchors } of articles) {
+  const aliases = legacyArticleAnchors[slug] ?? {};
+  const old = liveFragments[`/blog/${slug}`] ?? [];
+  check(`section links for ${slug}`, [...old.filter((id) => !anchors.includes(aliases[id] ?? id)), ...repeated([...anchors, ...Object.keys(aliases)])]);
+}
+for (const [file, text] of Object.entries(llms)) {
+  const listed = sitePaths(text);
+  check(`${file} links to every page`, without(sitemapPaths, listed));
+  check(`${file} links to nothing else`, without(listed, sitemapPaths));
+}
+check("files used by the previous website are kept", liveFiles.filter((file) => /\.(png|jpg)$/.test(file) && !existsSync(join(root, "public", file))));
 
-const REQUIRED_BLOG_SLUGS = REQUIRED_PATHS.filter((p) => p.startsWith("/blog/")).map((p) =>
-  p.replace("/blog/", ""),
-);
-
-const REQUIRED_LLMS_URLS = REQUIRED_PATHS.filter((p) => p !== "").map((p) => `${CANONICAL_DOMAIN}${p}`);
-
-const errors = [];
-const checks = [];
-
-function read(relativePath) {
-  return readFileSync(join(root, relativePath), "utf8");
+const base = process.env.BASE_URL?.replace(/\/$/, "");
+if (base) {
+  console.log(`\nRequesting pages from ${base}`);
+  const get = (path) => fetch(`${base}${path || "/"}`, { redirect: "manual", signal: AbortSignal.timeout(30_000) });
+  const bodies = new Map();
+  await Promise.all([...sitemapPaths, ...liveExtras].map(async (path) => {
+    const response = await get(path);
+    bodies.set(path, response.status === 200 ? await response.text() : "");
+    check(`200 ${path || "/"}`, response.status === 200 ? [] : `HTTP ${response.status} ${response.headers.get("location") ?? ""}`);
+  }));
+  for (const [path, ids] of Object.entries(liveFragments)) check(`old section links on ${path || "/"}`, ids.filter((id) => !bodies.get(path)?.includes(`id="${id}"`)));
+  for (const file of liveFiles) check(`file ${file}`, (await get(file)).status === 200 ? [] : "missing");
+  const sitemap = [...(await (await get("/sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => pathOf(url));
+  check("sitemap.xml matches the registry exactly", [...without(sitemapPaths, sitemap), ...without(sitemap, sitemapPaths), ...repeated(sitemap)]);
+  for (const [file, text] of Object.entries(llms)) check(`${file} is served as written`, (await (await get(file)).text()) === text ? [] : "different");
+  check("an unknown address is a 404", (await get("/no-such-page")).status === 404 ? [] : "not a 404");
 }
 
-function ok(label) {
-  checks.push(`[ok] ${label}`);
-}
-
-function fail(label, detail) {
-  errors.push(`[fail] ${label}: ${detail}`);
-}
-
-function missingFrom(source, required, actual) {
-  return required.filter((item) => !actual.includes(item));
-}
-
-function loadRouteRegistry() {
-  try {
-    const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/get-routes.ts"], {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    return JSON.parse(output);
-  } catch (err) {
-    fail("route registry", `Could not run scripts/get-routes.ts via tsx: ${err.message}`);
-    return null;
-  }
-}
-
-function verifyBlogSourceFiles() {
-  const blogTs = read("src/content/blog.ts");
-  const blogExtra = read("src/content/blog-extra.ts");
-  const slugPattern = /slug: "([^"]+)"/g;
-  const blogSlugs = [...blogTs.matchAll(slugPattern)].map((m) => m[1]);
-  const extraSlugs = [...blogExtra.matchAll(slugPattern)].map((m) => m[1]);
-  const merged = [...new Set([...blogSlugs, ...extraSlugs])];
-
-  if (merged.length !== 10) {
-    fail("blog source", `Expected 10 unique slugs in blog.ts + blog-extra.ts, found ${merged.length}`);
-  } else {
-    ok(`blog source files export 10 unique slugs`);
-  }
-
-  const missingSlugs = missingFrom("blog slugs", REQUIRED_BLOG_SLUGS, merged);
-  if (missingSlugs.length) {
-    fail("blog slugs in source", `Missing: ${missingSlugs.join(", ")}`);
-  } else {
-    ok("all required blog slugs present in blog.ts + blog-extra.ts");
-  }
-}
-
-function verifySitemapSource() {
-  const sitemapTs = read("src/app/sitemap.ts");
-  if (!sitemapTs.includes("@/content/routes") || !sitemapTs.includes("buildSitemapPaths")) {
-    fail("sitemap.ts", "Must import buildSitemapPaths from @/content/routes");
-  } else {
-    ok("sitemap.ts derives paths from src/content/routes.ts");
-  }
-
-  const routesTs = read("src/content/routes.ts");
-  if (!routesTs.includes("blogSlugs")) {
-    fail("routes.ts", "Must derive blog routes from blogSlugs");
-  } else {
-    ok("routes.ts derives blog routes from blogSlugs");
-  }
-}
-
-function verifyLlmsFiles() {
-  for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
-    if (!existsSync(join(root, file))) {
-      fail(file, "File not found");
-      continue;
-    }
-    const content = read(file);
-    if (content.includes("vercel.app")) {
-      fail(file, "Contains vercel.app URL; use https://crisp.you");
-    }
-    const missing = REQUIRED_LLMS_URLS.filter((url) => !content.includes(url));
-    if (missing.length) {
-      fail(file, `Missing URLs: ${missing.join(", ")}`);
-    } else {
-      ok(`${file} includes all ${REQUIRED_LLMS_URLS.length} required page URLs`);
-    }
-  }
-}
-
-function verifyRouteRegistry(registry) {
-  if (!registry) return;
-
-  if (registry.blogCount !== 10) {
-    fail("blogPosts via registry", `Expected 10 posts, got ${registry.blogCount}`);
-  } else {
-    ok(`blogPosts exports ${registry.blogCount} posts`);
-  }
-
-  const missingBlog = missingFrom("blog slugs", REQUIRED_BLOG_SLUGS, registry.blogSlugs);
-  if (missingBlog.length) {
-    fail("blogSlugs registry", `Missing: ${missingBlog.join(", ")}`);
-  } else {
-    ok("blogSlugs matches required list");
-  }
-
-  const missingSitemap = missingFrom("sitemap", REQUIRED_PATHS, registry.sitemapPaths);
-  if (missingSitemap.length) {
-    fail("sitemap registry", `Missing paths: ${missingSitemap.join(", ")}`);
-  } else {
-    ok(`sitemap registry includes all ${REQUIRED_PATHS.length} required paths (${registry.sitemapCount} total)`);
-  }
-
-  const missingLlms = missingFrom("llms registry", REQUIRED_PATHS, registry.llmsPaths);
-  if (missingLlms.length) {
-    fail("llms registry", `Missing paths: ${missingLlms.join(", ")}`);
-  } else {
-    ok(`llms registry includes all ${REQUIRED_PATHS.length} required paths`);
-  }
-}
-
-async function verifyLiveBaseUrl(baseUrl) {
-  const normalized = baseUrl.replace(/\/$/, "");
-  checks.push(`\nLive check against ${normalized}:`);
-
-  for (const path of ["/blog", "/sitemap.xml", "/llms.txt"]) {
-    try {
-      const res = await fetch(`${normalized}${path}`, { redirect: "manual" });
-      const status = res.status;
-      if (status >= 200 && status < 400) {
-        ok(`live ${path} -> ${status}`);
-      } else {
-        fail(`live ${path}`, `HTTP ${status}`);
-      }
-    } catch (err) {
-      fail(`live ${path}`, err.message);
-    }
-  }
-
-  try {
-    const res = await fetch(`${normalized}/blog`);
-    const html = await res.text();
-    let articleCount = 0;
-    for (const slug of REQUIRED_BLOG_SLUGS) {
-      if (html.includes(`/blog/${slug}`)) articleCount += 1;
-    }
-    if (articleCount === REQUIRED_BLOG_SLUGS.length) {
-      ok(`live /blog lists all ${REQUIRED_BLOG_SLUGS.length} articles`);
-    } else {
-      fail("live /blog", `Only ${articleCount}/${REQUIRED_BLOG_SLUGS.length} article links found`);
-    }
-  } catch (err) {
-    fail("live /blog article links", err.message);
-  }
-}
-
-console.log("CRISP public route verification\n");
-
-verifyBlogSourceFiles();
-verifySitemapSource();
-verifyLlmsFiles();
-verifyRouteRegistry(loadRouteRegistry());
-
-const baseUrl = process.env.BASE_URL;
-if (baseUrl) {
-  await verifyLiveBaseUrl(baseUrl);
-} else {
-  checks.push("\n[skip] BASE_URL not set (optional live check)");
-}
-
-console.log(checks.join("\n"));
-
-if (errors.length) {
-  console.error("\nVerification failed:\n" + errors.join("\n"));
-  process.exit(1);
-}
-
-console.log("\nAll route checks passed.");
-process.exit(0);
+console.log(`\n${passed} passed, ${failures.length} failed`);
+if (failures.length) { console.error(failures.join("\n")); process.exit(1); }

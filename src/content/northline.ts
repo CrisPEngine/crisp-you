@@ -45,7 +45,7 @@ export const shots: Record<ShotId, Shot> = {
     parts: [
       { id: "offer", label: "What it sells, and what it doesn’t", note: "Knowing that Northline doesn’t do loft conversions is as useful as knowing it does kitchens. It rules out work that would bring the wrong enquiries." },
       { id: "goal", label: "What it wants this quarter", note: "The goal gives every recommendation something to be judged against." },
-      { id: "rule", label: "What it will never say", note: "One rule, written once. It’s applied to the article, the search listing and the social draft, then checked again at review." },
+      { id: "rule", label: "What it will never say", note: "One rule, written once. The article, the search listing and the social draft all start from it, and review looks for it again." },
     ],
   },
   signals: {
@@ -63,7 +63,7 @@ export const shots: Record<ShotId, Shot> = {
     parts: [
       { id: "why", label: "The reason", note: "Written in terms of the business, so you can agree or disagree with it." },
       { id: "evidence", label: "The evidence, and its limits", note: "You can see what was looked at. Here, demand is inferred and not measured, and the record says so." },
-      { id: "decision", label: "The decision", note: "Pursue it, set it aside or come back to it later. Nothing starts until somebody chooses." },
+      { id: "decision", label: "The decision", note: "Pursue it, set it aside or come back to it later. A recommendation is only advice until somebody chooses." },
     ],
   },
   research: {
@@ -71,8 +71,8 @@ export const shots: Record<ShotId, Shot> = {
     alt: "Research for the kitchen budgeting guide: two questions answered with sources, and one claim left out because no source supports it.",
     parts: [
       { id: "question", label: "Questions first", note: "Research starts from what the reader needs to know, which keeps the article on the subject." },
-      { id: "source", label: "Sources you can reject", note: "Your team accepts or rejects each source before the draft relies on it." },
-      { id: "missing", label: "What couldn’t be supported", note: "CRISP reports the gap. It doesn’t fill it with a confident guess." },
+      { id: "source", label: "Sources you can reject", note: "In this example, Northline’s team looks through the sources and rejects any it doesn’t trust." },
+      { id: "missing", label: "What couldn’t be supported", note: "The gap is reported, so a person can fill it or leave the claim out." },
     ],
   },
   article: {
@@ -88,7 +88,7 @@ export const shots: Record<ShotId, Shot> = {
     title: "Editorial review", capture: null,
     alt: "Revision 2 of the kitchen budgeting guide, with the checks completed and a person’s decision still to make.",
     parts: [
-      { id: "revision", label: "One exact revision", note: "Approval belongs to this version. Change a word and it needs approving again." },
+      { id: "revision", label: "One exact revision", note: "Approval belongs to this numbered version. If the text is edited in CRISP, the new revision needs its own decision." },
       { id: "checks", label: "What was checked", note: "Voice, sources and your own rules, with a result for each." },
       { id: "flag", label: "What was taken out", note: "A claim about timescales had no source, so it was removed and the reviewer can see that it was." },
     ],
@@ -196,7 +196,7 @@ export const journeySteps: readonly JourneyStep[] = [
   {
     id: "discover", name: "Discover", place: "Foothills", shot: "signals",
     outcome: "Find the work that would bring in the right customers.",
-    payoff: "CRISP compares what customers need with what you offer and what you’ve published. It rules out subjects that don’t lead to something you sell.",
+    payoff: "CRISP compares what customers need with what you offer and what you’ve published. It’s designed to set aside subjects that don’t lead to something you sell.",
     crisp: "Looks for gaps between what customers ask, what you offer and what you’ve already published.",
     person: "Adds what the team hears from customers that no tool could know.",
     moments: [
@@ -208,7 +208,7 @@ export const journeySteps: readonly JourneyStep[] = [
     outcome: "Choose with the reasons in front of you.",
     payoff: "Each recommendation states why it matters, what it’s based on and how confident CRISP is. Then someone on your team says yes, no or not now.",
     crisp: "Recommends what to do next, with its evidence, confidence and the action it suggests.",
-    person: "Decides what to pursue. Nothing starts without that decision.",
+    person: "Decides what to pursue, and can say no or not now.",
     moments: [
       { shot: "opportunity", title: "A recommendation you can question", body: "CRISP recommends the budget guide first because it answers an early question and leads to a service Northline wants to sell. Confidence is medium, since demand has been inferred from what was reviewed. Northline’s owner recognises the question from customer calls, and says yes. One decision, and the plan follows from it: the guide, a clearer kitchen page and a post." },
     ],
@@ -216,13 +216,13 @@ export const journeySteps: readonly JourneyStep[] = [
   {
     id: "execute", name: "Execute", place: "Saddle", shot: "article",
     outcome: "Turn one decision into coordinated work.",
-    payoff: "CRISP plans the guide, the page and the post that support the goal, prepares each one and runs the checks. Your reviewer approves exact versions.",
+    payoff: "CRISP plans the guide, the page and the post that support the goal, prepares each one and runs the checks. Your reviewer approves a numbered version.",
     crisp: "Plans the related work, coordinates research, drafting and checks, and stops when a person is needed.",
-    person: "Accepts the sources, edits the draft and approves one exact revision.",
+    person: "Checks the sources, edits the draft and approves a numbered revision.",
     moments: [
       { shot: "research", title: "Research comes before writing", body: "The guide needs to explain what changes the cost of a kitchen. CRISP gathers sources and the team accepts the ones it trusts. There’s no reliable source for how long a kitchen takes, so that claim stays out." },
-      { shot: "article", title: "One decision, coordinated across the plan", body: "The accepted research shapes the guide, its search listing and the Facebook post that will support it. All of them follow the same rule about prices, because they start from the same record." },
-      { shot: "review", title: "A reviewer sees what matters", body: "The checks have already run when Northline’s editor opens the piece. The editor reads revision 2, sees what was removed and why, and approves it. If anyone edits it afterwards, that approval no longer applies." },
+      { shot: "article", title: "One decision, coordinated across the plan", body: "The accepted research shapes the guide, its search listing and the Facebook post that will support it. All of them start from the same record, including the rule about prices, and the reviewer checks that it held." },
+      { shot: "review", title: "A reviewer sees what matters", body: "The checks have already run when Northline’s editor opens the piece. The editor reads revision 2, sees what was removed and why, and approves it. If someone edits it in CRISP afterwards, the new revision needs its own approval." },
       { shot: "inbox", title: "Nobody has to chase", body: "While this is going on, anyone can ask the Inbox what’s waiting or why something has stopped. The owner asks the same thing from their own AI assistant, connected with permission to read. Both answer from the same records." },
     ],
   },

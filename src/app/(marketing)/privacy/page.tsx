@@ -1,7 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
 import { privacyPolicyPage } from "@/content/legal-pages";
-import { breadcrumbSchema } from "@/lib/schema";
-import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { LegalPageRenderer } from "@/components/marketing/LegalPageRenderer";
@@ -15,12 +13,6 @@ export const metadata = createMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Privacy Policy", path: "/privacy" },
-        ])}
-      />
       <PageHero
         heading={privacyPolicyPage.title}
         body={`How we handle personal data on crisp.you and app.crispdigital.io. ${privacyPolicyPage.updated}.`}

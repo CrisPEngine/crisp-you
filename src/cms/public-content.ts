@@ -24,7 +24,7 @@ export type EditorialDocument = {
   sources?: { title: string; url: string; publisher?: string }[];
 };
 
-async function readPublished(collection: "articles" | "marketing-pages", where?: Where, limit = 200): Promise<EditorialDocument[]> {
+async function readPublished(collection: "articles" | "marketing-pages", where: Where, limit = 1): Promise<EditorialDocument[]> {
   if (!cmsEnabled()) return [];
   await connection();
   try {
@@ -37,7 +37,34 @@ async function readPublished(collection: "articles" | "marketing-pages", where?:
   }
 }
 
-export const listPublishedArticles = cache(() => readPublished("articles"));
+export type ArticleListing = Pick<EditorialDocument, "slug" | "title" | "dek" | "category" | "publishedAt" | "updatedAt">;
+
+/** Every published article, a page at a time. Throws if any page can’t be read, so callers never mistake part of the list for all of it. */
+export const allPublishedArticles = cache(async (): Promise<ArticleListing[]> => {
+  if (!cmsEnabled()) return [];
+  await connection();
+  const payload = await getWebsitePayload();
+  const articles: ArticleListing[] = [];
+  for (let page: number | null | undefined = 1; page;) {
+    const result: { docs: unknown[]; nextPage?: number | null } = await payload.find({
+      collection: "articles", draft: false, depth: 0, sort: ["-publishedAt", "id"], limit: 100, page, overrideAccess: false,
+      select: { slug: true, title: true, dek: true, category: true, publishedAt: true, updatedAt: true },
+    });
+    articles.push(...result.docs as ArticleListing[]);
+    page = result.nextPage;
+  }
+  return articles;
+});
+
+/** The same list for the Insights page, which shows the static articles if the CMS can’t be read. */
+export async function listPublishedArticles(): Promise<ArticleListing[]> {
+  try {
+    return await allPublishedArticles();
+  } catch {
+    console.error("Published website content could not be loaded.");
+    return [];
+  }
+}
 export const getPublishedArticle = cache(async (slug: string) => (await readPublished("articles", { slug: { equals: slug } }, 1))[0]);
 export const getPublishedPage = cache(async (path: string) => (await readPublished("marketing-pages", { path: { equals: path } }, 1))[0]);
 

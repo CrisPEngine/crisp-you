@@ -1,6 +1,7 @@
 import type { BlogPost } from "./blog";
 
-const updatedAt = "2026-12-29";
+const updatedAt = "2026-12-30";
+const checked = updatedAt;
 
 export const additionalBlogPosts: BlogPost[] = [
   {
@@ -15,6 +16,10 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "How the CRISP platform fits together", href: "/product" },
       { label: "Planning guide", href: "/free-ai-content-planner" },
       { label: "Calendars and CRISP", href: "/compare/content-calendar-vs-content-engine" },
+    ],
+    sources: [
+      { title: "How to write meta descriptions", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/appearance/snippet", checked },
+      { title: "Creating helpful, reliable, people-first content", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", checked },
     ],
     blocks: [
       { type: "paragraph", text: "“Content system” sounds like something you’d buy. It’s really a set of agreements: what’s true about the business, what matters now, who does what and how you’ll know it’s finished. You can write the first version by hand." },
@@ -35,13 +40,23 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "Draft", body: "Write it, with the search title and description at the same time." },
         { title: "Check", body: "Compare it with page one. Voice, facts and rules." },
       ] },
+      { type: "paragraph", text: "The search description is worth the extra five minutes, but don’t expect it to appear every time. Google mostly builds the text under a result from the page itself, and uses your description when it describes the page better. So write the first paragraph as carefully as the description.", cite: 1 },
       { type: "heading", text: "4. Name one approver", id: "approver" },
       { type: "paragraph", text: "Several people can comment. One person says yes, to one version. Write down who and when. If the text changes afterwards, ask again. This rule prevents more embarrassment than any style guide." },
       { type: "heading", text: "5. Record what happened", id: "record" },
       { type: "paragraph", text: "Keep a simple list: what was published, where, why you chose it and what came of it. After a few months it tells you which reasons were good ones." },
+      { type: "table", headers: ["Column", "An invented example, from a heating firm"], rows: [
+        ["What", "Service page: what an annual boiler service includes"],
+        ["Why we chose it", "Three callers asked in one week, and servicing is this year’s goal"],
+        ["Approved", "Version 3, by the owner, on 4 March"],
+        ["Live", "Checked on the website the same afternoon"],
+        ["What we noticed", "Fewer people ask what’s included. Too soon to say more"],
+      ] },
+      { type: "paragraph", text: "Keep “live” and “what we noticed” in separate rows. Publishing something and it working are different facts, and it’s easy to record the first and assume the second." },
+      { type: "paragraph", text: "Go back to old pages as well, and only change the date when you’ve changed something that matters. Google lists refreshing dates without a real update among its warning signs.", cite: 2 },
       { type: "try", text: "Write part one this afternoon and give yourself an hour. Then send it to a colleague and ask what’s missing. You’ll use their answer for years." },
       { type: "heading", text: "When to use software", id: "crisp" },
-      { type: "paragraph", text: "By hand, this works well for one or two pieces a month. It gets harder when more people are involved or when nobody has time to keep it up. CRISP runs the same five parts: Brand Brain for what’s true, the Idea Engine for what matters, then coordinated preparation, approval by revision and a record you can ask questions of." },
+      { type: "paragraph", text: "By hand, this works well for one or two pieces a month. It gets harder when more people are involved or when nobody has time to keep it up. CRISP runs the same five parts: Brand Brain for what’s true, the Idea Engine for what matters, then coordinated preparation, approval of a numbered revision and a record you can ask questions of." },
       { type: "faq", items: [
         { question: "How long does it take to set up?", answer: "The written version takes a few hours. Getting people to follow it takes a few pieces of work. Begin with a real article, so the system is shaped by something you needed anyway." },
         { question: "Do we need a content calendar as well?", answer: "If dates matter, yes. The calendar holds the when. This holds the what and the why." },
@@ -60,6 +75,9 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "Calendars and CRISP", href: "/compare/content-calendar-vs-content-engine" },
       { label: "How CRISP works", href: "/how-it-works" },
       { label: "Planning guide", href: "/free-ai-content-planner" },
+    ],
+    sources: [
+      { title: "Guidance on using generative AI content", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content", checked },
     ],
     blocks: [
       { type: "paragraph", text: "When marketing feels disorganised, the first instinct is to make a calendar. It helps for a while. Then the boxes need filling, and you’re back where you started, now with deadlines." },
@@ -80,9 +98,12 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "Date the review, not just the launch", body: "The approver’s diary decides when things go out. Put their slot in the calendar." },
         { title: "Leave gaps", body: "An empty week is honest. Filling it with something weak costs you the reader’s attention later." },
       ] },
+      { type: "paragraph", text: "There’s a search reason for leaving gaps too. Google warns that using AI to produce many pages without adding value for people may break its spam policies. A full calendar isn’t a reason to publish.", cite: 1 },
+      { type: "heading", text: "One launch, planned both ways", id: "example" },
+      { type: "paragraph", text: "An invented garden design studio wants to promote winter planning visits. The calendar version starts with dates: a post every Tuesday in January. By week three, the posts are about snowdrops. The engine version starts with a question: why don’t people book in winter? They think nothing can be done until spring. That gives the studio one article on what happens in a winter visit, a new paragraph on its services page and two posts that make the same point. Then the dates go in." },
       { type: "try", text: "Open next month’s calendar and write one reason beside each entry. Delete the ones where the reason is “we need something for that week”." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "CRISP is on the engine side. It recommends work, prepares it and holds it for approval. It doesn’t replace your calendar, so keep the one you like." },
+      { type: "paragraph", text: "CRISP is mainly on the engine side. It recommends work, prepares it and asks for approval. It also has a schedule for the work you make in it, shown as a list or a calendar. If your calendar holds launches, holidays and events as well, keep it." },
       { type: "faq", items: [
         { question: "Is a calendar enough for a small business?", answer: "It can be, if you already know what to write and have time to write it. If the calendar is always half empty or always late, look at how the work gets chosen and prepared." },
         { question: "Which should we set up first?", answer: "The list of ideas with reasons. Dates are easy to add once you know what you’re making." },
@@ -101,6 +122,12 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "ChatGPT and CRISP compared", href: "/compare/chatgpt-vs-crisp-content-engine" },
       { label: "CRISP for founders and small businesses", href: "/use-cases/founders" },
       { label: "Generator or system?", href: "/blog/ai-content-generator-vs-content-system" },
+    ],
+    sources: [
+      { title: "How your data is used to improve model performance", publisher: "OpenAI Help Center", url: "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance", checked },
+      { title: "What is the Model Context Protocol?", publisher: "Model Context Protocol", url: "https://modelcontextprotocol.io/docs/getting-started/intro", checked },
+      { title: "Connecting custom MCP servers in ChatGPT", publisher: "OpenAI Help Center", url: "https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt", checked },
+      { title: "Get started with custom connectors using remote MCP", publisher: "Claude Help Center", url: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", checked },
     ],
     blocks: [
       { type: "paragraph", text: "We make one of these tools, so read this with that in mind. We haven’t ranked products here, because the answer depends on what’s slowing you down. This is how we’d choose." },
@@ -126,9 +153,14 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "What’s available today?", body: "Separate what you can use now from what’s on the roadmap." },
         { title: "How do I leave?", body: "Check that you can take your work with you." },
       ] },
+      { type: "paragraph", text: "The first question has a real answer, and it can change with the plan you’re on. OpenAI, for example, says it may use conversations on its individual plans to train its models unless you opt out, and that by default it doesn’t for its business plans or its API. Check the current page for any assistant your team uses, and check which plan each person is on.", cite: 1 },
+      { type: "heading", text: "Can the tools work together?", id: "together" },
+      { type: "paragraph", text: "Ask whether a tool supports MCP, the Model Context Protocol. It’s an open standard that lets an AI assistant connect to other systems, so the assistant can use your business’s information without you pasting it in.", cite: 2 },
+      { type: "paragraph", text: "Your plan decides whether you can use it. When we checked, OpenAI listed custom MCP connections in ChatGPT for Business, Enterprise and Edu.", cite: 3 },
+      { type: "paragraph", text: "Anthropic listed custom connectors for every Claude plan, with one connector for free accounts. Both can change, so look before you buy anything on the strength of it.", cite: 4 },
       { type: "try", text: "Write down the last three marketing jobs you didn’t finish, and the point where each one stopped. If they stopped in the same place, that’s the tool you need." },
       { type: "heading", text: "When CRISP is the wrong choice", id: "crisp" },
-      { type: "paragraph", text: "If you need scheduling, images or a quick rewrite, other tools do those better. CRISP helps when you’re unsure what to work on, the facts matter and someone has to approve the result. You can also connect a supported AI assistant to it, so you don’t have to give up the one you like." },
+      { type: "paragraph", text: "If all you need is a quick rewrite, a design tool or a full social media suite, choose something made for that. CRISP helps when you’re unsure what to work on, the facts matter and someone has to approve the result. You can also connect a supported AI assistant to it, so you don’t have to give up the one you like." },
       { type: "faq", items: [
         { question: "Is a free tool enough?", answer: "Often, especially at the start. Pay when you can name what a paid tool would save you, or what mistake it would prevent." },
         { question: "How many tools should I use?", answer: "As few as you can. Every extra one is another place to explain your business and lose a version." },
@@ -147,6 +179,9 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "LinkedIn drafts in CRISP", href: "/features/linkedin-content-system" },
       { label: "Follow one opportunity through CRISP", href: "/demo" },
       { label: "Staying consistent on LinkedIn", href: "/blog/how-to-stay-consistent-on-linkedin" },
+    ],
+    sources: [
+      { title: "Optimizing for generative AI features on Google Search", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide", checked },
     ],
     blocks: [
       { type: "paragraph", text: "Cutting an article into eight pieces gives you eight fragments. Readers can tell. The better way to reuse an idea is to ask what different people need from it, then make one thing for each." },
@@ -167,9 +202,11 @@ export const additionalBlogPosts: BlogPost[] = [
         ["Comparing you with someone else", "Proof that you’ve thought about it", "A better service page"],
         ["Already spoke to you", "A reason to reply", "Email with one link"],
       ] },
+      { type: "heading", text: "Don’t turn it into ten near-identical pages", id: "one-page" },
+      { type: "paragraph", text: "It’s tempting to publish a separate page for every way someone might phrase the question. Google advises against making extra pages for variations of a query to influence rankings, and says you don’t need to break a page into small pieces for its AI features either. One good page with clear headings does the job. The month comes from different readers and different places, and not from rewording.", cite: 1 },
       { type: "try", text: "Take the best article on your site. Who hasn’t it helped yet? Make one small thing for that person this week." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "CRISP prepares an article, its search details and a social draft from the same research, so the facts agree. It can also recommend improving a page you already have. The email is yours to write, and you’ll know best what to say in it." },
+      { type: "paragraph", text: "CRISP prepares an article, its search details and a social draft from the same research, so they start from the same facts. It can also recommend improving a page you already have. The email is yours to write, and you’ll know best what to say in it." },
       { type: "faq", items: [
         { question: "Won’t people notice the repetition?", answer: "Most won’t see every piece. Those who do will notice repeated wording long before they notice a repeated idea." },
         { question: "How do I know when an idea is finished?", answer: "When the next piece would only say the same thing again. Go back to your customers’ questions and choose another." },
@@ -189,10 +226,14 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "Compare two drafts", href: "/features/brand-profile#proof" },
       { label: "How editorial review works", href: "/features/content-queue" },
     ],
+    sources: [
+      { title: "The four dimensions of tone of voice", publisher: "Nielsen Norman Group", url: "https://www.nngroup.com/articles/tone-of-voice-dimensions/", checked },
+    ],
     blocks: [
       { type: "paragraph", text: "When an AI draft sounds wrong, people blame the tone. Usually it’s the content. The draft doesn’t know what you’d leave out, what you’d insist on or what your customers already understand, so it says what anyone would say." },
       { type: "heading", text: "Voice is mostly choices", id: "choices" },
       { type: "paragraph", text: "Two plumbers can both be friendly. One explains what might go wrong before you ask. The other tells you not to worry. That’s the difference people remember, and it comes from what each one chooses to say." },
+      { type: "paragraph", text: "Tone still matters. Nielsen Norman Group describes it on four scales: formal or casual, serious or funny, respectful or irreverent, and matter-of-fact or enthusiastic. When it tested pairs of invented websites with 50 people in the United States, the tone did change how friendly and how formal each business seemed, by around half a point to a point on a five-point scale. That’s a real effect and a modest one. Choose a position on each scale, then spend the rest of your effort on what you say.", cite: 1 },
       { type: "heading", text: "Swap adjectives for instructions", id: "instructions" },
       { type: "table", headers: ["Instead of", "Write"], rows: [
         ["Friendly but professional", "Explain it as you would to a neighbour who’s about to spend real money"],
@@ -211,6 +252,13 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "Cover the logo", body: "Could a competitor publish this unchanged? If so, it needs a fact only you’d have." },
         { title: "Read it aloud", body: "Stop wherever you’d never say that to a customer." },
         { title: "Look for what’s missing", body: "The caveat you always give. The question you always ask. Put it back." },
+      ] },
+      { type: "heading", text: "One paragraph, before and after", id: "example" },
+      { type: "table", headers: ["", "An invented removals firm"], rows: [
+        ["Before", "“Moving house can be stressful, but our friendly, professional team is here to make it easy!”"],
+        ["The rule applied", "Say what usually goes wrong, and what we do about it"],
+        ["After", "“The kettle always ends up in the last box. Pack one bag for the first night, and keep it in your car.”"],
+        ["What changed", "The tone is a little warmer. The real difference is that the second one knows something"],
       ] },
       { type: "try", text: "Find an email that won you a customer. Underline the sentence that did it. That sentence belongs in your voice guide." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
@@ -234,6 +282,9 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "How editorial review works", href: "/features/content-queue" },
       { label: "Keeping a consistent brand voice", href: "/blog/ai-content-with-brand-voice" },
     ],
+    sources: [
+      { title: "CAP Code, section 3: Misleading advertising", publisher: "Advertising Standards Authority", url: "https://www.asa.org.uk/type/non_broadcast/code_section/03.html", checked },
+    ],
     blocks: [
       { type: "paragraph", text: "Clients hire consultants for judgement. Judgement is hard to show in a list of services, and easy to show in a good explanation. That’s why useful writing works so well for advisers, and why careless writing costs them more." },
       { type: "heading", text: "Begin with the first meeting", id: "first-meeting" },
@@ -248,6 +299,12 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "Get a second reader", body: "Ask a colleague what a competitor, a regulator and a current client would each object to." },
         { title: "Approve one version", body: "Then stop. An article edited after approval is an unapproved article." },
       ] },
+      { type: "paragraph", text: "The third step isn’t only good manners. In the UK, the CAP Code says marketers must hold documentary evidence for objective claims before they publish them. A sentence such as “our clients save 20% on average” needs a file behind it on the day it goes out, not on the day somebody asks. Your own profession may ask for more.", cite: 1 },
+      { type: "table", headers: ["What you’d like to say", "What it needs", "What you could say today"], rows: [
+        ["“Most businesses overpay”", "A study, or your own data", "“These are the three costs I check first, and why”"],
+        ["“We halve the time it takes”", "Records from real projects", "“This is where the time usually goes”"],
+        ["“The rules changed in April”", "A link to the rule itself", "The same sentence, with the link"],
+      ] },
       { type: "heading", text: "What to write about", id: "what" },
       { type: "table", headers: ["Type of piece", "Example", "Why it works"], rows: [
         ["The order of things", "What to sort out before you sell a business", "Shows how you think"],
@@ -257,7 +314,7 @@ export const additionalBlogPosts: BlogPost[] = [
       ] },
       { type: "try", text: "Look at your last three proposals. Find a paragraph you rewrote each time to explain the same idea. Publish that." },
       { type: "heading", text: "Where CRISP fits", id: "crisp" },
-      { type: "paragraph", text: "CRISP holds your rules, such as no valuations or no client names, and applies them to research, drafts and checks. Sources stay attached, and approval belongs to one exact revision. It doesn’t replace a compliance review, and it can’t supply your opinion." },
+      { type: "paragraph", text: "CRISP holds your rules, such as no valuations or no client names, and uses them in research, drafts and checks. Sources stay with the draft, and approval belongs to a numbered revision. The checks can miss things, so your own reading still matters. It doesn’t replace a compliance review, and it can’t supply your opinion." },
       { type: "faq", items: [
         { question: "Should I give away my best advice?", answer: "Give away the explanation. Clients pay you to apply it to their situation and to be there when it gets complicated." },
         { question: "Is LinkedIn or a blog better?", answer: "Put the full explanation somewhere you control, such as your website. Use LinkedIn to let people know it exists and to hear what they make of it." },
@@ -277,6 +334,9 @@ export const additionalBlogPosts: BlogPost[] = [
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
       { label: "Trust and control", href: "/trust" },
     ],
+    sources: [
+      { title: "CAP Code, section 3: Misleading advertising", publisher: "Advertising Standards Authority", url: "https://www.asa.org.uk/type/non_broadcast/code_section/03.html", checked },
+    ],
     blocks: [
       { type: "paragraph", text: "With three clients, everything important lives in the account lead’s head, and it works. With fifteen, someone new writes a cheerful post for the client who hates exclamation marks. Nobody was careless. The knowledge just wasn’t anywhere they could find it." },
       { type: "heading", text: "Find out where the knowledge lives", id: "knowledge" },
@@ -295,6 +355,15 @@ export const additionalBlogPosts: BlogPost[] = [
         { title: "Show what you checked", body: "Clients review faster when they can see the facts have been confirmed." },
         { title: "Ask one named person", body: "Copying in four people gets you four opinions and no decision." },
         { title: "Keep the answer", body: "Record who approved what, and when. You’ll need it once a year, and you’ll be very glad of it." },
+      ] },
+      { type: "paragraph", text: "Keep the evidence with the approval. Under the UK’s CAP Code, marketers must be able to show that a testimonial is genuine and hold contact details for the person who gave it. Objective claims need evidence before they’re published. If a client sends you a quote or a figure, ask for the proof on the same day, while they can still find it.", cite: 1 },
+      { type: "heading", text: "The first page to write for each client", id: "example" },
+      { type: "table", headers: ["Line", "An invented example: an independent garden designer"], rows: [
+        ["Never says", "Plant prices, “low maintenance” or “transform your space”"],
+        ["Always says", "What the garden will look like in its first winter"],
+        ["Needs a second look", "Anything about drainage or boundary walls"],
+        ["Approves", "The designer, by email, on Fridays"],
+        ["Evidence kept", "Photographer’s licence and written permission from each garden’s owner"],
       ] },
       { type: "heading", text: "What to ask of a tool", id: "tool" },
       { type: "table", headers: ["Ask", "Why it matters"], rows: [

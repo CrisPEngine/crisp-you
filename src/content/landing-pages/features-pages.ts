@@ -1,4 +1,5 @@
 import type { LandingPageContent } from "@/content/landing-page";
+import { state, statusSentence } from "@/content/roadmap";
 
 const parent = { label: "Product", href: "/product" };
 
@@ -8,7 +9,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
     parent,
     crumb: "LinkedIn drafts",
     seoTitle: "LinkedIn Drafts That Support Your Articles | CRISP",
-    description: "Prepare LinkedIn posts from work your team has already researched and approved, then approve one exact version. Direct publishing is in final checks.",
+    description: `Prepare LinkedIn posts from work your team has already researched, approve them and post them yourself. ${statusSentence("linkedin")}`,
     headline: "Give your LinkedIn posts something to say",
     heroCopy: "The best posts come from work you’ve already done. CRISP drafts a supporting post alongside each article, using the same research and the same rules.",
     sections: [
@@ -18,7 +19,16 @@ export const featureLandingPages: readonly LandingPageContent[] = [
         steps: [
           { title: "Do the thinking once", body: "The article settles the facts, the point of view and what you won’t claim." },
           { title: "Pull out one useful point", body: "The social draft makes a single point well. It doesn’t squeeze in the whole article." },
-          { title: "Post it yourself", body: "Edit it, add your own aside and publish from LinkedIn. Direct publishing from CRISP is in final checks." },
+          { title: "Post it yourself", body: `Approve it, add your own aside and publish from LinkedIn. ${statusSentence("linkedin")}` },
+        ],
+      },
+      {
+        type: "cards",
+        heading: "What you can do today, and what you can’t.",
+        cards: [
+          { title: "Prepare and approve", body: "Draft a supporting post from an article’s research, check it against your rules and approve a numbered version." },
+          { title: "Post it by hand", body: "Copy the approved text into LinkedIn, add an image if you want one and post it from your own account. CRISP won’t know it’s live unless you record it." },
+          { title: "Wait for direct publishing", body: `LinkedIn publishing is ${state("linkedin")}. We’re repeating the live delivery test, and we’ll confirm which account types it covers when that’s finished.` },
         ],
       },
       {
@@ -31,7 +41,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
             ["The post", "“Dreaming of a new kitchen? Our experts are here to help!”", "“Planning a new kitchen? List what stays before you choose what’s new.”"],
             ["What the reader gets", "A reminder that the firm exists", "Something to do this evening"],
             ["Where it leads", "The homepage", "The guide that explains the next step"],
-            ["What had to be checked", "Nothing, because it says nothing", "Nothing new. The article was already approved"],
+            ["What had to be checked", "Nothing, because it says nothing", "That it says the same thing as the approved article"],
           ],
         },
       },
@@ -46,7 +56,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can CRISP publish to LinkedIn?", answer: "Not as an available feature yet. Direct publishing is built, and we’re repeating the live delivery test before we offer it. Until then, you publish approved posts from LinkedIn or your existing tools." },
+      { question: "Can CRISP publish to LinkedIn?", answer: "Not yet. Direct publishing is built, and we’re repeating the live delivery test before we offer it. Until then, you publish approved posts from LinkedIn or your existing tools." },
       { question: "How often should we post?", answer: "As often as you have something useful to say. A steady pace you can keep is better than a busy fortnight followed by silence." },
     ],
     relatedLinks: [
@@ -93,12 +103,14 @@ export const featureLandingPages: readonly LandingPageContent[] = [
         cards: [
           { title: "Don’t show work you didn’t do", body: "A generated kitchen must never stand in for a real project." },
           { title: "Check the details", body: "Hands, tools, text and safety equipment are where mistakes hide." },
+          { title: "Say what it is", body: "If a reader could take it for a photograph of your work, tell them it isn’t." },
           { title: "Check the rights", body: "Read the image tool’s terms for commercial use before you publish." },
         ],
       },
     ],
     faq: [
-      { question: "Does CRISP make images?", answer: "Tell us what you need. If visual direction matters to your work, tell us when you request access and we’ll confirm what’s in scope." },
+      { question: "Does CRISP make images?", answer: "It can, where image generation is set up for your workspace. There’s a limit on how many it will make, and a person still has to choose and approve what’s used. We confirm whether it’s included when we agree your access." },
+      { question: "Can we use our own photographs?", answer: "Yes, and for real work you should. Generated images suit ideas and explanations. They should never stand in for a project, a place or a person." },
     ],
     relatedLinks: [
       { label: "Explore the product", href: "/product" },

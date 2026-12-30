@@ -29,13 +29,15 @@ export const freePlannerLandingPage: LandingPageContent = {
       steps: [
         { title: "Write down what’s true", body: "Your services, customers, voice, and the claims you’ll never make. One page is enough." },
         { title: "Choose one idea", body: "Put the reason next to it. If you can’t explain the choice in a sentence, choose again." },
+        { title: "Look for a page to fix first", body: "Often the quickest win is a page you already have. Read its search title and description as a stranger would, then the first paragraph. Correct what’s out of date before you write anything new." },
         { title: "Check before you polish", body: "Agree the facts and sources first. Rewriting is expensive once the wording is finished." },
         { title: "Name one approver", body: "One person approves one version. Record who and when, then publish." },
       ],
     },
   ],
   faq: [
-    { question: "Is there a free version of CRISP?", answer: "No. This guide is free to use. CRISP itself is available by request, with the scope, cost and terms agreed before any commitment." },
+    { question: "What does a filled-in row look like?", answer: "For a renovation firm: “How to plan a kitchen budget. Leads to kitchen projects, which we want more of. Asked on most first calls. We know which decisions move the price. A colleague can check it by Friday.” If any part is hard to write, that’s the part to settle first. The firm is made up." },
+    { question: "Is there a free version of CRISP?", answer: "This guide is free, and there’s nothing to download or sign up for. Access to CRISP’s new commercial plans is by request, with the scope, cost and terms agreed before you commit." },
     { question: "What does CRISP add to this?", answer: "It recommends ideas against what it knows about your business, prepares the research and draft, and keeps a record of approval." },
   ],
   relatedLinks: [

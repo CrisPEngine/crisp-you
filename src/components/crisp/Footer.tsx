@@ -1,6 +1,6 @@
 import type { EditorialLink } from "@/cms/public-content";
 import Link from "next/link";
-import { site, socialLinks } from "@/config/site";
+import { site, footerLinks } from "@/config/site";
 import { BrandMark } from "./BrandMark";
 import { CookiePreferencesTrigger } from "./ConsentProvider";
 
@@ -77,7 +77,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
               {site.proposition}
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5">
-              {socialLinks.map((item) => (
+              {footerLinks.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
