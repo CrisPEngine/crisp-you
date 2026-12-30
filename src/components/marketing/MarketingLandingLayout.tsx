@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { LandingPageContent, LandingSection } from "@/content/landing-page";
 import type { ShotId } from "@/content/northline";
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FaqAccordion } from "@/components/crisp/FaqAccordion";
@@ -107,7 +107,7 @@ export function MarketingLandingLayout({ page }: { page: LandingPageContent }) {
         heading={page.headline}
         body={page.heroCopy}
         breadcrumbs={[{ label: "Home", href: "/" }, page.parent, { label: page.crumb }]}
-        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "hero_cta_click" }}
+        primaryCta={{ label: cta.primary, href: cta.href, event: "hero_cta_click" }}
         secondaryCta={{ label: "See CRISP in action", href: "/demo" }}
       />
 

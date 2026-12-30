@@ -1,5 +1,6 @@
 import type { EditorialLink } from "@/cms/public-content";
 import Link from "next/link";
+import { sales, talkHref, talkLabel } from "@/config/commercial";
 import { site, footerLinks } from "@/config/site";
 import { BrandMark } from "./BrandMark";
 import { CookiePreferencesTrigger } from "./ConsentProvider";
@@ -13,7 +14,7 @@ const FOOTER_COLUMNS = [
       { label: "How CRISP works", href: "/how-it-works" },
       { label: "Integrations", href: "/integrations" },
       { label: "Roadmap", href: "/roadmap" },
-      { label: "Access & plans", href: "/pricing" },
+      { label: sales.pricingLabel, href: "/pricing" },
       { label: "Trust", href: "/trust" },
       { label: "Brand Brain", href: "/features/brand-profile" },
       { label: "Editorial review", href: "/features/content-queue" },
@@ -44,7 +45,7 @@ const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About CRISP", href: "/about" },
-      { label: "Request access", href: "/contact#request-access" },
+      { label: talkLabel, href: talkHref },
       { label: "Sign in", href: site.signInHref },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Cookies Policy", href: "/cookies" },

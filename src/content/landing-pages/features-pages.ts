@@ -1,3 +1,4 @@
+import { sales } from "../../config/commercial";
 import type { LandingPageContent } from "@/content/landing-page";
 import { state, statusSentence } from "@/content/roadmap";
 
@@ -115,7 +116,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
     relatedLinks: [
       { label: "Explore the product", href: "/product" },
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
-      { label: "See access & plans", href: "/pricing" },
+      { label: sales.pricingLink, href: "/pricing" },
     ],
   },
 ];

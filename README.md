@@ -12,6 +12,7 @@ npm run lint
 npm run typecheck
 npm run verify:routes
 npm run test:content
+npm run test:commercial
 npm run test:cms
 npm run build
 ```
@@ -22,6 +23,7 @@ Open [localhost:3000](http://localhost:3000). Environment variable names are in 
 | --- | --- |
 | `npm run verify:routes` | Every address, section link and file from the previous website, the sitemap and both llms files. Add `BASE_URL=http://localhost:3000` to request them from a running production build |
 | `npm run test:content` | Statuses come from one place, unsupported claims stay out, and articles have sources |
+| `npm run test:commercial` | The launch switch, plan catalogue rules, campaign details and both versions of the wording |
 | `npm run test:access`, `test:ascent`, `test:cms` | The request form, the scroll story and the CMS rules |
 | `npm run cms:rehearse` | Migrations and CMS tests against a temporary database |
 
@@ -34,13 +36,15 @@ Open [localhost:3000](http://localhost:3000). Environment variable names are in 
 | Articles | `src/content/blog.ts` and `src/content/blog-extra.ts` |
 | Solution, comparison and feature pages | `src/content/landing-pages/` |
 | Legal pages | `src/content/legal-pages.ts`, only with approved wording |
+| Whether the site is selling, and every button that depends on it | `src/config/commercial.ts`. See [commercial launch](docs/COMMERCIAL-LAUNCH.md) |
+| Prices, plans and allowances | Nowhere here. They come from the application’s approved catalogue |
 | Old section links | `src/content/legacy-anchors.ts`. The frozen record is `scripts/live-inventory.mjs` |
 
-More: [release steps](LAUNCH_CHECKLIST.md), [CMS runbook](docs/PAYLOAD.md) and [content API](docs/CONTENT-API.md).
+More: [release steps](LAUNCH_CHECKLIST.md), [commercial launch](docs/COMMERCIAL-LAUNCH.md), [CMS runbook](docs/PAYLOAD.md) and [content API](docs/CONTENT-API.md).
 
 ## Website enquiries: launch and recovery
 
-The public website has one form: **Request access** at `/contact#request-access`. Product, pricing and demo CTAs lead there. It collects a reply address and, optionally, one business goal (up to 1,200 characters). It does not create a product account, customer subscription, mailing-list contact or CMS lead. Privacy/legal email links open the visitor's email client. Optional analytics record interaction events after consent, never the reply address, note or enquiry reference. Declining analytics does not prevent a request.
+The public website has one form: **Talk to us** at `/contact#request-access`. Until the site is selling, the main button on every page leads there. Afterwards it stays as the way to contact us. It collects a reply address and, optionally, one business goal (up to 1,200 characters). It does not create a product account, customer subscription, mailing-list contact or CMS lead. Privacy/legal email links open the visitor's email client. Optional analytics record interaction events after consent, never the reply address, note or enquiry reference. Declining analytics does not prevent a request.
 
 **Delivery.** Keep the existing Resend account and its verified sending domain; make a separate domain-restricted sending-only credential for this website if one doesn't already exist. Do not share a broad application key or reconfigure the application's sending. In the website's Vercel project, set these server-side values:
 

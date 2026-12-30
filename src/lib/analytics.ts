@@ -16,6 +16,8 @@ export type AnalyticsEvent =
   | "access_request_email_open"
   | "access_request_accepted"
   | "signin_click"
+  /** A visitor chose a plan and left for the application. It doesn’t mean they registered or paid. */
+  | "plan_selected"
   // Legacy event aliases kept for compatibility
   | "cce_start_free_click"
   | "cce_login_click"
@@ -38,6 +40,10 @@ export type AnalyticsPayload = {
   location?: string;
   source?: string;
   consent_state?: ConsentState;
+  /** Public plan, offer and catalogue names. Never a price ID, an email address or an account. */
+  plan?: string;
+  offer?: string;
+  catalogue?: string;
 };
 
 export function getStoredConsent(): ConsentState {
@@ -97,6 +103,9 @@ export function trackEvent(
   if (properties?.destination) safePayload.destination = properties.destination;
   if (properties?.location) safePayload.location = properties.location;
   if (properties?.source) safePayload.source = properties.source;
+  if (properties?.plan) safePayload.plan = properties.plan;
+  if (properties?.offer) safePayload.offer = properties.offer;
+  if (properties?.catalogue) safePayload.catalogue = properties.catalogue;
 
   try {
     if (typeof window.gtag === "function") {

@@ -1,3 +1,4 @@
+import { sales } from "../../config/commercial";
 import type { LandingPageContent } from "@/content/landing-page";
 
 const parent = { label: "Solutions", href: "/use-cases" };
@@ -45,11 +46,11 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     faq: [
       { question: "Do I need to be good at writing?", answer: "No. You need to know your business. CRISP prepares the draft, and you correct anything that isn’t right before it goes further." },
       { question: "How much do I have to set up?", answer: "Start with what you sell, who you serve and what you never want to say. We set up Brand Brain with you, and you can add to it later." },
-      { question: "We already use an agency. Is this still useful?", answer: "It can be. CRISP gives you and your agency the same brief and a clear record of what was approved. Tell us how you work together when you request access." },
+      { question: "We already use an agency. Is this still useful?", answer: "It can be. CRISP gives you and your agency the same brief and a clear record of what was approved. Tell us how you work together and we’ll suggest who does what." },
     ],
     relatedLinks: [
       { label: "See a full example", href: "/demo" },
-      { label: "See access & plans", href: "/pricing" },
+      { label: sales.pricingLink, href: "/pricing" },
       { label: "Read: a content system for founders", href: "/blog/content-system-for-founders" },
     ],
   },
@@ -147,7 +148,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     faq: [
       { question: "Will it sound like me?", answer: "It works from the voice, examples and rules you provide, which gives it far more to go on than a one-line prompt. You’ll still want to edit, and the more specific your input, the less you’ll change." },
       { question: "Does CRISP check regulated content for compliance?", answer: "No. It checks a draft against your rules and is designed to flag unsupported claims. Your own compliance review still applies." },
-      { question: "Can it help with longer articles?", answer: "Yes, including the research behind them. Tell us which topics matter to your practice when you request access." },
+      { question: "Can it help with longer articles?", answer: "Yes, including the research behind them. Start with the topics that matter most to your practice." },
     ],
     relatedLinks: [
       { label: "Trust and control", href: "/trust" },
@@ -201,7 +202,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     finalCtaCopy: "Describe the client, who approves their work and where it’s published. We’ll reply by email about whether CRISP fits.",
     relatedLinks: [
       { label: "What Brand Brain holds", href: "/features/brand-profile" },
-      { label: "See access & plans", href: "/pricing" },
+      { label: sales.pricingLink, href: "/pricing" },
       { label: "Read: managing several brands", href: "/blog/multi-brand-content-management-for-agencies" },
     ],
   },

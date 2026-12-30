@@ -1,3 +1,5 @@
+import { sales, talkHref } from "./commercial";
+
 /**
  * CRISP canonical site configuration.
  * Canonical production domain: https://crisp.you
@@ -20,10 +22,8 @@ export const site = {
   loginUrl: "https://app.crispdigital.io/sign-in",
   // Every "Sign in" on the site opens the application itself. /login stays for old links and bookmarks.
   signInHref: "https://app.crispdigital.io/sign-in",
-  // Primary conversion path until C12 signup/trial/billing is independently verified
-  requestAccessHref: "/contact#request-access",
-  startUrl: "/contact#request-access",
-  billingUrl: "https://app.crispdigital.io/billing",
+  /** The enquiry form. Buttons use `cta.href`, which follows the launch switch. */
+  talkHref,
   contactUrl: "mailto:enquiries@crispdigital.io",
 } as const;
 
@@ -63,20 +63,9 @@ export const footerLinks = [
   { label: "CrisP Digital Insights", href: "https://www.crispdigital.io/insights" },
 ] as const;
 
-export const navLinks = [
-  { label: "Product", href: "/product" },
-  { label: "Demo", href: "/demo" },
-  { label: "Integrations", href: "/integrations" },
-  { label: "Solutions", href: "/use-cases" },
-  { label: "Access & plans", href: "/pricing" },
-  { label: "Insights", href: "/blog" },
-  { label: "Trust", href: "/trust" },
-] as const;
-
+/** The words and target of the main button follow the launch switch in commercial.ts. */
 export const cta = {
-  primary: "Request access",
-  secondary: "See the proof",
+  primary: sales.primary,
+  href: sales.primaryHref,
   signIn: "Sign in",
-  pricing: "See access & plans",
-  contact: "Request access",
 } as const;

@@ -6,7 +6,7 @@ import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { BrandProofComparison } from "@/components/crisp/BrandProofComparison";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Brand Brain: Your Business Context | CRISP",
@@ -44,7 +44,7 @@ export default function BrandProfilePage() {
         heading="Teach CRISP your business once."
         body="Brand Brain is the part of CRISP that knows you. It holds the facts, goals and limits that make marketing yours, and everything else in the platform reads from it. So can the AI assistants you connect."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Brand Brain" }]}
-        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "cce_feature_cta_click" }}
+        primaryCta={{ label: cta.primary, href: cta.href, event: "cce_feature_cta_click" }}
         secondaryCta={{ label: "Compare two drafts", href: "#proof" }}
       />
       <Section tone="alpine">

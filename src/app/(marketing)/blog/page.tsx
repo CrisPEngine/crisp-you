@@ -9,7 +9,7 @@ import { StructuredData } from "@/components/marketing/StructuredData";
 import { PageHero } from "@/components/crisp/PageHero";
 import { Section } from "@/components/crisp/Section";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Insights: Practical Marketing Guides | CRISP",
@@ -36,7 +36,7 @@ export default async function BlogPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights" }]}
         primaryCta={{
           label: cta.primary,
-          href: site.requestAccessHref,
+          href: cta.href,
           event: "cce_blog_cta_click",
         }}
         secondaryCta={{ label: "Compare two drafts", href: "/features/brand-profile#proof" }}

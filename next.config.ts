@@ -1,8 +1,10 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
+import { resolveSalesState } from "./src/config/commercial";
 import { isHostedPreview } from "./src/config/deployment";
 
 const nextConfig: NextConfig = {
+  env: { CRISP_SALES_STATE: resolveSalesState() },
   devIndicators: false,
   poweredByHeader: false,
   experimental: { globalNotFound: true, agentUpgrade: false },

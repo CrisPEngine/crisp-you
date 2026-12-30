@@ -1,3 +1,4 @@
+import { sales } from "../../config/commercial";
 import type { LandingPageContent } from "@/content/landing-page";
 
 export const freePlannerLandingPage: LandingPageContent = {
@@ -37,7 +38,7 @@ export const freePlannerLandingPage: LandingPageContent = {
   ],
   faq: [
     { question: "What does a filled-in row look like?", answer: "For a renovation firm: “How to plan a kitchen budget. Leads to kitchen projects, which we want more of. Asked on most first calls. We know which decisions move the price. A colleague can check it by Friday.” If any part is hard to write, that’s the part to settle first. The firm is made up." },
-    { question: "Is there a free version of CRISP?", answer: "This guide is free, and there’s nothing to download or sign up for. Access to CRISP’s new commercial plans is by request, with the scope, cost and terms agreed before you commit." },
+    { question: "Is there a free version of CRISP?", answer: `This guide is free, and there’s nothing to download or sign up for. CRISP itself is a commercial product. ${sales.buying}` },
     { question: "What does CRISP add to this?", answer: "It recommends ideas against what it knows about your business, prepares the research and draft, and keeps a record of approval." },
   ],
   relatedLinks: [

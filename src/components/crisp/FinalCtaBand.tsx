@@ -1,4 +1,5 @@
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
+import { sales, selling, talkHref, talkLabel } from "@/config/commercial";
 import { CrispButton } from "./Button";
 import { BrandMark } from "./BrandMark";
 
@@ -12,13 +13,15 @@ type FinalCtaBandProps = {
 };
 
 export function FinalCtaBand({
-  heading = "Add the layer your marketing is missing.",
-  body = "Tell us which tools you use and one thing you want more of. We’ll reply by email about where CRISP would start.",
+  heading,
+  body,
   primaryLabel = cta.primary,
-  primaryHref = site.requestAccessHref,
+  primaryHref = cta.href,
   secondaryLabel = "See CRISP in action",
   secondaryHref = "/demo",
 }: FinalCtaBandProps) {
+  // The words written for each page invite an enquiry. Once people can buy, one invitation fits every page.
+  const words = selling ? { heading: sales.bandHeading, body: sales.bandBody } : { heading: heading ?? sales.bandHeading, body: body ?? sales.bandBody };
   return (
     <section
       data-crisp-theme="mineral"
@@ -40,8 +43,8 @@ export function FinalCtaBand({
 
       <div className="crisp-container relative z-10">
         <div className="max-w-3xl">
-          <h2 className="crisp-h2">{heading}</h2>
-          <p className="crisp-body mt-4 max-w-[60ch] text-[#A8B9C4]">{body}</p>
+          <h2 className="crisp-h2">{words.heading}</h2>
+          <p className="crisp-body mt-4 max-w-[60ch] text-[#A8B9C4]">{words.body}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <CrispButton
               href={primaryHref}
@@ -55,6 +58,7 @@ export function FinalCtaBand({
             <CrispButton href={secondaryHref} variant="dark-ghost" size="lg">
               {secondaryLabel}
             </CrispButton>
+            {selling && <CrispButton href={talkHref} variant="dark-ghost" size="lg">{talkLabel}</CrispButton>}
           </div>
         </div>
       </div>

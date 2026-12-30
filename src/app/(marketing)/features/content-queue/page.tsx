@@ -7,7 +7,7 @@ import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { ShotExplorer } from "@/components/crisp/product/ShotExplorer";
 import { statusSentence } from "@/content/roadmap";
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Editorial Review and Human Approval | CRISP",
@@ -24,7 +24,7 @@ const life = [
 ] as const;
 
 const faq = [
-  { question: "What if two people need to approve?", answer: "Tell us how approval works in your business when you request access. We’ll confirm what CRISP supports for your team before you start." },
+  { question: "What if two people need to approve?", answer: "Tell us how approval works in your business. We’ll confirm what CRISP supports for your team before you start." },
   { question: "Can an approval be withdrawn?", answer: "Yes, before the work is delivered. After that, it’s in the other system and you change it there." },
   { question: "What do the checks miss?", answer: "Anything that takes real knowledge of the subject or the customer. A check can see that a claim has a source. It can’t tell you the source is out of date, or that a client would object. That’s what the reviewer is for." },
   { question: "Do small corrections need approving again?", answer: "If you edit the text in CRISP, yes. The change makes a new revision, and the earlier approval doesn’t carry over to publishing. It’s a small nuisance that prevents a much larger one." },
@@ -38,7 +38,7 @@ export default function ContentQueuePage() {
         heading="Spend your review time on judgement."
         body="Most reviewing is detective work: which version is this, where did that number come from, who changed the ending? CRISP answers those before you open the draft."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Editorial review" }]}
-        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "cce_feature_cta_click" }}
+        primaryCta={{ label: cta.primary, href: cta.href, event: "cce_feature_cta_click" }}
         secondaryCta={{ label: "See it in the demo", href: "/demo#execute" }}
       />
       <Section tone="snow">

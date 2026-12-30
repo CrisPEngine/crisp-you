@@ -1,4 +1,4 @@
-import { brand, site } from "@/config/site";
+import { cta, brand, site } from "@/config/site";
 import { BrandMark } from "./BrandMark";
 import { CrispButton } from "./Button";
 import styles from "./HomeHero.module.css";
@@ -22,8 +22,8 @@ export function HomeHero({ direction = "monumental" }: { direction?: "monumental
           <div className={styles.intro}>
             <p>CRISP connects brand knowledge, research and editorial review. Prepare brand-led drafts your team can approve and send to a supported CMS.</p>
             <div className={styles.actions}>
-              <CrispButton href={site.requestAccessHref} size="lg" event="hero_cta_click" eventProps={{ location: "hero_primary" }}>
-                Request access <span aria-hidden="true">↗</span>
+              <CrispButton href={cta.href} size="lg" event="hero_cta_click" eventProps={{ location: "hero_primary" }}>
+                {cta.primary} <span aria-hidden="true">↗</span>
               </CrispButton>
               <CrispButton href="/features/brand-profile#proof" variant={monumental ? "dark-secondary" : "secondary"} size="lg" event="hero_cta_click" eventProps={{ location: "hero_secondary_proof" }}>
                 See the proof <span aria-hidden="true">↓</span>

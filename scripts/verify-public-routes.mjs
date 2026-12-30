@@ -30,7 +30,7 @@ const sitePaths = (text) => [...new Set([...text.matchAll(/https:\/\/[^\s)<]+/g)
 check("inventory holds the 30 addresses that were live", livePaths.length !== 30 || repeated(livePaths).length ? `${livePaths.length} entries` : []);
 check("every live address is still in the sitemap registry", without(livePaths, sitemapPaths));
 check("no address is listed twice", repeated(sitemapPaths));
-check("no private or utility address is listed", sitemapPaths.filter((path) => /^\/(login|admin|api|editorial-preview|creative-review)(\/|$)/.test(path)));
+check("no private or utility address is listed", sitemapPaths.filter((path) => /^\/(login|admin|api|editorial-preview|creative-review|commercial-preview)(\/|$)/.test(path)));
 check("every live article keeps its publication date", Object.entries(liveArticleDates).filter(([slug, date]) => articles.find((post) => post.slug === slug)?.publishedAt !== date).map(([slug]) => slug));
 for (const { slug, anchors } of articles) {
   const aliases = legacyArticleAnchors[slug] ?? {};

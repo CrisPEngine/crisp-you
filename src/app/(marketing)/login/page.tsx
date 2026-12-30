@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { sales } from "@/config/commercial";
 import { site, cta } from "@/config/site";
 import { Section } from "@/components/crisp/Section";
 import { CrispButton } from "@/components/crisp/Button";
@@ -6,7 +7,7 @@ import { CrispButton } from "@/components/crisp/Button";
 export const metadata = createMetadata({
   title: "Sign in | CRISP",
   description:
-    "Sign in to your CRISP workspace at app.crispdigital.io or request access for your team.",
+    "Sign in to your CRISP workspace at app.crispdigital.io, or find out how to get started.",
   path: "/login",
   noIndex: true,
 });
@@ -22,8 +23,8 @@ export default function LoginPage() {
         </div>
         <div className="border-t border-[var(--color-mineral)] pt-8 md:border-l md:border-t-0 md:pl-14 md:pt-0">
           <h2 className="crisp-h3">New to CRISP?</h2>
-          <p className="mt-3 max-w-[42ch] text-[var(--color-muted)]">Access to the new commercial plans is by request, and checkout for them isn’t open yet. Tell us about your business and we’ll reply about fit.</p>
-          <CrispButton href={site.requestAccessHref} variant="secondary" size="lg" className="mt-6" event="hero_cta_click" eventProps={{ location: "login_page_request_access" }}>{cta.primary}</CrispButton>
+          <p className="mt-3 max-w-[42ch] text-[var(--color-muted)]">{sales.newHere}</p>
+          <CrispButton href={cta.href} variant="secondary" size="lg" className="mt-6" event="hero_cta_click" eventProps={{ location: "login_page_request_access" }}>{cta.primary}</CrispButton>
         </div>
       </div>
     </Section>

@@ -1,6 +1,6 @@
 import { BrandMark } from "../BrandMark";
 import { CrispButton } from "../Button";
-import { site } from "@/config/site";
+import { cta, site } from "@/config/site";
 import { example, ReviewLinks } from "./CreativeHeroes";
 import { AscentStage } from "./AscentStage";
 import styles from "./Ascent.module.css";
@@ -104,7 +104,7 @@ export function Ascent() {
         <div className={styles.outro}>
           <BrandMark variant="monogram" tone="obsidian" decorative className={styles.outroMark} />
           <p>Bring your own brief to CRISP.</p>
-          <CrispButton href={site.requestAccessHref} event="hero_cta_click" eventProps={{ location: "creative_v2_ascent" }}>Request access <span aria-hidden="true">↗</span></CrispButton>
+          <CrispButton href={cta.href} event="hero_cta_click" eventProps={{ location: "creative_v2_ascent" }}>{cta.primary} <span aria-hidden="true">↗</span></CrispButton>
         </div>
       </div>
       <ReviewLinks current="ascent" />

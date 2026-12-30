@@ -1,3 +1,4 @@
+import { sales } from "../config/commercial";
 import { blogPosts } from "./blog";
 import { compareLandingPages } from "./landing-pages/compare-pages";
 import { featureLandingPages } from "./landing-pages/features-pages";
@@ -24,10 +25,10 @@ export const coreRoutes: readonly PublicRoute[] = [
   core("/how-it-works", "How it works", "What CRISP prepares, what your team decides and where work stops for a person."),
   core("/integrations", "Integrations", "What connects today, what doesn’t yet and how AI is paid for."),
   core("/roadmap", "Roadmap", "The current status of every capability, with the date it was last checked."),
-  core("/pricing", "Access & plans", "How to get access, what’s included today and which plans are being designed."),
+  core("/pricing", sales.pricingLabel, sales.pricingSummary),
   core("/trust", "Trust", "Human approval, AI permissions, business data and what CRISP doesn’t claim."),
   core("/about", "About CRISP", "Why CRISP exists, who makes it and how Insights articles are written."),
-  core("/contact", "Request access", "Ask for access, or ask whether CRISP fits your business."),
+  core("/contact", "Talk to us", "Ask whether CRISP fits your business, or how to get started."),
 ];
 
 export const useCaseRoutes: readonly PublicRoute[] = [

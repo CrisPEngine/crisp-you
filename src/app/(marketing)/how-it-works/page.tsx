@@ -5,7 +5,7 @@ import { Disclosure } from "@/components/crisp/Disclosure";
 import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { journeySteps } from "@/content/northline";
-import { site } from "@/config/site";
+import { cta } from "@/config/site";
 
 export const metadata = createMetadata({ title: "How CRISP Works: Who Prepares and Who Decides | CRISP", description: "Who does what in CRISP: the preparation it takes on, the decisions that stay with your team and the points where work stops and waits for a person.", path: "/how-it-works" });
 
@@ -26,7 +26,7 @@ const week = [
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP coordinates the first, across your tools and your AI, so the people who know the business can spend their time on the second." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP coordinates the first, across your tools and your AI, so the people who know the business can spend their time on the second." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
       <Section tone="snow">
         <h2 className="crisp-h2">Who does what.</h2>
         <div className="crisp-duties mt-8" role="table" aria-label="Who does what at each stage">

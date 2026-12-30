@@ -2,10 +2,12 @@ import Link from "next/link";
 import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { createMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/crisp/PageHero";
+import { StatusTag } from "@/components/crisp/StatusTag";
+import { modules } from "@/content/roadmap";
 import { Section } from "@/components/crisp/Section";
 import { Disclosure } from "@/components/crisp/Disclosure";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
-import { site, cta } from "@/config/site";
+import { cta } from "@/config/site";
 
 export const metadata = createMetadata({
   title: "Solutions & Use Cases | CRISP",
@@ -65,7 +67,7 @@ export default function UseCasesPage() {
         heading="Start with the problem you recognise."
         body="CRISP is for businesses with real expertise and limited marketing time. These are the situations it’s built for, and what it would do first in each one."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
-        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "hero_cta_click" }}
+        primaryCta={{ label: cta.primary, href: cta.href, event: "hero_cta_click" }}
         secondaryCta={{ label: "See CRISP in action", href: "/demo" }}
         photo={{ src: "/brand/imagery/ascent/sequence/approach-wide.webp", position: "78% 40%" }}
       />
@@ -95,6 +97,13 @@ export default function UseCasesPage() {
           <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong choice for hundreds of pages a week.</dd></div>
           <div><dt>Nobody can review the work</dt><dd>Approval by a person is part of how it works. Someone needs an hour now and then to read and decide.</dd></div>
         </dl>
+      </Section>
+      <Section tone="mineral">
+        <div className="crisp-split-head">
+          <h2 className="crisp-h2">All of this is CRISP Core.</h2>
+          <p className="crisp-body text-[var(--color-glacier)]">You don’t need an optional module for anything on this page. Two are planned for businesses that want to go further.</p>
+        </div>
+        <dl className="crisp-direction mt-9">{modules.map(({ id, name, outcome, limit, status }) => <div key={id}><dt>{name}<StatusTag status={status} surface="dark" /></dt><dd>{outcome} {limit}</dd></div>)}</dl>
       </Section>
       <JourneyLinks page="/use-cases" routes={["demo", "product", "pricing"]} />
       <FinalCtaBand heading="Tell us which one is yours." body="One sentence about the problem is enough to begin. We’ll reply about whether CRISP can help with it now." />

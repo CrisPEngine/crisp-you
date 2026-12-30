@@ -19,6 +19,8 @@ import {
   setStoredConsent,
   type ConsentState,
 } from "@/lib/analytics";
+import { selling } from "@/config/commercial";
+import { forgetAttribution, keepAttribution, noteArrival, publicAddress } from "@/lib/attribution";
 
 type ConsentContextValue = {
   consent: ConsentState;
@@ -62,6 +64,7 @@ export function ConsentProvider({
 }) {
   const mounted = useIsMounted();
   const [consent, setConsent] = useState<ConsentState>(() => getStoredConsent());
+  const [measuring, setMeasuring] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const preferenceButton = useRef<HTMLElement | null>(null);
   const essentialButton = useRef<HTMLButtonElement>(null);
@@ -91,6 +94,17 @@ export function ConsentProvider({
     }
   }, [consent]);
 
+  // Analytics tools read the page address themselves, so it’s cleaned before any of them load.
+  useEffect(() => {
+    noteArrival();
+    if (consent !== "accepted") return;
+    keepAttribution();
+    const clean = publicAddress(window.location.href);
+    if (clean !== window.location.href) window.history.replaceState(window.history.state, "", clean);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMeasuring(true);
+  }, [consent]);
+
   const acceptAll = useCallback(() => {
     setStoredConsent("accepted");
     if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: false });
@@ -101,6 +115,7 @@ export function ConsentProvider({
 
   const rejectNonEssential = useCallback(() => {
     setStoredConsent("rejected");
+    forgetAttribution();
     if (gaMeasurementId) Object.assign(window, { [`ga-disable-${gaMeasurementId}`]: true });
     setConsent("rejected");
     toast("Saved. Only essential storage is used.");
@@ -121,7 +136,7 @@ export function ConsentProvider({
       {children}
 
       {/* Non-essential analytics only mount after explicit consent */}
-      {analyticsEnabled && mounted && consent === "accepted" ? (
+      {analyticsEnabled && mounted && measuring && consent === "accepted" ? (
         <>
           <Analytics beforeSend={(event) => getStoredConsent() === "accepted" ? event : null} />
           <SpeedInsights beforeSend={(event) => getStoredConsent() === "accepted" ? event : null} />
@@ -141,7 +156,7 @@ export function ConsentProvider({
           >
             <div className="crisp-container flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between">
               <p className="text-sm leading-5 text-[#A8B9C4]">
-                <strong className="text-[#F5F4ED]">Optional analytics?</strong> They show us how the site is used.{" "}
+                <strong className="text-[#F5F4ED]">{selling ? "Optional analytics and campaign measurement?" : "Optional analytics?"}</strong> {selling ? "They show us how the site is used and what brought you here." : "They show us how the site is used."}{" "}
                 <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies Policy</Link>
               </p>
               <div className="flex items-center gap-2">

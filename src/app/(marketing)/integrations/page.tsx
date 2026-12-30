@@ -11,7 +11,8 @@ import { SectionViewEvent } from "@/components/crisp/SectionViewEvent";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { IntelligenceLayer } from "@/components/crisp/IntelligenceLayer";
 import { roadmapReviewed, stage, statusMeaning, statusSentence, type CapabilityId, type Stage } from "@/content/roadmap";
-import { site } from "@/config/site";
+import { sales } from "@/config/commercial";
+import { cta } from "@/config/site";
 
 const staticMetadata = createMetadata({ title: "Integrations: AI Assistants, Social and CMS | CRISP", description: "Connect Claude, ChatGPT, Facebook, Instagram and your CMS to CRISP. See what works today, what’s still being verified and how AI costs are kept separate.", path: "/integrations" });
 
@@ -29,9 +30,9 @@ const systems: readonly { id: CapabilityId; name: string; what: string; limit: s
   { id: "x", name: "X", what: "Publishing approved posts to X.", limit: "Not available. X charges for access, so we’ll add it when the cost makes sense for customers." },
 ];
 
-const funding: readonly { name: string; status: Stage | "Agreed with your access"; rows: readonly (readonly [string, string])[] }[] = [
+const funding: readonly { name: string; status: Stage | typeof sales.managedAiLabel; rows: readonly (readonly [string, string])[] }[] = [
   { name: "Your own assistant, through MCP", status: stage("mcp"), rows: [["What it’s for", "Asking questions and preparing work in the assistant you already know."], ["Who pays for the AI", "You do, through your plan with the assistant’s provider."], ["What it can’t do", "Your subscription doesn’t power work that CRISP runs when you’re not in the conversation."]] },
-  { name: "AI managed by CRISP", status: "Agreed with your access", rows: [["What it’s for", "Work CRISP runs inside your workspace, such as research and drafting."], ["Who pays for the AI", "It’s part of what we agree with you."], ["What it can’t do", "It isn’t unlimited. The new plans will carry a clear allowance."]] },
+  { name: "AI managed by CRISP", status: sales.managedAiLabel, rows: [["What it’s for", "Work CRISP runs inside your workspace, such as research and drafting."], ["Who pays for the AI", sales.managedAi], ["What it can’t do", "It isn’t unlimited. There’s an allowance, and it isn’t shared with your own assistant."]] },
   { name: "Your own AI key", status: stage("byok"), rows: [["What it’s for", "The work CRISP runs itself, billed to your account with an AI provider."], ["Who pays for the AI", "You would, directly."], ["What it can’t do", "Anything yet. It isn’t available."]] },
 ];
 
@@ -44,7 +45,7 @@ const handover = [
 
 const faq = [
   { question: "Can Claude or ChatGPT approve or publish through CRISP?", answer: "Connecting an assistant doesn’t give it permission to approve or publish. It isn’t granted because the assistant asks for it. You decide what the connection includes, and you can withdraw it." },
-  { question: "If I pay for ChatGPT or Claude, is CRISP’s AI free?", answer: "No. Your plan covers the conversations you have in that assistant, including the ones that use CRISP. Work that CRISP runs by itself uses AI that we manage, and we agree what’s included with your access." },
+  { question: "If I pay for ChatGPT or Claude, is CRISP’s AI free?", answer: `No. Your plan covers the conversations you have in that assistant, including the ones that use CRISP. Work that CRISP runs by itself uses AI that we manage. ${sales.managedAi}` },
   { question: "We use a CMS that isn’t listed. Is CRISP still useful?", answer: "Yes. Brand Brain, opportunities, planning, review, the Inbox and your AI connection don’t depend on a CMS. You’d move approved website work across yourself. Tell us what you use, because it helps us decide what to connect next." },
   { question: "Does CRISP replace our scheduler, analytics or CRM?", answer: "No. CRISP has a schedule for its own approved work, which isn’t the same as a full social media suite. It recommends, coordinates and checks marketing work. It isn’t a customer database or a reporting suite, and we’ll tell you what it does and doesn’t connect to before you start." },
   { question: "What does “planned” mean?", answer: "We intend to build it and it isn’t available. We don’t give dates for planned connections, and you shouldn’t choose CRISP on the strength of one." },
@@ -56,7 +57,7 @@ export default async function IntegrationsPage() {
   return (
     <>
       <PageViewTracker event="integration_detail_view" props={{ page: "/integrations" }} />
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Your stack stays. The gaps between it close." body="CRISP doesn’t want to be your CMS, your scheduler or your AI assistant. It connects to the ones you’ve chosen, gives them the same knowledge of your business and coordinates what happens next." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Your stack stays. The gaps between it close." body="CRISP doesn’t want to be your CMS, your scheduler or your AI assistant. It connects to the ones you’ve chosen, gives them the same knowledge of your business and coordinates what happens next." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
       <IntelligenceLayer page="/integrations" />
       <Section tone="alpine" id="systems" className="scroll-mt-16">
         <div className="crisp-split-head">
@@ -80,7 +81,7 @@ export default async function IntegrationsPage() {
           {funding.map(({ name, status, rows }) => (
             <div key={name}>
               <h3>{name}</h3>
-              {status === "Agreed with your access" ? <p className="font-display font-semibold">{status}</p> : <StatusTag status={status} surface={status === "Available" ? "dark" : "light"} />}
+              {status === sales.managedAiLabel ? <p className="font-display font-semibold">{status}</p> : <StatusTag status={status as Stage} surface={status === "Available" ? "dark" : "light"} />}
               <dl>{rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
             </div>
           ))}

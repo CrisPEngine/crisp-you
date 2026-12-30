@@ -19,7 +19,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
   const emailField = useRef<HTMLInputElement>(null);
   const confirmation = useRef<HTMLHeadingElement>(null);
   const attempt = useRef<{ requestId: string; email: string; workflow: string }>(null);
-  const subject = "CRISP access request";
+  const subject = "CRISP enquiry";
   const address = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}`;
   const draft = workflow.trim();
   const email = draft ? `${address}&body=${encodeURIComponent(draft)}` : address;
@@ -105,7 +105,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
         </div>
       ) : (
         <>
-          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Request access to CRISP" : "Email an access request"}</h2>
+          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Talk to us about CRISP" : "Email us about CRISP"}</h2>
           {preview && !serverDelivery && (
             <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>This is a preview of the site.</strong> The request form is switched off here. The button below opens your own email app instead.</p>
           )}

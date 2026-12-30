@@ -1,3 +1,5 @@
+import { selling } from "../config/commercial";
+
 /**
  * The capability registry: what CRISP can do today, what is being verified or built, and what is planned.
  * This is the only place a status is set. Every page, FAQ, llms file and schema reads from it, and
@@ -32,8 +34,9 @@ const capabilities: readonly RoadmapItem[] = [
   { id: "linkedin", name: "LinkedIn publishing", phrase: "LinkedIn publishing", status: "Final verification", outcome: "Send approved posts straight to LinkedIn.", detail: "It’s built. We’re repeating the live delivery test before we call it available. Until then, you post approved drafts yourself." },
   { id: "payload", name: "Payload CMS drafts", phrase: "draft delivery to Payload CMS", status: "Final verification", outcome: "Have approved work waiting in your CMS.", detail: "A draft arrives in Payload and CRISP reads it back to confirm what was saved. We’re still verifying the exact revision, edits made at the same time and the receipt." },
   { id: "cms-publish", name: "Controlled CMS publishing", phrase: "publishing from CRISP to a live website", status: "In development", outcome: "Take an approved draft live as a deliberate step.", detail: "This is separate from delivering a draft. It needs its own permission, its own approval and a confirmation from the CMS." },
-  { id: "ai-funding", name: "AI allowances and budgets", phrase: "self-managed AI allowances and budgets", plural: true, status: "In development", outcome: "Know what the AI work will cost before it runs.", detail: "Clear limits on the work CRISP runs itself, so usage can’t drift past what you agreed." },
-  { id: "checkout", name: "Onboarding and checkout for the new plans", phrase: "checkout for the new commercial plans", status: "In development", outcome: "Choose a plan and set it up online.", detail: "Existing customers can already sign in. Buying one of the new commercial plans online isn’t open yet." },
+  // These two follow the launch switch: the launch gate requires both to be verified first.
+  { id: "ai-funding", name: "AI allowances and budgets", phrase: "self-managed AI allowances and budgets", plural: true, status: selling ? "Available" : "In development", outcome: "Know what the AI work will cost before it runs.", detail: "Clear limits on the work CRISP runs itself, so usage can’t drift past what you agreed." },
+  { id: "checkout", name: "Buying a plan online", phrase: "buying a plan online", status: selling ? "Available" : "In development", outcome: "Choose a plan and set it up yourself.", detail: selling ? "Create an account, pay on a secure checkout and set up your workspace." : "Existing customers can already sign in. New customers talk to us first, and we set up the workspace together." },
 
   { id: "insights", name: "CRISP Insights", phrase: "CRISP Insights", status: "Planned", outcome: "See what the work achieved.", detail: "Wider reporting that brings results back to the opportunity that prompted the work, so the next decision is better informed." },
   { id: "competitors", name: "Competitor monitoring", phrase: "competitor monitoring", status: "Planned", outcome: "Hear about a change while you can still respond.", detail: "Follow the competitors you name and see what changed, with a reason it might matter to you." },
@@ -48,19 +51,25 @@ export const available = at("Available");
 export const building = at("Final verification", "In development");
 export const planned = at("Planned");
 
-/** Two larger products, described in the order they would arrive. */
+/**
+ * What a customer buys: the available parts of CRISP Core. Optional modules are separate, and planned.
+ * Paying online is how someone buys the platform, so it isn’t listed as part of it.
+ */
+export const core = available.filter(({ id }) => id !== "checkout");
+
+/** Optional modules. Each will use the same Brand Brain, approvals, connections and usage limits as CRISP Core. */
 export const modules = [
   {
     id: "reviews", name: "CRISP Reviews", phrase: "CRISP Reviews", status: "Planned",
     outcome: "Hear what customers keep telling you.",
-    does: ["Read the review sources you authorise", "Find the issues that come up again and again", "Flag the reviews that need someone today", "Prepare replies, and ideas for content that answers the problem"],
-    limit: "Which review sources it can read, and whether it can reply directly, depends on what each platform allows. Where it can’t reply, you’d post the prepared answer yourself.",
+    does: ["Read the review sources you authorise", "Find the issues that come up again and again", "Flag the reviews that need someone today", "Suggest replies, and send useful findings to the opportunities you already review"],
+    limit: "It will start with a small number of authorised sources. Replying directly depends on what each platform allows. Where it can’t, you’d post the suggested reply yourself.",
   },
   {
     id: "growth", name: "CRISP Growth", phrase: "CRISP Growth", status: "Planned",
     outcome: "See where the next customers could come from.",
-    does: ["Compare what competitors offer with what you do", "Follow changes in what people search for", "Look at how your own pages and posts perform", "Turn what it finds into opportunities, with reasons"],
-    limit: "It will recommend where to concentrate. It won’t promise rankings, traffic or revenue.",
+    does: ["Compare what competitors offer with what you do", "Follow changes in what people search for", "Look at how your own pages and posts perform", "Put what it finds in order, and coordinate the work you choose"],
+    limit: "It will start with analysis you ask for. Scheduled checks come later, once they’ve proved useful and affordable. It won’t promise rankings, traffic or revenue.",
   },
 ] as const satisfies readonly { id: CapabilityId; name: string; phrase: string; status: Stage; outcome: string; does: readonly string[]; limit: string }[];
 

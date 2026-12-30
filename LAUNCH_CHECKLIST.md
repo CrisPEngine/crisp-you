@@ -4,11 +4,12 @@ The site is live at `crisp.you`. These steps replace it with a new version and c
 
 ## Before
 
-1. Checks pass on the exact commit: `npm ci`, `lint`, `typecheck`, `verify:routes`, `test:content`, `test:access`, `test:ascent`, `test:cms`, `build`.
+1. Checks pass on the exact commit: `npm ci`, `lint`, `typecheck`, `verify:routes`, `test:content`, `test:commercial`, `test:access`, `test:ascent`, `test:cms`, `build`.
 2. The owner has looked at the preview for that commit, on a phone and a computer, and approved it.
 3. Note the current production deployment. That's the one to go back to.
-4. In the website's Vercel project, Production scope only, set the four `WEBSITE_ACCESS_DELIVERY_*` values described in the [README](README.md). `WEBSITE_ACCESS_DELIVERY_PREVIEW_TEST` must be absent. Leave every CMS setting off.
-5. Check that analytics variables are the ones already in use. Don't create new ones.
+4. `WEBSITE_COMMERCIAL_LAUNCH` is absent or `false`, unless this release is the commercial launch described below.
+5. In the website's Vercel project, Production scope only, set the four `WEBSITE_ACCESS_DELIVERY_*` values described in the [README](README.md). `WEBSITE_ACCESS_DELIVERY_PREVIEW_TEST` must be absent. Leave every CMS setting off.
+6. Check that analytics variables are the ones already in use. Don't create new ones.
 
 ## Release
 
@@ -26,6 +27,26 @@ The site is live at `crisp.you`. These steps replace it with a new version and c
 ## Go back
 
 If the home page, sign-in or the form fails and can't be fixed in a few minutes, use Vercel's Instant Rollback to the deployment noted earlier. Then revert the merge on `main`, so the next deployment doesn't bring the problem back. To stop only the form, set `WEBSITE_ACCESS_DELIVERY_ENABLED=false` and redeploy: the page offers email in its place.
+
+## Commercial launch: start selling
+
+Releasing the website and starting to sell are two decisions. The website can go live first, with "Talk to us" as its main button.
+
+Set `WEBSITE_COMMERCIAL_LAUNCH=true` in Production only when the owner has every line of this in writing:
+
+1. The plans, prices, allowances and founding offer are approved, and the application publishes them at the address in [the interface](docs/COMMERCIAL-LAUNCH.md).
+2. A new person can register, confirm their email address, recover a lost sign-in, choose the offer they saw, pay in test mode, reach a working workspace, do one useful piece of work and cancel. Each limit is enforced.
+3. A failed payment, an abandoned checkout, a repeated payment notice and an expired offer have each been tested.
+4. The Terms, Privacy and Cookies pages carry the approved subscription and campaign wording.
+5. The old plans no longer appear to new customers in the application, and existing customers keep theirs.
+
+Then redeploy the approved commit. A build without a valid catalogue fails and leaves the current site up. Afterwards:
+
+1. On `/pricing`, compare every price, allowance and term with the approved catalogue.
+2. Choose each plan and confirm that the application shows the same plan and price. Make one authorised purchase, then cancel and refund it.
+3. Send the enquiry form once. It stays available.
+
+To stop selling at once, set `checkout` to `closed` in the catalogue: the buttons become "Talk to us" after about five minutes and one more visit. To take prices down, set `WEBSITE_COMMERCIAL_LAUNCH=false` and redeploy.
 
 ## Search, in the weeks after
 

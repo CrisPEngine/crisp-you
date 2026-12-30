@@ -501,14 +501,68 @@
 .crisp-safeguards p:nth-of-type(2) { padding-left: 1rem; border-left: 4px solid var(--color-summit); }
 @media (min-width: 900px) { .crisp-safeguards > li { grid-template-columns: .9fr 1fr 1.35fr; } }
 
-/* Access & plans: forthcoming plans, outlined so they never look like something on sale. */
-.crisp-plans { display: grid; gap: var(--space-4); }
-.crisp-plans > div { padding: var(--space-5); border: 1px dashed var(--color-muted); }
-.crisp-plans dt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; font: 700 clamp(1.9rem, 3.2vw, 2.8rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
-.crisp-plans dt span { font: 600 .9rem/1.4 var(--font-display); letter-spacing: 0; color: var(--color-muted); }
-.crisp-plans dd { margin-top: var(--space-4); color: var(--color-muted); max-width: 44ch; }
-.crisp-plans dd strong { display: block; margin-bottom: .4rem; font: 600 1.15rem/1.35 var(--font-display); color: var(--color-mineral); }
-@media (min-width: 900px) { .crisp-plans { grid-template-columns: repeat(3, 1fr); } .crisp-plans > div { padding: var(--space-6); } }
+/* CRISP Core is solid. Optional modules are outlined, so they never look like something on sale. */
+.crisp-core { display: grid; gap: 2px; }
+.crisp-core > div { padding: var(--space-5); }
+.crisp-core h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font: 700 clamp(1.9rem, 3.2vw, 2.8rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.crisp-core h3 > span { letter-spacing: 0; }
+.crisp-core ul { list-style: none; margin-top: var(--space-4); }
+.crisp-core li { padding-block: .7rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.crisp-core-main { background: var(--color-mineral); color: var(--color-alpine); }
+.crisp-core-main > p { margin-top: .8rem; max-width: 46ch; font: 600 1.2rem/1.35 var(--font-display); }
+.crisp-core-main li strong { display: block; font: 600 1.05rem/1.35 var(--font-display); }
+.crisp-core-main li span { display: block; margin-top: .15rem; font-size: .95rem; color: var(--color-glacier); }
+.crisp-core-module { border: 1px dashed var(--color-muted); }
+.crisp-core-module h3 { margin-bottom: .7rem; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.crisp-core-module > p { margin-top: .9rem; font: 600 1.15rem/1.35 var(--font-display); }
+.crisp-core-module .crisp-arrow-link { margin-top: .6rem; }
+.crisp-core-shared { display: grid; gap: .3rem 1.5rem; padding: 1.1rem var(--space-5); background: var(--color-summit); color: var(--color-mineral); }
+.crisp-core-shared strong { font: 700 1.3rem/1.2 var(--font-display); letter-spacing: var(--tracking-section); }
+@media (min-width: 700px) { .crisp-core { grid-template-columns: 1fr 1fr; } .crisp-core-main, .crisp-core-shared { grid-column: 1 / -1; } .crisp-core-main ul { columns: 2; column-gap: 2.5rem; } .crisp-core-main li { break-inside: avoid; } .crisp-core-shared { grid-template-columns: auto 1fr; align-items: baseline; } }
+@media (min-width: 1100px) { .crisp-core { grid-template-columns: 1.7fr 1fr 1fr; } .crisp-core-main { grid-column: auto; } .crisp-core > div { padding: var(--space-6); } .crisp-core-shared { padding-inline: var(--space-6); } }
+
+/* Plan selector. Columns share one rule so prices, buttons and limits line up. */
+.crisp-choose fieldset { display: inline-flex; align-items: center; margin-bottom: var(--space-5); border: 0; }
+.crisp-choose legend { float: left; margin-right: 1rem; font: 600 1rem/1.3 var(--font-display); }
+.crisp-choose label { position: relative; cursor: pointer; }
+.crisp-choose label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.crisp-choose label span { display: grid; place-items: center; min-height: 44px; padding-inline: 1.3rem; border: 1px solid var(--color-mineral); font: 600 1rem/1 var(--font-display); transition: background-color var(--motion-fast) var(--ease-crisp), color var(--motion-fast) var(--ease-crisp); }
+.crisp-choose label + label span { border-left: 0; }
+.crisp-choose input:checked + span { background: var(--color-mineral); color: var(--color-alpine); }
+.crisp-choose input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.crisp-choose-plans { display: grid; gap: 2px; list-style: none; }
+.crisp-choose-plans > li { display: grid; align-content: start; gap: var(--space-5); padding: var(--space-5); background: var(--color-alpine); }
+.crisp-choose-plans > li[data-recommended] { background: var(--color-mineral); color: var(--color-alpine); }
+.crisp-choose-plans h3 { font: 700 clamp(1.8rem, 2.8vw, 2.5rem)/1 var(--font-display); letter-spacing: var(--tracking-section); }
+.crisp-choose-plans h3 ~ p:last-child { margin-top: .7rem; max-width: 34ch; }
+.crisp-choose-price strong { font: 700 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.crisp-choose-note { margin-top: .5rem; font: 600 .95rem/1.45 var(--font-display); }
+[data-recommended] .crisp-choose-note { color: var(--color-summit); }
+.crisp-choose-plans dl > div { padding-block: .75rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.crisp-choose-plans dt { font: 600 .95rem/1.4 var(--font-display); }
+.crisp-choose-plans dd span { display: block; font-size: .92rem; opacity: .82; }
+.crisp-choose-plans dd span + span { margin-top: .35rem; }
+.crisp-choose-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.4rem; border-radius: var(--radius-control); background: var(--color-summit); color: var(--color-mineral); font: 600 1rem/1.35 var(--font-display); justify-self: start; }
+.crisp-choose-button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.crisp-choose-button:active { scale: .985; }
+.crisp-choose-plans .crisp-button { justify-self: start; }
+.crisp-choose-closed { margin-top: var(--space-4); font: 600 1.1rem/1.4 var(--font-display); }
+@media (min-width: 1000px) {
+  .crisp-choose-plans { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(4, auto); }
+  .crisp-choose-plans > li { grid-row: span 4; grid-template-rows: subgrid; padding: var(--space-6); }
+  .crisp-choose-plans[data-count="4"], .crisp-choose-plans[data-count="5"], .crisp-choose-plans[data-count="6"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+}
+
+/* Six things to look for in the demo. */
+.crisp-look { counter-reset: look; display: grid; gap: 0 2.5rem; list-style: none; }
+.crisp-look li { counter-increment: look; border-top: 1px solid var(--color-mineral); }
+.crisp-look a { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 0; height: 100%; padding-block: 1.1rem; }
+.crisp-look a::before { content: counter(look); grid-row: 1 / 3; font: 700 2rem/1 var(--font-display); }
+.crisp-look strong { font: 600 1.2rem/1.3 var(--font-display); letter-spacing: -.015em; }
+.crisp-look span { color: var(--color-muted); }
+.crisp-look a:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+@media (min-width: 700px) { .crisp-look { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .crisp-look { grid-template-columns: repeat(3, 1fr); } }
 
 /* Two ways to bring AI, side by side. */
 .crisp-funding { display: grid; gap: 2px; margin-top: var(--space-6); }

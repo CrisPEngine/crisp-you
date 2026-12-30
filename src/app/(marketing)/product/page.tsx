@@ -4,6 +4,7 @@ import { getPublishedPage } from "@/cms/public-content";
 import { ManagedPage, managedMetadata } from "@/cms/ManagedPage";
 import { createMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/crisp/PageHero";
+import { CorePlatform } from "@/components/crisp/CorePlatform";
 import { Section } from "@/components/crisp/Section";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { StatusTag } from "@/components/crisp/StatusTag";
@@ -12,8 +13,8 @@ import { Disclosure } from "@/components/crisp/Disclosure";
 import { Rail } from "@/components/crisp/Rail";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import type { ShotId } from "@/content/northline";
-import { modules, planned, statusSentence } from "@/content/roadmap";
-import { site } from "@/config/site";
+import { planned, statusSentence } from "@/content/roadmap";
+import { cta } from "@/config/site";
 
 const staticMetadata = createMetadata({ title: "Product: Brand Brain to Verified Delivery | CRISP", description: "See each part of CRISP with a worked example: Brand Brain, opportunities for new and existing pages, campaign planning, editorial review, the Inbox and connections.", path: "/product" });
 
@@ -86,7 +87,7 @@ const chapters: readonly Chapter[] = [
   },
 ];
 
-const next = [...modules.map(({ id, name, outcome, status }) => ({ id, name, outcome, status })), ...planned.filter(({ id }) => ["insights", "competitors", "scheduled", "wordpress"].includes(id))];
+const next = planned.filter(({ id }) => ["insights", "competitors", "scheduled", "wordpress"].includes(id));
 
 export async function generateMetadata() {
   const document = await getPublishedPage("/product");
@@ -98,7 +99,7 @@ export default async function ProductPage() {
   if (document) return <ManagedPage document={document} label="Product" />;
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="One intelligence layer for the tools and AI you already use." body="Keep your technology. Keep your AI. CRISP sits between them with one understanding of your business, finds what’s worth doing and coordinates it through to a result you can check." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="One intelligence layer for the tools and AI you already use." body="Keep your technology. Keep your AI. CRISP sits between them with one understanding of your business, finds what’s worth doing and coordinates it through to a result you can check." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
       <Section tone="snow">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">How it fits together.</h2>
@@ -133,10 +134,17 @@ export default async function ProductPage() {
           ))}
         </div>
       </div>
+      <Section tone="snow" id="core">
+        <div className="crisp-split-head">
+          <h2 className="crisp-h2">One core platform. Modules when you want them.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">CRISP isn’t an article-writing tool. The parts above work together as CRISP Core, within the limits each one lists. We improve it continuously, and optional modules will build on it.</p>
+        </div>
+        <CorePlatform detail={false} />
+      </Section>
       <Section tone="mineral" id="status">
         <div className="crisp-split-head">
-          <h2 className="crisp-h2">What’s next.</h2>
-          <p className="crisp-body text-[var(--color-glacier)]">New capabilities are released regularly. The ones below are planned and aren’t available yet. The roadmap shows everything, including what’s being verified.</p>
+          <h2 className="crisp-h2">Also planned.</h2>
+          <p className="crisp-body text-[var(--color-glacier)]">New capabilities are released regularly. These are planned and aren’t available yet. The roadmap shows everything, including what’s being verified.</p>
         </div>
         <dl className="crisp-direction mt-9">
           {next.map(({ id, name, outcome, status }) => <div key={id}><dt>{name}<StatusTag status={status} surface="dark" /></dt><dd>{outcome}</dd></div>)}

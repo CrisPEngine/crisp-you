@@ -13,7 +13,7 @@ This file covers what the CMS can edit, what has to be decided before it's switc
 | `/about`, `/product`, `/integrations`, `/trust` | **Don't use yet** | Publishing one replaces the whole page with a plain template. The layout, section links, diagrams and tables disappear. See "Editable sections" below |
 | Navigation and footer | Labels of existing links only | Addresses can't be changed |
 | Search defaults | One default description | |
-| Home, Demo, Access & plans, Roadmap, How it works, Solutions, comparisons, features, legal pages | No | Edit in the code. Legal pages need approval first |
+| Home, Demo, Plans, Roadmap, How it works, Solutions, comparisons, features, legal pages | No | Edit in the code. Legal pages need approval first |
 | Media | Staff only: JPEG, PNG or WebP, up to 8 MB | Public display isn't built |
 | Capability statuses | No, on purpose | `src/content/roadmap.ts` is the only place. A status needs evidence, not just an editor |
 

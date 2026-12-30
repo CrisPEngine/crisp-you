@@ -14,6 +14,7 @@ import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { getBlogPost } from "@/content/blog";
 import { statusSentence } from "@/content/roadmap";
+import { sales } from "@/config/commercial";
 
 export const metadata = createMetadata({
   title: "CRISP | AI marketing intelligence and orchestration",
@@ -39,10 +40,11 @@ const featuredInsights = ["how-to-build-a-content-system-for-your-business", "ai
 
 const faq: readonly FaqItem[] = [
   { question: "We already use Claude or ChatGPT. Why add CRISP?", answer: "Keep using them. An assistant answers the question you ask it. CRISP holds what your business knows, recommends what to work on, coordinates the approvals and keeps the record. Connect a supported assistant through MCP and it can work with that knowledge, within the permissions you grant." },
-  { question: "Does my AI subscription pay for the work CRISP does?", answer: "No, they’re separate. When you use Claude or ChatGPT with CRISP, that conversation runs on your plan with that provider. It doesn’t power the work CRISP runs by itself, such as researching or drafting inside your workspace. What’s included for that is agreed with your access." },
+  { question: "Does my AI subscription pay for the work CRISP does?", answer: `No, they’re separate. When you use Claude or ChatGPT with CRISP, that conversation runs on your plan with that provider. It doesn’t power the work CRISP runs by itself, such as researching or drafting inside your workspace. ${sales.managedAi}` },
   { question: "Do we have to change our website or CMS?", answer: `No. CRISP works alongside the website, CMS and marketing tools you have. ${statusSentence("payload", "wordpress")} For now, you do everything up to approval in CRISP and move finished website work across yourself.` },
   { question: "Will CRISP publish anything without us?", answer: "Publishing needs two things from you: a connection you’ve authorised and an approved version. Approved posts can then go to an eligible Facebook Page or Instagram account. CRISP doesn’t publish to your live website." },
-  { question: "What happens after I request access?", answer: "The CRISP team replies by email. We’ll ask about your business, the tools you use and one marketing goal. If CRISP is a good fit, we agree what’s included and the terms before you commit to anything." },
+  { question: "What are we buying?", answer: `Not an AI writing tool. Writing is one step of the work. You’re buying CRISP Core: a complete platform for deciding, preparing, approving and tracking marketing. We improve it continuously. Optional modules will add to it later, and you shouldn’t choose CRISP for one that isn’t available. ${statusSentence("reviews", "growth")}` },
+  sales.begin,
 ];
 
 export default function HomePage() {
@@ -82,8 +84,8 @@ export default function HomePage() {
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[.85fr_1.15fr]">
           <div>
             <h2 className="crisp-h2 max-w-[14ch]">Start with one marketing goal.</h2>
-            <p className="crisp-body mt-4 max-w-[44ch] text-[var(--color-muted)]">Access to the new plans is by request, and CRISP is in active development. We set up Brand Brain with you, connect what makes sense and look for the first opportunity that supports your goal.</p>
-            <CrispButton href="/pricing" variant="secondary" className="mt-6" event="pricing_intent" eventProps={{ location: "home_access" }}>See access &amp; plans</CrispButton>
+            <p className="crisp-body mt-4 max-w-[44ch] text-[var(--color-muted)]">CRISP Core is a complete platform, and we keep improving it. Record what’s true about your business in Brand Brain, connect what makes sense and look for the first opportunity that supports your goal.</p>
+            <CrispButton href="/pricing" variant="secondary" className="mt-6" event="pricing_intent" eventProps={{ location: "home_access" }}>{sales.pricingLink}</CrispButton>
           </div>
           <div><h3 className="sr-only">Common questions</h3><FaqAccordion items={faq} /></div>
         </div>

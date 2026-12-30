@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, site } from "@/config/site";
+import { cta, brand, site } from "@/config/site";
 import proof from "../../../../content/crisp-proof-presets.json";
 import { CrispButton } from "../Button";
 import styles from "./CreativeHeroes.module.css";
@@ -21,8 +21,8 @@ export function ReviewLinks({ current }: { current: "light" | "precision" | "asc
 export function HeroActions({ direction }: { direction: "light" | "precision" }) {
   return (
     <div className={styles.actions}>
-      <CrispButton href={site.requestAccessHref} className={styles.primary} event="hero_cta_click" eventProps={{ location: `creative_v2_${direction}` }}>
-        Request access <span aria-hidden="true">↗</span>
+      <CrispButton href={cta.href} className={styles.primary} event="hero_cta_click" eventProps={{ location: `creative_v2_${direction}` }}>
+        {cta.primary} <span aria-hidden="true">↗</span>
       </CrispButton>
       <Link href="/creative-review/ascent" className={styles.secondary}>
         See how it works <span aria-hidden="true">↘</span>

@@ -1,6 +1,7 @@
 import { brand, parentProfiles, site } from "@/config/site";
+import { minorToDecimal, type Catalogue } from "@/lib/catalogue";
 import { articleCard, type BlogPost } from "@/content/blog";
-import { available } from "@/content/roadmap";
+import { core } from "@/content/roadmap";
 
 const id = (name: string) => `${site.url}/#${name}`;
 const ref = (name: string) => ({ "@id": id(name) });
@@ -41,8 +42,8 @@ export const websiteSchema = () => ({
   publisher: ref("organization"),
 });
 
-/** No price, rating or review: none exists to publish. */
-export const softwareApplicationSchema = () => ({
+/** No rating or review: none exists to publish. Prices appear only when an approved catalogue is passed in. */
+export const softwareApplicationSchema = (catalogue?: Catalogue) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "@id": id("software"),
@@ -51,8 +52,18 @@ export const softwareApplicationSchema = () => ({
   operatingSystem: "Web",
   url: `${site.url}/product`,
   description: "One intelligence layer between a business’s technology, its AI assistants and its marketing.",
-  featureList: available.map(({ name }) => name),
+  featureList: core.map(({ name }) => name),
   provider: ref("organization"),
+  ...(catalogue?.status === "approved" && catalogue.checkout === "open" ? {
+    offers: catalogue.plans.flatMap(({ name, offers }) => offers.map(({ amountMinor, currency, interval, tax, special }) => ({
+      "@type": "Offer", name: `${name}, ${interval === "month" ? "monthly" : "yearly"}`, url: `${site.url}/pricing`, availability: "https://schema.org/InStock",
+      ...(special?.endsAt ? { priceValidUntil: special.endsAt.slice(0, 10) } : {}),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification", price: minorToDecimal(amountMinor, currency), priceCurrency: currency, valueAddedTaxIncluded: tax === "included",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: interval === "month" ? "MON" : "ANN" },
+      },
+    }))),
+  } : {}),
 });
 
 export function faqPageSchema(items: readonly { question: string; answer: string }[]) {

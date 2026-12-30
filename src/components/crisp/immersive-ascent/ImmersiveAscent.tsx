@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { cta, site } from "@/config/site";
 import { BrandMark } from "../BrandMark";
 import { BrandProofComparison } from "../BrandProofComparison";
 import { CrispButton } from "../Button";
@@ -23,8 +23,8 @@ function ChapterLabel({ index }: { index: number }) {
 
 function Access({ location }: { location: "opening" | "summit" }) {
   return (
-    <CrispButton href={site.requestAccessHref} className={styles.access} size="lg" event="hero_cta_click" eventProps={{ location: `immersive_ascent_${location}` }}>
-      Request access <span aria-hidden="true">↗</span>
+    <CrispButton href={cta.href} className={styles.access} size="lg" event="hero_cta_click" eventProps={{ location: `immersive_ascent_${location}` }}>
+      {cta.primary} <span aria-hidden="true">↗</span>
     </CrispButton>
   );
 }

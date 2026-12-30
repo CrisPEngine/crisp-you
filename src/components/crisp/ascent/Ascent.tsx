@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { cta } from "@/config/site";
 import { journeySteps } from "@/content/northline";
 import { ProductShot } from "../product/ProductShot";
 import { CrispButton } from "../Button";
@@ -73,7 +73,7 @@ export function Ascent() {
                     <ProductShot id={step.shot} detail note={false} className={styles.evidence} />
                     {index === journeySteps.length - 1 ? (
                       <div className={styles.actions}>
-                        <CrispButton href={site.requestAccessHref} event="hero_cta_click" eventProps={{ location: "journey_summit" }}>Request access</CrispButton>
+                        <CrispButton href={cta.href} event="hero_cta_click" eventProps={{ location: "journey_summit" }}>{cta.primary}</CrispButton>
                         <CrispButton href="/demo" variant="dark-ghost" event="demo_engagement" eventProps={{ location: "journey_summit" }}>See CRISP in action</CrispButton>
                       </div>
                     ) : (

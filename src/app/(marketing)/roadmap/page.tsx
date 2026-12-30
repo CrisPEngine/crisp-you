@@ -8,8 +8,8 @@ import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { Rail } from "@/components/crisp/Rail";
 import { Section } from "@/components/crisp/Section";
 import { StatusTag } from "@/components/crisp/StatusTag";
-import { available, building, modules, planned, roadmapReviewed, statusMeaning, type RoadmapItem } from "@/content/roadmap";
-import { cta, site } from "@/config/site";
+import { building, core, modules, planned, roadmapReviewed, statusMeaning, type RoadmapItem } from "@/content/roadmap";
+import { cta } from "@/config/site";
 import styles from "./roadmap.module.css";
 
 export const metadata = createMetadata({
@@ -18,7 +18,7 @@ export const metadata = createMetadata({
   path: "/roadmap",
 });
 
-const rail = [{ id: "available", label: "Available" }, { id: "in-development", label: "In development" }, { id: "planned", label: "Planned" }];
+const rail = [{ id: "available", label: "CRISP Core" }, { id: "in-development", label: "In development" }, { id: "planned", label: "Planned" }];
 
 const stages = [
   ["Look when you ask", "You ask for a check, and CRISP reports what it found with its reasons."],
@@ -30,6 +30,7 @@ const faq = [
   { question: "Why aren’t there any dates?", answer: "Because a date is a promise, and we’d have to make it before the testing is finished. Something moves to Available when it works in the live product and we have the evidence. The date at the top shows when we last checked." },
   { question: "What does “final verification” mean?", answer: "The capability is built, and we’re testing it again from end to end in the live product. We don’t ask you to rely on it until that’s done." },
   { question: "Do features change after they’re available?", answer: "Yes. Available means you can use it, not that it’s finished. We keep improving what’s live, and each status is checked again when something important changes." },
+  { question: "Do I need Reviews or Growth?", answer: "No. CRISP Core is complete without them. They’re planned as optional modules, so you’d add one only if you want it, and nothing joins your plan by itself." },
   { question: "Should I choose CRISP for something that’s planned?", answer: "No. Choose it for what’s available today. If something planned would decide it for you, tell us, and we’ll be straight about where it stands." },
   { question: "Can we influence what comes next?", answer: "Yes. Tell us which system, review source or check would make the biggest difference to your business. It helps us decide the order." },
 ] as const;
@@ -55,8 +56,8 @@ export default function RoadmapPage() {
       <PageHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Roadmap" }]}
         heading="What you can use now, and where CRISP is going."
-        body="CRISP is in active development, and new capabilities are released regularly. This page keeps the two things apart: what works today and what we’re still building."
-        primaryCta={{ label: cta.primary, href: site.requestAccessHref, event: "hero_cta_click" }}
+        body="CRISP Core is complete and available, and we improve it continuously. Optional modules and more connections will follow. This page keeps what works today apart from what we’re still building."
+        primaryCta={{ label: cta.primary, href: cta.href, event: "hero_cta_click" }}
         secondaryCta={{ label: "See what’s planned", href: "#planned" }}
         photo={{ src: "/brand/imagery/ascent/sequence/traverse-wide.webp", position: "40% 45%" }}
       />
@@ -66,10 +67,10 @@ export default function RoadmapPage() {
         <section id="available" className={styles.available} data-crisp-theme="mineral" aria-labelledby="available-title">
           <div className="crisp-container">
             <header className={styles.head}>
-              <h2 id="available-title" className="crisp-h2">Available</h2>
-              <p>{statusMeaning.Available} Last checked on {roadmapReviewed}.</p>
+              <h2 id="available-title" className="crisp-h2">CRISP Core</h2>
+              <p>What you get today. {statusMeaning.Available} Last checked on {roadmapReviewed}.</p>
             </header>
-            <Rows items={available} dark />
+            <Rows items={core} dark />
           </div>
         </section>
 
@@ -87,20 +88,20 @@ export default function RoadmapPage() {
           <div className="crisp-container">
             <header className={styles.head}>
               <h2 id="planned-title" className="crisp-h2">Planned</h2>
-              <p>{statusMeaning.Planned} The two largest come first.</p>
+              <p>{statusMeaning.Planned} First, two optional modules that would build on CRISP Core.</p>
             </header>
             <div className={styles.modules}>
               {modules.map((module) => (
                 <article key={module.id} id={module.id}>
                   <h3>{module.name}</h3>
-                  <StatusTag status={module.status} />
+                  <StatusTag status={module.status} label={`${module.status} optional module`} />
                   <p className={styles.promise}>{module.outcome}</p>
                   <h4>What it’s being designed to do</h4>
                   <ul>{module.does.map((item) => <li key={item}>{item}</li>)}</ul>
                   <p className={styles.limit}>{module.limit}</p>
                 </article>
               ))}
-              <p className={styles.engine}><strong>Both feed the same place.</strong> <span>What they find becomes an opportunity in CRISP, judged against Brand Brain, chosen by your team and carried out like any other piece of work.</span></p>
+              <p className={styles.engine}><strong>Both build on CRISP Core.</strong> <span>They’ll share its Brand Brain, approvals, connections and usage limits. What they find becomes an opportunity, chosen by your team and carried out like any other piece of work.</span></p>
             </div>
             <Rows items={planned} />
           </div>

@@ -35,6 +35,11 @@ test("no page makes a claim we can’t support", () => {
   assert.deepEqual(using(/Content Engine/, ["src/content/routes.ts", "src/content/roadmap.ts"]).filter((path) => !/blog/.test(path)), []);
 });
 
+test("CRISP is sold as a finished product, not a waiting list", () => {
+  for (const phrase of [/request access/i, /waitlist|waiting list/i, /early access/i, /\bbeta\b/i, /access (&|&amp;) plans/i, /by request/i, /active development/i])
+    assert.deepEqual(using(phrase), [], String(phrase));
+});
+
 test("every article has a source that can be followed, a card and working old links", () => {
   assert.equal(blogPosts.length, 10);
   for (const post of blogPosts) {

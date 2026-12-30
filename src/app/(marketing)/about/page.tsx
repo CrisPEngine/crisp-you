@@ -38,11 +38,11 @@ export default async function AboutPage() {
     <>
       <PageHero
         heading="Clarity at every altitude."
-        body="Most businesses don’t need more marketing. They need to know which piece of it matters now, and a dependable way to get it done. That’s what we’re building."
+        body="Most businesses don’t need more marketing. They need to know which piece of it matters now, and a dependable way to get it done. That’s what CRISP is for."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         primaryCta={{
           label: cta.primary,
-          href: site.requestAccessHref,
+          href: cta.href,
           event: "hero_cta_click",
         }}
         secondaryCta={{ label: "Explore the product", href: "/product" }}
@@ -55,7 +55,7 @@ export default async function AboutPage() {
           <div className="crisp-body grid max-w-[62ch] gap-4">
             <p>AI has made it very easy to produce things. It hasn’t made it any easier to know what’s worth doing, whether it’s true or what became of it afterwards.</p>
             <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. The tools are usually there too: a website, a few channels and, these days, an AI assistant. What’s missing is the layer that connects them, understands the business and keeps things moving without taking over.</p>
-            <p>CRISP started life as a content tool. It’s now the place where marketing gets decided, coordinated and checked, using the technology and AI a business has already chosen. Customer reviews, growth opportunities and wider reporting are where it goes next.</p>
+            <p>CRISP started life as a content tool. It’s now the place where marketing gets decided, coordinated and checked, using the technology and AI a business has already chosen. That core platform is what we sell today, and we keep improving it. Customer reviews and growth opportunities come next, as optional modules that build on it.</p>
           </div>
         </div>
       </Section>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site, cta } from "@/config/site";
+import { sales } from "@/config/commercial";
 import { trackEvent } from "@/lib/analytics";
 import { BrandMark } from "./BrandMark";
 import { CrispButton } from "./Button";
@@ -19,7 +20,7 @@ const PRIMARY_NAV = [
   { label: "Integrations", href: "/integrations" },
   { label: "Solutions", href: "/use-cases" },
   { label: "Roadmap", href: "/roadmap" },
-  { label: "Access & plans", href: "/pricing" },
+  { label: sales.pricingLabel, href: "/pricing" },
   { label: "Trust", href: "/trust" },
   { label: "Insights", href: "/blog" },
 ] as const;
@@ -90,12 +91,12 @@ export function Header({ editorialLinks }: { editorialLinks?: EditorialLink[] })
         <div className={styles.actions}>
           <Link data-review-signin="" href={site.signInHref}
             onClick={() => trackEvent("signin_click", { location: "header" })}>{cta.signIn}</Link>
-          <Link data-review-access="" href={site.requestAccessHref}
+          <Link data-review-access="" href={cta.href}
             onClick={() => trackEvent("hero_cta_click", { location: "header" })}>{cta.primary}</Link>
         </div>
 
         <div className={styles.compactActions}>
-          {pathname !== "/" && !review && <Link href={site.requestAccessHref} className={styles.shortAccess}
+          {pathname !== "/" && !review && <Link href={cta.href} className={styles.shortAccess}
             onClick={() => {
               setMenuOpen(false);
               trackEvent("hero_cta_click", { location: "mobile_header" });
@@ -117,7 +118,7 @@ export function Header({ editorialLinks }: { editorialLinks?: EditorialLink[] })
             </Link>
           ))}
           <div className={styles.menuActions} style={{ "--i": navigation.length } as React.CSSProperties}>
-            <CrispButton href={site.requestAccessHref} event="hero_cta_click" eventProps={{ location: "mobile_menu" }}
+            <CrispButton href={cta.href} event="hero_cta_click" eventProps={{ location: "mobile_menu" }}
               onClick={() => setMenuOpen(false)}>{cta.primary}</CrispButton>
             <CrispButton href={site.signInHref} external={false} variant="ghost" event="signin_click" eventProps={{ location: "mobile_menu" }}
               onClick={() => setMenuOpen(false)}>{cta.signIn}</CrispButton>

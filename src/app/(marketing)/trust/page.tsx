@@ -9,7 +9,7 @@ import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { state, statusSentence } from "@/content/roadmap";
-import { site } from "@/config/site";
+import { cta, site } from "@/config/site";
 
 const staticMetadata = createMetadata({ title: "Trust: Approval, AI Permissions and Data | CRISP", description: "How CRISP separates preparing work from acting on it: human approval, scoped AI permissions, business data and what we don’t claim yet.", path: "/trust" });
 
@@ -47,7 +47,7 @@ export default async function TrustPage() {
   if (document) return <ManagedPage document={document} label="Trust" />;
   return (
     <>
-      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Trust" }]} heading="Preparing work and acting on it are different things." body="CRISP does a great deal of the first. Publishing needs a person’s approval and a connection you’ve authorised. This page explains where the line is, how it’s held and what we don’t claim." primaryCta={{ label: "Request access", href: site.requestAccessHref }} secondaryCta={{ label: "See the review step", href: "/demo#execute" }} aside={<div className="crisp-on-dark"><ProductShot id="review" eager /></div>} />
+      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Trust" }]} heading="Preparing work and acting on it are different things." body="CRISP does a great deal of the first. Publishing needs a person’s approval and a connection you’ve authorised. This page explains where the line is, how it’s held and what we don’t claim." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See the review step", href: "/demo#execute" }} aside={<div className="crisp-on-dark"><ProductShot id="review" eager /></div>} />
       <Section tone="snow">
         <h2 className="crisp-h2">Who can do what.</h2>
         <div className="crisp-levels mt-8">

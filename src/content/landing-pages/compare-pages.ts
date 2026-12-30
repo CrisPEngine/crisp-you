@@ -113,7 +113,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     ],
     faq: [
       { question: "Does CRISP have a calendar?", answer: "Yes. The schedule shows work prepared in CRISP as a list or a calendar. It isn’t a planner for everything your business does, so many teams will want to keep the one they have." },
-      { question: "Can it send work to our calendar?", answer: "Not today. Tell us which one you use when you request access." },
+      { question: "Can it send work to our calendar?", answer: "Not today. Tell us which one you use, because it helps us decide what to connect next." },
     ],
     relatedLinks: [
       { label: "See how a recommendation works", href: "/demo#decide" },
