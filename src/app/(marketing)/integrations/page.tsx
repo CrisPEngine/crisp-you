@@ -47,7 +47,7 @@ const faq = [
   { question: "Can Claude or ChatGPT approve or publish through CRISP?", answer: "Connecting an assistant doesn’t give it permission to approve or publish. It isn’t granted because the assistant asks for it. You decide what the connection includes, and you can withdraw it." },
   { question: "If I pay for ChatGPT or Claude, is CRISP’s AI free?", answer: `No. Your plan covers the conversations you have in that assistant, including the ones that use CRISP. Work that CRISP runs by itself uses AI that we manage. ${sales.managedAi}` },
   { question: "We use a CMS that isn’t listed. Is CRISP still useful?", answer: "Yes. Brand Brain, opportunities, planning, review, the Inbox and your AI connection don’t depend on a CMS. You’d move approved website work across yourself. Tell us what you use, because it helps us decide what to connect next." },
-  { question: "Does CRISP replace our scheduler, analytics or CRM?", answer: "No. CRISP has a schedule for its own approved work, which isn’t the same as a full social media suite. It recommends, coordinates and checks marketing work. It isn’t a customer database or a reporting suite, and we’ll tell you what it does and doesn’t connect to before you start." },
+  { question: "Does CRISP replace our scheduler, analytics or CRM?", answer: "No. CRISP has a schedule for its own approved work, which isn’t the same as a full social media suite. It recommends, prepares and checks marketing work. It isn’t a customer database or a reporting suite, and we’ll tell you what it does and doesn’t connect to before you start." },
   { question: "What does “planned” mean?", answer: "We intend to build it and it isn’t available. We don’t give dates for planned connections, and you shouldn’t choose CRISP on the strength of one." },
 ] as const;
 
@@ -57,7 +57,7 @@ export default async function IntegrationsPage() {
   return (
     <>
       <PageViewTracker event="integration_detail_view" props={{ page: "/integrations" }} />
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Your stack stays. The gaps between it close." body="CRISP doesn’t replace your website, your scheduler or your AI assistant. It works alongside them, and connects to the ones on this page when you authorise it." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Keep the tools you have. CRISP works with them." body="CRISP doesn’t replace your website, your scheduler or your AI assistant. It works alongside them, and connects to the ones on this page when you authorise it." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
       <IntelligenceLayer page="/integrations" />
       <Section tone="alpine" id="systems" className="scroll-mt-16">
         <div className="crisp-split-head">

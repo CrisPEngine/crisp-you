@@ -21,12 +21,12 @@ const assistants: readonly Node[] = [
 ];
 const layer: readonly Node[] = [
   ["brain", "Brand Brain", "The business knowledge and preferences CRISP remembers"],
-  ["opportunity", "Opportunity intelligence", "What’s worth doing next, and why"],
-  ["orchestration", "Orchestration", "Who does what, in which order, and who approves"],
+  ["opportunity", "Opportunities", "What’s worth doing next, and why"],
+  ["orchestration", "Planning and approval", "Who does what, in which order, and who says yes"],
 ];
 const outcomes: readonly Node[] = [
   ["content", "Content and campaigns", "Planned around one goal"],
-  ["tools", "Action in your marketing tools", "Sent where you’ve authorised"],
+  ["tools", "Approved posts, published", "Only to accounts you’ve connected"],
   ["results", "A record you can check", "What was approved, sent and confirmed"],
 ];
 
@@ -58,7 +58,7 @@ export function IntelligenceLayer({ page = "/" }: { page?: string }) {
       <div className="crisp-container">
         <div className={styles.head}>
           <h2 id="layer-title" className="crisp-h2">Keep your tools. Add the layer that connects them.</h2>
-          <p className="crisp-body">Your website doesn’t know your goals. Your AI assistant doesn’t know what was approved. CRISP keeps that knowledge in one place and works alongside what you have, so there’s nothing to replace.</p>
+          <p className="crisp-body">Your website doesn’t know your goals. Your AI assistant doesn’t know what was approved. CRISP keeps that knowledge in one place and works alongside what you have, so you don’t have to replace anything.</p>
         </div>
         <Tabs id="route" label="Ways to use CRISP" className={styles.routes}
           onSelect={(id) => { setRoute(routes.find((item) => item.id === id) ?? routes[0]); trackEvent("capability_explored", { page, location: `layer_${id}` }); }}

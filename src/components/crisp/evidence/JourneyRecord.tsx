@@ -26,10 +26,10 @@ export function JourneyRecord() {
                   <h3>{moment.title}</h3>
                   <p>{moment.body}</p>
                 </div>
-                <ShotExplorer id={moment.shot} className={styles.view}><ProductShot id={moment.shot} eager={index === 0 && i === 0} /></ShotExplorer>
+                <ShotExplorer id={moment.shot} className={styles.view}><ProductShot id={moment.shot} note={index === 0 && i === 0} eager={index === 0 && i === 0} /></ShotExplorer>
               </div>;
-              // The longest stage keeps the work and its review open on phones. The rest is one press away.
-              const side = step.moments.length > 2 && (i === 0 || i === step.moments.length - 1);
+              // On phones the main screens stay open and the supporting ones are one press away.
+              const side = moment.aside;
               return side ? <PhoneFold key={moment.title} label={moment.title} className={styles.fold}>{view}</PhoneFold> : <Fragment key={moment.title}>{view}</Fragment>;
             })}
             <dl className={styles.split}>

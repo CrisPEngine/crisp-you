@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { salesCopyFor, talkHref, talkLabel, actionLabel, plansHref } from "@/config/commercial";
 import { site } from "@/config/site";
-import { launchOffer, offerWords, type LaunchOffer as Offer } from "@/config/offer";
+import { foundingTerms, subscriptionTerms, launchOffer, offerWords, type LaunchOffer as Offer } from "@/config/offer";
 import { building, planned, stage, statusSentence } from "@/content/roadmap";
 import type { Reading } from "@/lib/catalogue";
 import { faqPageSchema } from "@/lib/schema";
@@ -69,11 +69,12 @@ const funding = [
 const faqs = (state: "enquiry" | "selling"): readonly FaqItem[] => [
   state === "selling"
     ? { question: "What does it cost?", answer: "The current prices are at the top of this page. You see the full amount, including any tax, before you pay." }
-    : { question: "What does it cost?", answer: `${offerWords().sentence} ${offerWords().limit} We confirm any tax and how much use is included in writing before you agree.` },
+    : { question: "What does it cost?", answer: `${offerWords().sentence} ${offerWords().keep} We confirm any tax and how much use is included in writing before you agree.` },
   ...(state === "enquiry" ? [
     { question: "Does asking for access hold my place?", answer: "No. A request isn’t a purchase or a reservation. We confirm by email whether a place is open, and you decide after you’ve seen the terms." },
     { question: "Can I pay online now?", answer: "Not yet. We’re finishing the checkout. Until it opens, we confirm the price and terms with you by email." },
-    { question: "What happens to the launch price later?", answer: "We put the renewal price and the cancellation terms in writing before you agree, so you know both from the start." },
+    { question: "How do renewal, cancelling and refunds work?", answer: subscriptionTerms.map(([, text]) => text).join(" ") },
+    { question: "Can we pay in another currency?", answer: "Not yet. The price is in US dollars. We’ll add other currencies when we can bill in them, and we won’t show an estimate before then." },
     { question: "Can we use it without paying?", answer: "No. CRISP is a paid product. The demo on this site is open to everyone, with no form to fill in." },
   ] : []),
   { question: "Are Reviews and Growth included?", answer: `No. They’re optional modules, and CRISP Core doesn’t depend on them. ${statusSentence("reviews", "growth")} Nothing is added to your plan unless you choose it.` },
@@ -133,10 +134,16 @@ export function PricingView({ reading, unavailable = false, offer = launchOffer 
         <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="Choose your plan." body="Every plan includes CRISP Core: business knowledge, opportunities, research, content, approvals and the record of what happened. Plans differ in how much they cover." primaryCta={{ label: "Choose your plan", href: plansHref, event: "pricing_intent" }} secondaryCta={{ label: talkLabel, href: talkHref }} />
       ) : (
         <>
-          <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="One product. One price." body={offerWords(offer).state === "available" ? "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it. Early customers pay less while the launch offer is open." : "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it."} />
+          <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="One product. One price." body={offerWords(offer).state === "available" ? "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it. Our first customers pay a founding rate, and keep it while they stay." : "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it."} />
           <Section tone="snow" id="offer" compact className="scroll-mt-16">
             <h2 className="sr-only">Price</h2>
             <LaunchOffer offer={offer} location="pricing_offer"><CoreIncluded full="#included" /></LaunchOffer>
+            {offerWords(offer).state === "available" && (
+              <div id="founding-terms" className="mt-10 scroll-mt-24">
+                <h2 className="crisp-h3">How the founding rate works</h2>
+                <dl className="crisp-facts crisp-facts-light mt-5">{foundingTerms.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+              </div>
+            )}
           </Section>
         </>
       )}
@@ -166,7 +173,7 @@ export function PricingView({ reading, unavailable = false, offer = launchOffer 
             <h2 className="crisp-h2">What we put in writing.</h2>
             <p className="crisp-body text-[var(--color-muted)]">You’ll have these answers before you commit.</p>
           </div>
-          <PhoneFold label="See all six" className="mt-6"><dl className="crisp-facts crisp-facts-light mt-8">{covers.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></PhoneFold>
+          <PhoneFold label="See what we confirm" className="mt-6"><dl className="crisp-facts crisp-facts-light mt-8">{covers.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></PhoneFold>
         </Section>
       )}
       <Section tone={catalogue ? "snow" : "alpine"} id="ai-costs">

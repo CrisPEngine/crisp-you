@@ -15,7 +15,7 @@ export const metadata = createMetadata({ title: "Get Launch Access or Ask a Ques
 
 const next = [
   ["We read it", "Your message goes to the CRISP team. It doesn’t add you to a mailing list."],
-  ["We confirm the details", "By email: whether CRISP fits, whether a launch place is open, the price, how much use is included and the terms. If it isn’t right for you, we’ll say so."],
+  ["We confirm the details", "By email: whether CRISP fits, whether a founding place is open, the price, how much use is included and the terms. If it isn’t right for you, we’ll say so."],
   ["You choose", "A request isn’t a purchase, and it doesn’t hold a place. Nothing is charged until you’ve agreed in writing."],
 ] as const;
 

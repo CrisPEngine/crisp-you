@@ -47,7 +47,7 @@ export default async function TrustPage() {
   if (document) return <ManagedPage document={document} label="Trust" />;
   return (
     <>
-      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Trust" }]} heading="Preparing work and acting on it are different things." body="CRISP does a great deal of the first. Publishing needs a person’s approval and a connection you’ve authorised. This page explains where the line is, how it’s held and what we don’t claim." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See the review step", href: "/demo#execute" }} aside={<div className="crisp-on-dark"><ProductShot id="review" eager /></div>} />
+      <PageHero tone="mineral" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Trust" }]} heading="Preparing work and acting on it are different things." body="CRISP does a great deal of the first. Publishing needs a person’s approval and a connection you’ve authorised. This page explains where the line is, how it’s held and what we don’t claim." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See the review step", href: "/demo#execute" }} aside={<div className="crisp-on-dark"><ProductShot id="review" detail eager /></div>} />
       <Section tone="snow">
         <h2 className="crisp-h2">Who can do what.</h2>
         <div className="crisp-levels mt-8">
@@ -62,7 +62,7 @@ export default async function TrustPage() {
       </Section>
       <Section tone="alpine">
         <div className="crisp-split-head">
-          <h2 className="crisp-h2">Six safeguards, and the problem each one addresses.</h2>
+          <h2 className="crisp-h2">The safeguards, and the problem each one addresses.</h2>
           <p className="crisp-body text-[var(--color-muted)]">Where a safeguard depends on your setup, we’ll go through it with you.</p>
         </div>
         <ol className="crisp-safeguards mt-8">

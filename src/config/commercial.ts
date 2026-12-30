@@ -3,7 +3,7 @@ import { offerWords } from "./offer";
 /**
  * Whether the website is selling yet. One switch, read when the site is built.
  *
- *   enquiry  The launch offer in offer.ts is shown and new customers ask for access. No route to a checkout. The default.
+ *   enquiry  The founding offer in offer.ts is shown and new customers ask for access. No route to a checkout. The default.
  *   selling  New customers choose a plan from the approved catalogue and continue in the application.
  *
  * Only an owner sets WEBSITE_COMMERCIAL_LAUNCH=true, after the gate in LAUNCH_CHECKLIST.md is met.
@@ -27,17 +27,17 @@ const words = {
   enquiry: {
     primary: "Get launch access", primaryHref: talkHref,
     pricingLabel: "Pricing", pricingLink: "See pricing",
-    pricingTitle: offer.price ? `Pricing: ${offer.price} a Month${offer.state === "available" ? " at Launch" : ""} | CRISP` : "Pricing: What CRISP Core Includes | CRISP",
+    pricingTitle: offer.price ? `Pricing: ${offer.price}/Month${offer.state === "available" ? " for Founding Customers" : ""} | CRISP` : "Pricing: What CRISP Core Includes | CRISP",
     pricingDescription: `${offer.sentence} See what’s included, what isn’t ready yet and how AI is paid for.`,
     pricingSummary: `${offer.sentence} What’s included, what isn’t ready yet and how AI is paid for.`,
     /** How CRISP-managed AI is covered. */
     managedAi: "We confirm how much is included in writing before you start.",
     managedAiLabel: "Confirmed before you start",
-    buying: `${offer.sentence} ${offer.limit} Online checkout isn’t open yet: new customers ask for access, and we confirm the fit, the price, the usage and the terms in writing first.`.replace("  ", " "),
+    buying: `${offer.sentence} ${offer.keep} Online checkout isn’t open yet: new customers ask for access, and we confirm the fit, the price, the usage and the terms in writing first.`.replace("  ", " "),
     newHere: "Ask for launch access. We’ll reply about whether CRISP fits and where it would start.",
     begin: { question: "What happens when we ask for access?", answer: `You send an email address and a line about your business. We reply by email to confirm whether CRISP fits, the price, how much use is included and the terms. Then you choose. ${offer.requests}` },
     bandHeading: "Know what to do next, and get it done.",
-    bandBody: `${offer.sentence} Tell us one thing you want more of, and we’ll reply about where CRISP would start.`,
+    bandBody: `${offer.sentence} Tell us one thing you want more of, and we’ll reply about where to start.`,
   },
   selling: {
     primary: "Get started", primaryHref: plansHref,

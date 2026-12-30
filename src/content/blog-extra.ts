@@ -56,7 +56,7 @@ export const additionalBlogPosts: BlogPost[] = [
       { type: "paragraph", text: "Go back to old pages as well, and only change the date when you’ve changed something that matters. Google lists refreshing dates without a real update among its warning signs.", cite: 2 },
       { type: "try", text: "Write part one this afternoon and give yourself an hour. Then send it to a colleague and ask what’s missing. You’ll use their answer for years." },
       { type: "heading", text: "When to use software", id: "crisp" },
-      { type: "paragraph", text: "By hand, this works well for one or two pieces a month. It gets harder when more people are involved or when nobody has time to keep it up. CRISP runs the same five parts: Brand Brain for what’s true, the Idea Engine for what matters, then coordinated preparation, approval of a numbered revision and a record you can ask questions of." },
+      { type: "paragraph", text: "By hand, this works well for one or two pieces a month. It gets harder when more people are involved or when nobody has time to keep it up. CRISP runs the same five parts: Brand Brain for what’s true, recommendations for what matters, then research and drafting, approval of a numbered revision and a record you can ask questions of." },
       { type: "faq", items: [
         { question: "How long does it take to set up?", answer: "The written version takes a few hours. Getting people to follow it takes a few pieces of work. Begin with a real article, so the system is shaped by something you needed anyway." },
         { question: "Do we need a content calendar as well?", answer: "If dates matter, yes. The calendar holds the when. This holds the what and the why." },

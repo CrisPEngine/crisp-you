@@ -35,7 +35,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       {
         type: "table",
         heading: "Why the source material matters.",
-        body: "Two posts from the same renovation firm. Both are illustrative.",
+        body: "Two posts from the same renovation firm. The firm is made up.",
         table: {
           headers: ["", "Written on its own", "Drafted from an approved article"],
           rows: [
