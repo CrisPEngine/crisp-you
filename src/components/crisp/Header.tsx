@@ -52,7 +52,7 @@ export function Header({ editorialLinks }: { editorialLinks?: EditorialLink[] })
   useEffect(() => {
     if (!menuOpen) return;
     const behind = [...document.querySelectorAll<HTMLElement>("#main-content, body > footer, [data-consent]")];
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 1100px)");
     const close = () => setMenuOpen(false);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
