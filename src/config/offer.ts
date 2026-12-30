@@ -27,16 +27,20 @@ export type LaunchOffer = {
   product: string; currency: "USD"; interval: "month";
   launchMinor: number; standardMinor: number;
   state: OfferState;
+  /** Public paid-customer cohort; verified reservations and allocations remain separate. */
+  firstPayingCustomers: number;
   capacity: OfferCapacity | null;
   window: OfferWindow | null;
 };
 
 export const launchOffer: LaunchOffer = {
-  version: "core-launch-1",
+  version: "core-launch-2",
   product: "CRISP Core", currency: "USD", interval: "month",
   launchMinor: 2900, standardMinor: 4900,
   state: "available",
-  // Both stay empty until the owner approves real figures. While they’re empty, no bar, count or date is shown.
+  // Founder confirmed the first 50 paying customers, with no date deadline.
+  firstPayingCustomers: 50,
+  // Do not display a remaining count or fill the bar until real paid reservations/allocations are reconciled.
   capacity: null,
   window: null,
 };
@@ -44,10 +48,10 @@ export const launchOffer: LaunchOffer = {
 const whole = (value: number) => Number.isInteger(value) && value >= 0;
 
 /** The capacity bar’s numbers, or null if they’re missing or don’t add up. A wrong count shows nothing. */
-export function capacityView({ capacity }: LaunchOffer) {
+export function capacityView({ capacity, firstPayingCustomers }: LaunchOffer) {
   if (!capacity) return null;
   const { total, reserved, allocated, countedOn, approvedBy } = capacity;
-  if (![total, reserved, allocated].every(whole) || total < 1 || reserved + allocated > total || !approvedBy || Number.isNaN(Date.parse(countedOn))) return null;
+  if (![total, reserved, allocated].every(whole) || total < 1 || total !== firstPayingCustomers || reserved + allocated > total || !approvedBy || Number.isNaN(Date.parse(countedOn))) return null;
   const part = (value: number) => value / total * 100;
   return { total, reserved, allocated, left: total - reserved - allocated, reservedPart: part(reserved), allocatedPart: part(allocated), countedOn };
 }
@@ -55,6 +59,7 @@ export function capacityView({ capacity }: LaunchOffer) {
 /** What the offer is right now. An end date or a full cohort closes it without anyone editing the site. */
 export function offerState(offer: LaunchOffer, now = Date.now()): OfferState {
   if (offer.state !== "available") return offer.state;
+  if (!whole(offer.firstPayingCustomers) || offer.firstPayingCustomers < 1) return "unavailable";
   if (offer.window) {
     const from = Date.parse(offer.window.startsAt), to = Date.parse(offer.window.endsAt);
     if (!offer.window.approvedBy || Number.isNaN(from) || Number.isNaN(to) || from >= to) return "unavailable";
@@ -85,7 +90,7 @@ export function offerWords(offer: LaunchOffer = launchOffer, now = Date.now()) {
     state, launch, standard, saving, percent, price: launch,
     short: `${launch} a month at launch. Standard price ${standard}`,
     sentence: `${offer.product} is ${launch} a month in our launch offer. The standard price will be ${standard} a month once the offer closes.`,
-    limit: "For a limited number of early customers, for a short launch period.",
+    limit: `For the first ${offer.firstPayingCustomers} paying customers.`,
     requests,
   } as const;
 }

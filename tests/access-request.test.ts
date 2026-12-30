@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, test } from "node:test";
 import { submitAccessRequest } from "../src/lib/access-request";
 import { accessEmail } from "../src/lib/access-email";
@@ -207,7 +209,9 @@ test("sends one internal branded message, safe HTML and equivalent text; no visi
     for (const part of [sent.html, sent.text]) {
       assert.ok(part.includes(requestId)); assert.ok(part.includes("not a marketing opt-in"));
     }
-    assert.ok(!sent.html.includes("<Studio>")); assert.ok(!sent.html.includes("<img"));
+    assert.ok(!sent.html.includes("<Studio>"));
+    assert.deepEqual(sent.attachments.map(({ filename, content_type, content_id }: { filename: string; content_type: string; content_id: string }) => ({ filename, content_type, content_id })), [{ filename: "crisp-logo.png", content_type: "image/png", content_id: "crisp-brand-logo" }]);
+    assert.deepEqual([...sent.html.matchAll(/\bsrc="([^"]+)"/g)].map(match => match[1]), ["cid:crisp-brand-logo"]);
     return Response.json({ id: "synthetic-message-id" });
   });
   try {
@@ -247,7 +251,17 @@ test("email presentation stays self-contained with equivalent text and the same 
   assert.match(normal.html, /A&amp;B &lt;Studio&gt;<br>Please review &quot;strategy&quot;\./);
   assert.match(normal.text, /A&B <Studio>\r\nPlease review "strategy"\./);
   assert.deepEqual([...normal.html.matchAll(/\bhref="([^"]+)"/g)].map(match => match[1]), ["https://crisp.you/contact"]);
-  assert.doesNotMatch(normal.html, /<img\b|<script\b|<link\b|<svg\b|\b(?:src|srcset)\s*=|url\(/i);
+  assert.deepEqual([...normal.html.matchAll(/\bsrc="([^"]+)"/g)].map(match => match[1]), ["cid:crisp-brand-logo"]);
+  assert.match(normal.html, /<img src="cid:crisp-brand-logo" width="220" height="78" alt="CRISP"/);
+  assert.doesNotMatch(normal.html, /<script\b|<link\b|<svg\b|\bsrcset\s*=|url\(/i);
+  assert.equal(normal.attachments.length, 1);
+  const logo = normal.attachments[0]!;
+  assert.equal(logo.content_id, "crisp-brand-logo");
+  assert.equal(logo.content_type, "image/png");
+  const bytes = Buffer.from(logo.content, "base64");
+  assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "a75c90b2ddac39f933826fb0cf9c00e5a212f4819e690f4227b051c12a2327e7");
+  assert.equal(createHash("sha256").update(readFileSync(new URL("../public/brand/logos/crisp-horizontal-alpine.svg", import.meta.url))).digest("hex"), "cb96f58a5959116693019ce34f33047de247bc018b59c0691a60d73b8ee8b1de");
   const empty = accessEmail({ ...fixture, workflow: "  " }, true);
   assert.match(empty.html, /No note supplied\./);
   assert.match(empty.text, /No note supplied\./);

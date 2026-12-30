@@ -14,7 +14,7 @@ export function OfferLine({ className }: { className?: string }) {
   const { state, launch, standard, short } = offerWords();
   return (
     <p className={`${styles.line} ${className ?? ""}`}>
-      {state === "available" ? <><strong>{launch} a month</strong> <span>at launch. The standard price will be {standard}.</span></> : <strong>{short}</strong>}{" "}
+      {state === "available" ? <><strong>{launch} a month</strong> <span>for the first {launchOffer.firstPayingCustomers} paying customers. Standard price {standard}.</span></> : <strong>{short}</strong>}{" "}
       <Link href="/pricing">See pricing</Link>
     </p>
   );
@@ -28,11 +28,11 @@ function Capacity({ offer }: { offer: Offer }) {
   return (
     <div className={styles.capacity}>
       <p><strong>{left} of {places(total)} open</strong></p>
-      <div className={styles.bar} role="img" aria-label={`${places(total)} in the launch offer. ${reserved} reserved for businesses we’ve invited, ${allocated} confirmed for new customers and ${left} open.`}>
+      <div className={styles.bar} role="img" aria-label={`${places(total)} in the launch offer. ${reserved} reserved for prospective launch customers, ${allocated} confirmed for new customers and ${left} open.`}>
         <i data-reserved="" style={{ width: `${reservedPart}%` }} /><i data-allocated="" style={{ width: `${allocatedPart}%` }} />
       </div>
       <ul>
-        <li data-reserved="">{reserved} reserved for businesses we’ve invited. They haven’t necessarily bought.</li>
+        <li data-reserved="">{reserved} reserved for prospective launch customers. They haven’t necessarily bought.</li>
         <li data-allocated="">{allocated} confirmed for new customers</li>
       </ul>
       <p className={styles.counted}>Counted on {day(countedOn)}.</p>
