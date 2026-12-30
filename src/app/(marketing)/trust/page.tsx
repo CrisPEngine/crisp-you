@@ -16,7 +16,7 @@ const staticMetadata = createMetadata({ title: "Trust: Approval, AI Permissions 
 const levels = [
   { title: "CRISP can do this alone", note: "Preparation. Nothing leaves the workspace.", items: ["Compare your services with your pages", "Recommend an opportunity", "Gather research and prepare a draft", "Run checks and report what it found"] },
   { title: "A person decides this", note: "Judgement. The exact points depend on your workflow.", items: ["What to pursue, and what to leave", "Whether a source or a claim is good enough", "Whether a numbered revision is approved", "Which accounts and assistants may connect"] },
-  { title: "Only with your authorisation", note: "Action in public. It needs an approval and a connection you made.", items: ["Publish an approved post to a connected Facebook or Instagram account", `Hand an approved draft to your CMS (${state("payload")})`, "Let an AI assistant work with your workspace"] },
+  { title: "Only with your authorisation", note: "Action in public. It needs an approval and a connection you made.", items: ["Publish an approved post to a connected Meta account", `Hand an approved draft to your CMS (${state("payload")})`, "Let an AI assistant work with your workspace"] },
 ] as const;
 
 const safeguards = [
@@ -25,7 +25,7 @@ const safeguards = [
   ["Uncertainty is shown", "A confident tone hides a weak source.", "Recommendations carry a confidence level and say when demand has been inferred. Checks are designed to flag claims without support. They’re a safeguard and not a guarantee, so the reviewer still reads the work."],
   ["Each business has its own workspace", "One client’s facts turning up in another’s copy.", "Brand Brain, opportunities, drafts and connections belong to one workspace. If separation matters to your decision, ask us how it’s tested."],
   ["Arrival isn’t achievement", "A green tick gets read as proof that the marketing worked.", "CRISP keeps three things apart: what a person approved, what another system confirmed it received, and what happened afterwards. It records the first two. It doesn’t claim the third."],
-  ["Assistants work inside agreed permissions", "Connecting an AI assistant can give it far more access than anyone meant.", "An MCP connection carries only the permissions you grant. Approving and publishing aren’t included because an assistant asks for them. You can see what’s connected and withdraw it."],
+  ["Assistants work inside agreed permissions", "Connecting an AI assistant can give it far more access than anyone meant.", "A connection to an assistant (through MCP, a standard for linking them) carries only the permissions you grant. Approving and publishing aren’t included because an assistant asks for them. You can see what’s connected and withdraw it."],
 ] as const;
 
 const faq = [

@@ -19,7 +19,7 @@ const core = (path: string, label: string, summary: string, modified = launch): 
 const landing = (type: RouteType) => (page: LandingPageContent): PublicRoute => ({ path: page.path, label: page.crumb, type, summary: page.description, modified: launch });
 
 export const coreRoutes: readonly PublicRoute[] = [
-  core("", "Home", "What CRISP is, who it’s for and how one opportunity becomes finished work."),
+  core("", "Home", "What CRISP does, who it’s for, what it costs and how one opportunity becomes finished work."),
   core("/product", "Product", "Each part of CRISP: what it works from, an example and where it stops."),
   core("/demo", "Demo", "One opportunity followed from start to finish, using a fictional business."),
   core("/how-it-works", "How it works", "What CRISP prepares, what your team decides and where work stops for a person."),
@@ -28,7 +28,7 @@ export const coreRoutes: readonly PublicRoute[] = [
   core("/pricing", sales.pricingLabel, sales.pricingSummary),
   core("/trust", "Trust", "Human approval, AI permissions, business data and what CRISP doesn’t claim."),
   core("/about", "About CRISP", "Why CRISP exists, who makes it and how Insights articles are written."),
-  core("/contact", "Talk to us", "Ask whether CRISP fits your business, or how to get started."),
+  core("/contact", "Get launch access", "Ask for launch access, or send a question."),
 ];
 
 export const useCaseRoutes: readonly PublicRoute[] = [

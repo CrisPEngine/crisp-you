@@ -55,6 +55,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
       attempt.current = { requestId: crypto.randomUUID(), email: emailValue, workflow: draft };
     }
     trackStart();
+    trackEvent("access_request_submit", { page: "/contact" });
     setPending(true);
     setResult(undefined);
     try {
@@ -74,7 +75,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
       const accepted = receipt.status === 202 ? await receipt.json() : null;
       if (accepted?.ok !== true || accepted.requestId !== attempt.current.requestId) throw new Error("Delivery unconfirmed");
       trackEvent("access_request_accepted", { page: "/contact" });
-      setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave." });
+      setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave. This isn’t a purchase, and it doesn’t hold a launch place." });
     } catch {
       setResult({ status: "error", title: "We can’t tell whether that arrived.", message: "We couldn’t confirm your request was accepted. You can retry here without changing the details. Or email us instead." });
     } finally {
@@ -105,14 +106,14 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
         </div>
       ) : (
         <>
-          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Talk to us about CRISP" : "Email us about CRISP"}</h2>
+          <h2 id="request-heading" className="crisp-h3">{serverDelivery ? "Ask for access, or ask a question" : "Email us about CRISP"}</h2>
           {preview && !serverDelivery && (
             <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>This is a preview of the site.</strong> The request form is switched off here. The button below opens your own email app instead.</p>
           )}
           {preview && serverDelivery && (
             <p className="mt-3 border-l-4 border-[var(--color-mineral)] bg-[var(--color-alpine)] px-4 py-3 text-sm leading-6"><strong>Test mode.</strong> Requests sent from this preview are delivered and marked as tests.</p>
           )}
-          <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">{serverDelivery ? "We only need an address to reply to. A sentence about your business helps us answer usefully." : "Add a note if you like, then open it in your email app. Nothing is sent until you send it."}</p>
+          <p className="mt-3 max-w-[46ch] text-sm leading-6 text-[var(--color-muted)]">{serverDelivery ? "We only need an address to reply to. The CRISP team confirms fit, price, usage and terms by email, and then you choose." : "Add a note if you like, then open it in your email app. Nothing is sent until you send it."}</p>
           <form onSubmit={submit} noValidate data-sending={pending || undefined} className="crisp-request">
             {serverDelivery && (
               <>
@@ -123,8 +124,8 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
                 {emailError && <p id="access-email-error" role="alert" className="crisp-confirm mt-2 text-sm font-bold">{emailError}</p>}
               </>
             )}
-            <label htmlFor="access-workflow" className="mt-5 block text-sm font-bold">What do you want more of? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
-            <p id="access-workflow-hint" className="mt-1 text-sm text-[var(--color-muted)]">For example: more kitchen enquiries. We’re a 20-person renovation firm with a website we rarely update.</p>
+            <label htmlFor="access-workflow" className="mt-5 block text-sm font-bold">What do you want more of, or what would you like to ask? <span className="font-normal text-[var(--color-muted)]">(optional)</span></label>
+            <p id="access-workflow-hint" className="mt-1 text-sm text-[var(--color-muted)]">For example: we’re a 20-person clinic that wants more physiotherapy bookings, and our website is out of date. Please leave out anything confidential.</p>
             <textarea id="access-workflow" rows={4} maxLength={1200} aria-describedby="access-workflow-hint" className={field} value={workflow} disabled={pending}
               onChange={(event) => {
                 const value = event.target.value;

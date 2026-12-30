@@ -3,8 +3,10 @@ import { JourneyLinks } from "@/components/crisp/JourneyLinks";
 import { createMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/crisp/PageHero";
 import { StatusTag } from "@/components/crisp/StatusTag";
-import { modules } from "@/content/roadmap";
+import { metaAccounts, modules } from "@/content/roadmap";
+import { PhoneFold } from "@/components/crisp/PhoneFold";
 import { Section } from "@/components/crisp/Section";
+import { Sectors } from "@/components/crisp/Sectors";
 import { Disclosure } from "@/components/crisp/Disclosure";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { cta } from "@/config/site";
@@ -87,13 +89,20 @@ export default function UseCasesPage() {
           ))}
         </ul>
       </Section>
-      <Section tone="alpine">
+      <Section tone="alpine" id="sectors">
+        <div className="crisp-split-head">
+          <h2 className="crisp-h2">What that looks like in your line of work.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">What CRISP is told, what it would suggest and a sample of what you’d get to review.</p>
+        </div>
+        <div className="crisp-on-alpine"><PhoneFold label="See six kinds of business" className="mt-6"><Sectors page="/use-cases" /></PhoneFold></div>
+      </Section>
+      <Section tone="snow">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">When something else would serve you better.</h2>
           <p className="crisp-body text-[var(--color-muted)]">We’d rather say so here than after a call.</p>
         </div>
         <dl className="crisp-facts crisp-facts-light mt-8">
-          <div><dt>You need social scheduling</dt><dd>CRISP plans, schedules and approves its own posts, and publishes to eligible Facebook and Instagram accounts. It isn’t a full social media suite, so keep yours if you rely on one.</dd></div>
+          <div><dt>You need social scheduling</dt><dd>CRISP plans, schedules and approves its own posts, and publishes to {metaAccounts}. It isn’t a full social media suite, so keep yours if you rely on one.</dd></div>
           <div><dt>You need volume above all</dt><dd>CRISP is built around choosing carefully and approving each piece. It’s the wrong choice for hundreds of pages a week.</dd></div>
           <div><dt>Nobody can review the work</dt><dd>Approval by a person is part of how it works. Someone needs an hour now and then to read and decide.</dd></div>
         </dl>

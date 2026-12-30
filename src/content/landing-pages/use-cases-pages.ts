@@ -1,4 +1,5 @@
 import { sales } from "../../config/commercial";
+import { metaAccounts } from "@/content/roadmap";
 import type { LandingPageContent } from "@/content/landing-page";
 
 const parent = { label: "Solutions", href: "/use-cases" };
@@ -92,7 +93,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
         heading: "What stays yours.",
         cards: [
           { title: "Your calendar", body: "CRISP schedules its own work. Keep the calendar that holds everything else." },
-          { title: "Your channels", body: "Connect an eligible Facebook Page or Instagram account and approved posts can go straight there. Use your existing tools for the rest." },
+          { title: "Your channels", body: `Approved posts can go straight to ${metaAccounts} you’ve connected. Threads depends on the permissions Meta allows. Use your existing tools for the rest.` },
           { title: "Your judgement", body: "CRISP recommends. The team decides, and can always set a recommendation aside." },
         ],
       },
@@ -196,7 +197,7 @@ export const useCaseLandingPages: readonly LandingPageContent[] = [
     ],
     faq: [
       { question: "Can we run several client brands?", answer: "Not as a standard offer yet. We suggest starting with one. An Agency plan is being designed and isn’t on sale. Tell us how you separate clients and reviewers, because it will shape what we build." },
-      { question: "Is there agency pricing?", answer: "Not yet. We agree the scope, cost and terms with you before any commitment." },
+      { question: "Is there agency pricing?", answer: `Not yet. ${sales.buying} That covers one business, so tell us how you’d use it for clients and we’ll say what’s possible.` },
     ],
     finalCtaHeading: "Bring us one client brief.",
     finalCtaCopy: "Describe the client, who approves their work and where it’s published. We’ll reply by email about whether CRISP fits.",

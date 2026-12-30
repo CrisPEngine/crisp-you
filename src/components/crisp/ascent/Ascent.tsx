@@ -14,8 +14,8 @@ export function Ascent() {
     <section id="the-ascent" data-crisp-theme="mineral" className={styles.ascent} aria-labelledby="ascent-title">
       <header className={`crisp-container ${styles.intro}`}>
         <h2 id="ascent-title" className="crisp-h2">The Ascent</h2>
-        <p>How one opportunity becomes coordinated action, and a result the business can check. Northline Interiors is a fictional example.</p>
-        <a href="#solutions" className={styles.skip}>Skip the story <span aria-hidden="true">↓</span></a>
+        <p>One piece of marketing, from what a business knows to finished work. An illustrative example: Northline Interiors, a renovation firm, is fictional.</p>
+        <a href="#layer" className={styles.skip}>Skip the story <span aria-hidden="true">↓</span></a>
       </header>
 
       <AscentController className={styles.track}>

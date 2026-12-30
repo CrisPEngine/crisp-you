@@ -1,0 +1,42 @@
+.line { font-size: 1rem; line-height: 1.45; }
+.line strong { font: 700 1.2rem/1.3 var(--font-display); letter-spacing: -.02em; box-shadow: inset 0 -.42em 0 var(--color-summit); }
+.line a { display: inline-block; padding-block: .25rem; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
+.line a:hover { text-decoration-thickness: 2px; }
+
+.offer { display: grid; background: var(--color-mineral); color: var(--color-alpine); }
+.price, .included { padding: var(--space-5); }
+.price h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font: 600 1.35rem/1.2 var(--font-display); letter-spacing: -.02em; }
+.price h3 span { padding: .2rem .6rem; background: var(--color-summit); color: var(--color-mineral); font-size: .95rem; letter-spacing: 0; }
+.amount { margin-top: var(--space-4); font: 600 1.25rem/1.2 var(--font-display); }
+.amount strong { display: inline-block; margin-right: .3rem; font: 700 clamp(4rem, 8.5vw, 7rem)/.9 var(--font-display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.standard { margin-top: var(--space-4); max-width: 40ch; font-size: 1.1rem; line-height: 1.45; }
+.sentence { margin-top: var(--space-4); max-width: 32ch; font: 600 1.4rem/1.3 var(--font-display); }
+.limit { margin-top: var(--space-2); max-width: 44ch; color: var(--color-glacier); }
+.actions { margin-top: var(--space-5); }
+.small { margin-top: var(--space-4); max-width: 54ch; font-size: .92rem; line-height: 1.5; color: var(--color-glacier); }
+.included { background: var(--color-obsidian); }
+.included h3 { font: 600 1.15rem/1.3 var(--font-display); }
+.included ul { list-style: none; margin-top: var(--space-3); }
+.included li { position: relative; padding: .62rem 0 .62rem 1.6rem; border-top: 1px solid var(--color-dark-line); line-height: 1.4; }
+.included li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .95rem; height: .42rem; background: var(--color-summit); }
+.included p { margin-top: var(--space-3); font-size: .95rem; line-height: 1.5; color: var(--color-glacier); }
+.included a { display: inline-block; padding-block: .3rem; color: var(--color-alpine); text-decoration: underline; text-underline-offset: .25em; }
+
+/* Reserved places are striped and confirmed ones are solid, so the difference doesn’t rest on colour. */
+.capacity { margin-top: var(--space-5); max-width: 34rem; }
+.capacity > p strong { font: 600 1.15rem/1.3 var(--font-display); }
+.bar { display: flex; height: 1.1rem; margin-top: .6rem; border: 1px solid var(--color-glacier); background: var(--color-obsidian); }
+.bar i { height: 100%; }
+.bar i + i { box-shadow: -2px 0 0 var(--color-mineral); }
+.bar [data-reserved] { background: repeating-linear-gradient(115deg, var(--color-summit) 0 4px, transparent 4px 9px); }
+.bar [data-allocated] { background: var(--color-summit); }
+.capacity ul { list-style: none; margin-top: .7rem; font-size: .95rem; line-height: 1.45; }
+.capacity li { position: relative; padding: .15rem 0 .15rem 1.6rem; }
+.capacity li::before { content: ""; position: absolute; left: 0; top: .5rem; width: 1rem; height: .7rem; background: var(--color-summit); }
+.capacity li[data-reserved]::before { background: repeating-linear-gradient(115deg, var(--color-summit) 0 3px, transparent 3px 6px); outline: 1px solid var(--color-glacier); }
+.counted { margin-top: .4rem; font-size: .92rem; color: var(--color-glacier); }
+
+@media (min-width: 900px) {
+  .offer { grid-template-columns: 1.15fr 1fr; }
+  .price, .included { padding: var(--space-7); }
+}

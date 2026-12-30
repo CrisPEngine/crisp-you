@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import { journeySteps } from "@/content/northline";
+import { PhoneFold } from "../PhoneFold";
 import { Rail } from "../Rail";
 import { ProductShot } from "../product/ProductShot";
 import { ShotExplorer } from "../product/ShotExplorer";
@@ -18,15 +20,18 @@ export function JourneyRecord() {
               <h2 id={`${step.id}-title`} className={`crisp-h2 ${styles.name}`}><span aria-hidden="true">{index + 1}</span>{step.name}</h2>
               <p className={styles.outcome}>{step.outcome}</p>
             </header>
-            {step.moments.map((moment, i) => (
-              <div key={moment.title} className={styles.moment}>
+            {step.moments.map((moment, i) => {
+              const view = <div className={styles.moment}>
                 <div className={styles.words}>
                   <h3>{moment.title}</h3>
                   <p>{moment.body}</p>
                 </div>
                 <ShotExplorer id={moment.shot} className={styles.view}><ProductShot id={moment.shot} eager={index === 0 && i === 0} /></ShotExplorer>
-              </div>
-            ))}
+              </div>;
+              // The longest stage keeps the work and its review open on phones. The rest is one press away.
+              const side = step.moments.length > 2 && (i === 0 || i === step.moments.length - 1);
+              return side ? <PhoneFold key={moment.title} label={moment.title} className={styles.fold}>{view}</PhoneFold> : <Fragment key={moment.title}>{view}</Fragment>;
+            })}
             <dl className={styles.split}>
               <div><dt>CRISP</dt><dd>{step.crisp}</dd></div>
               <div><dt>Northline’s team</dt><dd>{step.person}</dd></div>

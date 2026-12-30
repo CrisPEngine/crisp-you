@@ -12,6 +12,8 @@ export const site = {
   proposition: "Your technology. Your AI. One intelligence layer.",
   legalName: "ABL International FZE",
   creator: "CrisP Digital",
+  // Published on crispdigital.io/about.
+  founder: "Chris Pascoe",
   creatorUrl: "https://www.crispdigital.io",
   contactEmail: "enquiries@crispdigital.io",
   privacyEmail: "privacy@abl.international",

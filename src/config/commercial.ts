@@ -1,7 +1,9 @@
+import { offerWords } from "./offer";
+
 /**
  * Whether the website is selling yet. One switch, read when the site is built.
  *
- *   enquiry  New customers talk to us. No prices and no route to a checkout. The default.
+ *   enquiry  The launch offer in offer.ts is shown and new customers ask for access. No route to a checkout. The default.
  *   selling  New customers choose a plan from the approved catalogue and continue in the application.
  *
  * Only an owner sets WEBSITE_COMMERCIAL_LAUNCH=true, after the gate in LAUNCH_CHECKLIST.md is met.
@@ -19,21 +21,23 @@ export const selling = salesState === "selling";
 export const talkHref = "/contact#request-access";
 export const plansHref = "/pricing#plans";
 
+const offer = offerWords();
+
 const words = {
   enquiry: {
-    primary: "Talk to us", primaryHref: talkHref,
-    pricingLabel: "Plans", pricingLink: "See how plans work",
-    pricingTitle: "Plans: What CRISP Includes and How to Start | CRISP",
-    pricingDescription: "What’s in CRISP Core, which optional modules are planned, how AI is paid for and how to start with one marketing goal.",
-    pricingSummary: "What’s in the core platform, which modules are planned and how to start.",
+    primary: "Get launch access", primaryHref: talkHref,
+    pricingLabel: "Pricing", pricingLink: "See pricing",
+    pricingTitle: offer.price ? `Pricing: ${offer.price} a Month${offer.state === "available" ? " at Launch" : ""} | CRISP` : "Pricing: What CRISP Core Includes | CRISP",
+    pricingDescription: `${offer.sentence} See what’s included, what isn’t ready yet and how AI is paid for.`,
+    pricingSummary: `${offer.sentence} What’s included, what isn’t ready yet and how AI is paid for.`,
     /** How CRISP-managed AI is covered. */
-    managedAi: "We agree what’s included for that with you before you start.",
-    managedAiLabel: "Agreed before you start",
-    buying: "New customers start by talking to us, and we agree the scope, cost and terms in writing. Buying a plan online isn’t open yet. There are no published prices.",
-    newHere: "Tell us about your business and what you want more of. We’ll reply about where CRISP would start.",
-    begin: { question: "How do we start?", answer: "Talk to us. We’ll ask about your business, the tools you use and one marketing goal. If CRISP is a good fit, we agree what’s included, the cost and the terms before you commit to anything." },
-    bandHeading: "Add the layer your marketing is missing.",
-    bandBody: "Tell us which tools you use and one thing you want more of. We’ll reply by email about where CRISP would start.",
+    managedAi: "We confirm how much is included in writing before you start.",
+    managedAiLabel: "Confirmed before you start",
+    buying: `${offer.sentence} ${offer.limit} Online checkout isn’t open yet: new customers ask for access, and we confirm the fit, the price, the usage and the terms in writing first.`.replace("  ", " "),
+    newHere: "Ask for launch access. We’ll reply about whether CRISP fits and where it would start.",
+    begin: { question: "What happens when we ask for access?", answer: `You send an email address and a line about your business. We reply by email to confirm whether CRISP fits, the price, how much use is included and the terms. Then you choose. ${offer.requests}` },
+    bandHeading: "Know what to do next, and get it done.",
+    bandBody: `${offer.sentence} Tell us one thing you want more of, and we’ll reply about where CRISP would start.`,
   },
   selling: {
     primary: "Get started", primaryHref: plansHref,

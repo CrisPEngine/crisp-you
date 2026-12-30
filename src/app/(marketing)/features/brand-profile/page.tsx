@@ -42,7 +42,7 @@ export default function BrandProfilePage() {
         status="Available"
         aside={<ProductShot id="brand" eager />}
         heading="Teach CRISP your business once."
-        body="Brand Brain is the part of CRISP that knows you. It holds the facts, goals and limits that make marketing yours, and everything else in the platform reads from it. So can the AI assistants you connect."
+        body="Brand Brain is the business knowledge and preferences CRISP remembers: what you sell, who buys it, how you sound and what you’d never say. Every recommendation and draft starts from it."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Brand Brain" }]}
         primaryCta={{ label: cta.primary, href: cta.href, event: "cce_feature_cta_click" }}
         secondaryCta={{ label: "Compare two drafts", href: "#proof" }}

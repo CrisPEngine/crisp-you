@@ -30,7 +30,7 @@ If the home page, sign-in or the form fails and can't be fixed in a few minutes,
 
 ## Commercial launch: start selling
 
-Releasing the website and starting to sell are two decisions. The website can go live first, with "Talk to us" as its main button.
+Releasing the website and starting to sell are two decisions. The website can go live first, with the launch offer and "Get launch access" as its main button.
 
 Set `WEBSITE_COMMERCIAL_LAUNCH=true` in Production only when the owner has every line of this in writing:
 

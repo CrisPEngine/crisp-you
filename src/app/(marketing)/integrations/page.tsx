@@ -10,11 +10,11 @@ import { PageViewTracker } from "@/components/crisp/PageViewTracker";
 import { SectionViewEvent } from "@/components/crisp/SectionViewEvent";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { IntelligenceLayer } from "@/components/crisp/IntelligenceLayer";
-import { roadmapReviewed, stage, statusMeaning, statusSentence, type CapabilityId, type Stage } from "@/content/roadmap";
+import { metaScope, roadmapReviewed, stage, statusMeaning, statusSentence, type CapabilityId, type Stage } from "@/content/roadmap";
 import { sales } from "@/config/commercial";
 import { cta } from "@/config/site";
 
-const staticMetadata = createMetadata({ title: "Integrations: AI Assistants, Social and CMS | CRISP", description: "Connect Claude, ChatGPT, Facebook, Instagram and your CMS to CRISP. See what works today, what’s still being verified and how AI costs are kept separate.", path: "/integrations" });
+const staticMetadata = createMetadata({ title: "Integrations: Social, Websites and AI Assistants | CRISP", description: "How CRISP works with Facebook, Instagram, Threads, LinkedIn, your website system and assistants such as Claude and ChatGPT. What works today and what doesn’t yet.", path: "/integrations" });
 
 export async function generateMetadata() {
   const document = await getPublishedPage("/integrations");
@@ -22,10 +22,10 @@ export async function generateMetadata() {
 }
 
 const systems: readonly { id: CapabilityId; name: string; what: string; limit: string }[] = [
-  { id: "mcp", name: "Claude, ChatGPT and other MCP assistants", what: "Lets a supported assistant work with your CRISP workspace: read what the business knows, look at opportunities and prepare work for approval.", limit: "You choose the permissions. Whether your assistant can connect depends on its provider, your plan and who manages it. We check that with you." },
-  { id: "meta", name: "Facebook, Instagram and Threads", what: "Publishes approved posts to accounts you’ve connected.", limit: "For eligible Facebook Pages and Instagram business accounts. Instagram posts need an image, and Reels and Stories aren’t included. Threads depends on the permissions Meta allows, so ask us before you rely on it." },
+  { id: "mcp", name: "Claude, ChatGPT and other AI assistants", what: "Through MCP, a standard way to connect compatible assistants. Lets one work with your CRISP workspace: read what the business knows, look at opportunities and prepare work for approval.", limit: "You choose the permissions. Whether your assistant can connect depends on its provider, your plan and who manages it. We check that with you." },
+  { id: "meta", name: "Facebook, Instagram and Threads", what: "Publishes approved posts to accounts you’ve connected.", limit: `${metaScope} Instagram posts need an image, and Reels and Stories aren’t included.` },
   { id: "linkedin", name: "LinkedIn", what: "Publishes approved posts to LinkedIn.", limit: "Built, and being tested live again. Until that’s finished, you post the approved draft yourself." },
-  { id: "payload", name: "Payload CMS", what: "Receives an approved revision as a draft, then lets CRISP read it back to confirm what was saved.", limit: `Being verified from end to end, including what happens if someone edits the draft at the same time. ${statusSentence("cms-publish")}` },
+  { id: "payload", name: "Payload CMS", what: "A website content system. Receives an approved revision as a draft, then lets CRISP read it back to confirm what was saved.", limit: `Being verified from end to end, including what happens if someone edits the draft at the same time. ${statusSentence("cms-publish")}` },
   { id: "wordpress", name: "WordPress", what: "The same approved-draft delivery, for WordPress sites.", limit: "Not available. Webflow and other systems would follow, each tested separately." },
   { id: "x", name: "X", what: "Publishing approved posts to X.", limit: "Not available. X charges for access, so we’ll add it when the cost makes sense for customers." },
 ];
@@ -33,13 +33,13 @@ const systems: readonly { id: CapabilityId; name: string; what: string; limit: s
 const funding: readonly { name: string; status: Stage | typeof sales.managedAiLabel; rows: readonly (readonly [string, string])[] }[] = [
   { name: "Your own assistant, through MCP", status: stage("mcp"), rows: [["What it’s for", "Asking questions and preparing work in the assistant you already know."], ["Who pays for the AI", "You do, through your plan with the assistant’s provider."], ["What it can’t do", "Your subscription doesn’t power work that CRISP runs when you’re not in the conversation."]] },
   { name: "AI managed by CRISP", status: sales.managedAiLabel, rows: [["What it’s for", "Work CRISP runs inside your workspace, such as research and drafting."], ["Who pays for the AI", sales.managedAi], ["What it can’t do", "It isn’t unlimited. There’s an allowance, and it isn’t shared with your own assistant."]] },
-  { name: "Your own AI key", status: stage("byok"), rows: [["What it’s for", "The work CRISP runs itself, billed to your account with an AI provider."], ["Who pays for the AI", "You would, directly."], ["What it can’t do", "Anything yet. It isn’t available."]] },
+  { name: "Your own AI key or model", status: stage("byok"), rows: [["What it’s for", "The work CRISP runs itself, billed to your account with an AI provider."], ["Who pays for the AI", "You would, directly."], ["What it can’t do", "Anything yet. It isn’t available, so don’t paste a provider key into a connection field."]] },
 ];
 
 const handover = [
   ["You authorise a connection", "Choose the account or the CMS, and the permissions that go with it."],
   ["A person approves a version", "Delivery starts from an approval, so there’s always a name and a version behind it."],
-  ["CRISP sends the approved version", "For a connected Facebook Page or Instagram account, it checks that the version still matches before publishing. The same control for website drafts is still being verified."],
+  ["CRISP sends the approved version", "For a connected Meta account, it checks that the version still matches before publishing. The same control for website drafts is still being verified."],
   ["The other system answers", "CRISP records the confirmation. If it doesn’t come, the record says the delivery is unconfirmed. Confirmed means it arrived. It doesn’t mean it worked, and results are something you judge separately."],
 ] as const;
 
@@ -57,7 +57,7 @@ export default async function IntegrationsPage() {
   return (
     <>
       <PageViewTracker event="integration_detail_view" props={{ page: "/integrations" }} />
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Your stack stays. The gaps between it close." body="CRISP doesn’t want to be your CMS, your scheduler or your AI assistant. It connects to the ones you’ve chosen, gives them the same knowledge of your business and coordinates what happens next." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Integrations" }]} heading="Your stack stays. The gaps between it close." body="CRISP doesn’t replace your website, your scheduler or your AI assistant. It works alongside them, and connects to the ones on this page when you authorise it." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See what connects today", href: "#systems" }} />
       <IntelligenceLayer page="/integrations" />
       <Section tone="alpine" id="systems" className="scroll-mt-16">
         <div className="crisp-split-head">

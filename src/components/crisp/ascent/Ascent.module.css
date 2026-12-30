@@ -121,7 +121,7 @@
   .marker:hover span { text-decoration: underline; text-underline-offset: .25em; }
   .marker:hover::before { border-color: var(--color-summit); }
 
-  .rail { position: absolute; inset: auto 0 0; background: var(--color-mineral); border-bottom: 0; }
+  .rail { position: absolute; inset: auto 0 var(--notice-size, 0px); background: var(--color-mineral); border-bottom: 0; }
 
   .step {
     height: calc(var(--beat) + var(--stage)); margin-bottom: calc(var(--stage) * -1); border: 0; pointer-events: none;
@@ -140,7 +140,7 @@
     .range { width: 58rem; left: -22rem; }
     .slate { width: 60rem; inset-inline: -8rem auto; }
     .plane { inset: max(49%, 25.75rem) 0 0 40%; clip-path: polygon(100% 0, 100% 100%, 0 100%, 56.7% 0); }
-    .track { --beat: calc(var(--stage) * .44); }
+    .track { --beat: calc(var(--stage) * .36); }
     .frame { padding-top: var(--space-4); }
     .caption { gap: var(--space-2); width: 100%; max-width: 30rem; }
     .caption h3 { font-size: 2.35rem; }
@@ -163,7 +163,7 @@
   /* On tablets the summit settles higher, so the field starts higher to stay behind it. */
   @media (min-width: 600px) and (max-width: 819px) { .plane { top: 37%; left: 34%; } }
   /* On phones the rail follows the visible bottom edge, not the hidden toolbar area. */
-  .rail { bottom: calc(100lvh - 100svh); }
+  .rail { bottom: calc(100lvh - 100svh + var(--notice-size, 0px)); }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 820px) and (min-resolution: 1.3dppx),
   (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1280px) {

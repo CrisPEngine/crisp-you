@@ -41,7 +41,7 @@ export function useConsent() {
 }
 
 /** Both choices carry equal weight. */
-const consentButton = "min-h-11 flex-1 whitespace-nowrap rounded-[4px] border border-[#A8B9C4]/60 px-4 font-display text-sm font-semibold text-[#F5F4ED] transition-[color,background-color,scale] duration-150 hover:bg-[#F5F4ED] hover:text-[#172522] active:scale-[var(--press-scale)] active:bg-[#D4F53C] active:text-[#172522] md:flex-none";
+const consentButton = "min-h-11 flex-1 whitespace-nowrap rounded-[4px] border border-[#A8B9C4]/60 px-4 font-display text-sm font-semibold text-[#F5F4ED] transition-[color,background-color,scale] duration-150 hover:bg-[#F5F4ED] hover:text-[#172522] active:scale-[var(--press-scale)] active:bg-[#D4F53C] active:text-[#172522] sm:flex-none";
 
 const emptySubscribe = () => () => {};
 
@@ -68,6 +68,7 @@ export function ConsentProvider({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const preferenceButton = useRef<HTMLElement | null>(null);
   const essentialButton = useRef<HTMLButtonElement>(null);
+  const notice = useRef<HTMLElement>(null);
 
   const closePreferences = useCallback(() => {
     setDrawerOpen(false);
@@ -129,6 +130,17 @@ export function ConsentProvider({
 
   const showBanner = mounted && (consent === "unset" || drawerOpen);
 
+  // The page reads the notice’s height, so nothing it needs sits underneath: the Ascent’s step links move up by this much.
+  useEffect(() => {
+    const element = notice.current, root = document.documentElement;
+    if (!showBanner || !element) return;
+    const measure = () => root.style.setProperty("--notice-size", `${element.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => { observer.disconnect(); root.style.removeProperty("--notice-size"); };
+  }, [showBanner]);
+
   return (
     <ConsentContext.Provider
       value={{ consent, acceptAll, rejectNonEssential, openPreferences }}
@@ -147,17 +159,18 @@ export function ConsentProvider({
       {showBanner ? (
         <>
           {/* Keeps the end of the page reachable above the notice. */}
-          <div aria-hidden="true" className="h-32 bg-[#172522] md:h-16" />
+          <div aria-hidden="true" className="h-[var(--notice-size,6rem)] bg-[#172522]" />
           <aside
+            ref={notice}
             data-consent=""
             aria-label="Cookie preferences"
             role="region"
             className="crisp-notice fixed inset-x-0 bottom-0 z-50 border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
           >
-            <div className="crisp-container flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="crisp-container flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <p className="text-sm leading-5 text-[#A8B9C4]">
-                <strong className="text-[#F5F4ED]">{selling ? "Optional analytics and campaign measurement?" : "Optional analytics?"}</strong> {selling ? "They show us how the site is used and what brought you here." : "They show us how the site is used."}{" "}
-                <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies Policy</Link>
+                <strong className="text-[#F5F4ED]">{selling ? "Optional analytics and campaign measurement?" : "Allow optional analytics?"}</strong> <span className="max-sm:sr-only">{selling ? "They show us how the site is used and what brought you here." : "They show us how the site is used."}</span>{" "}
+                <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies<span className="max-sm:sr-only"> Policy</span></Link>
               </p>
               <div className="flex items-center gap-2">
                 <button type="button" ref={essentialButton} onClick={rejectNonEssential} className={consentButton}>Essential only</button>

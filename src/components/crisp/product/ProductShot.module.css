@@ -5,7 +5,9 @@
 .sheet { overflow: hidden; background: var(--color-snow); border: 1px solid var(--color-mineral); border-radius: var(--radius-control); }
 .bar { display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem; background: var(--color-mineral); color: var(--color-alpine); font: 600 .95rem/1.3 var(--font-display); }
 .shot .mark { width: 1.55rem; border-radius: 0; }
-.label { margin-left: auto; font: 400 .82rem/1.3 var(--font-body); color: var(--color-glacier); }
+.label { margin-left: auto; flex: none; padding: .1rem .5rem; border: 1px solid var(--color-glacier); font: 600 .82rem/1.35 var(--font-display); color: var(--color-alpine); }
+/* The label sits against the record itself, so a cropped or quoted view still carries it. */
+.receipt { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; padding: .85rem 1.15rem; font-size: .92rem; line-height: 1.4; }
 
 .lead { padding: 1.15rem 1.15rem 1rem; }
 .flag { display: inline-block; padding: .22rem .55rem; background: var(--color-summit); font: 600 .85rem/1.3 var(--font-display); }
@@ -66,6 +68,7 @@
   .thread dt, .thread dd { max-width: 70%; font-size: 1.08rem; }
   .rows > div { grid-template-columns: 9rem 1fr; padding-inline: 1.9rem; font-size: 1.05rem; }
   .lead { padding: 1.7rem 1.9rem 1.3rem; }
+  .receipt { padding-inline: 1.9rem; }
   .signals li, .checks li, .decision { padding-inline: 1.9rem; font-size: 1.02rem; }
 }
 
@@ -78,6 +81,7 @@
   .shot[data-detail] .bar { padding-block: .3rem; font-size: .88rem; }
   .shot[data-detail] .rows > div, .shot[data-detail] .checks li { grid-template-columns: 5.4rem 1fr; padding: .38rem .8rem; font-size: .86rem; line-height: 1.35; gap: .6rem; }
   .shot[data-detail] .lead { padding: .6rem .8rem .5rem; }
+  .shot[data-detail] .receipt { padding: .5rem .8rem; font-size: .84rem; line-height: 1.3; }
   .shot[data-detail] .flag { font-size: .8rem; padding-block: .1rem; }
   .shot[data-detail] .title { margin-top: .4rem; font-size: 1.1rem; }
   .shot[data-detail] .why { margin-top: .35rem; font-size: .86rem; line-height: 1.4; }
@@ -114,6 +118,14 @@
 .parts button:active::after { scale: .8; }
 .parts li[data-on] button::after { background: var(--color-summit); scale: 1.25; }
 .parts p { max-width: 46ch; font-size: .97rem; line-height: 1.5; color: var(--color-muted); }
+/* On phones each note opens when its part is chosen. Without scripting they’re all shown. */
+@media (max-width: 767px) and (scripting: enabled) {
+  .explorer { gap: var(--space-3); }
+  .parts li { padding-block: 0; }
+  .parts li:not([data-on]) p { display: none; }
+  .parts li[data-on] p { padding-bottom: .9rem; }
+  .parts button { min-height: 48px; font-size: 1.02rem; }
+}
 @media (prefers-reduced-motion: reduce) { .view img { transition: none; } }
 @media (min-width: 1000px) {
   .explorer { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }

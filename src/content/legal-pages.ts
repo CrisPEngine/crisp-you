@@ -1,5 +1,5 @@
 /**
- * Product-ready policy drafts for CRISP Content Engine.
+ * Product-ready policy drafts for CRISP.
  * Legal review is recommended before final paid launch.
  */
 
@@ -42,19 +42,19 @@ export type LegalPageContent = {
 
 export const privacyPolicyPage: LegalPageContent = {
   title: "Privacy Policy",
-  seoTitle: "Privacy Policy | CRISP Content Engine",
+  seoTitle: "Privacy Policy | CRISP",
   description:
     "Read how CRISP collects, uses and protects personal data, account information, brand content and connected publishing data.",
   path: "/privacy",
   updated: "Updated: 29 December 2026",
   intro: [
-    "This Privacy Policy explains how CRISP Content Engine collects, uses and protects personal data when you visit crisp.you, use app.crispdigital.io or interact with CRISP Content Engine services. CRISP Content Engine is created and developed by CrisP Digital trading as ABL International FZE, registered in the United Arab Emirates.",
+    "This Privacy Policy explains how CRISP, formerly CRISP Content Engine, collects, uses and protects personal data when you visit crisp.you, use app.crispdigital.io or interact with CRISP services. CRISP is created and developed by CrisP Digital trading as ABL International FZE, registered in the United Arab Emirates.",
   ],
   sections: [
     {
       heading: "Who this policy applies to",
       paragraphs: [
-        "This policy applies to users and visitors of CRISP Content Engine, including the public website at crisp.you, the application at app.crispdigital.io and related product communications, forms, support channels and publishing workflows.",
+        "This policy applies to users and visitors of CRISP, including the public website at crisp.you, the application at app.crispdigital.io and related product communications, forms, support channels and publishing workflows.",
       ],
       table: {
         headers: ["Area", "What it covers"],
@@ -74,7 +74,7 @@ export const privacyPolicyPage: LegalPageContent = {
     {
       heading: "Information we collect",
       paragraphs: [
-        "We collect information needed to provide, improve, secure and support CRISP Content Engine. The type of information depends on how you use the website, app and connected services.",
+        "We collect information needed to provide, improve, secure and support CRISP. The type of information depends on how you use the website, app and connected services.",
       ],
       cards: [
         {
@@ -106,7 +106,7 @@ export const privacyPolicyPage: LegalPageContent = {
     {
       heading: "How we use information",
       paragraphs: [
-        "We use personal data and product data to operate CRISP Content Engine, provide the requested workflows and improve the reliability of the service.",
+        "We use personal data and product data to operate CRISP, provide the requested workflows and improve the reliability of the service.",
       ],
       table: {
         headers: ["Purpose", "Examples"],
@@ -141,14 +141,14 @@ export const privacyPolicyPage: LegalPageContent = {
     {
       heading: "Connected third-party platforms",
       paragraphs: [
-        "CRISP Content Engine may allow users to connect third-party platforms for publishing, account connection or workflow purposes. These may include LinkedIn, Meta platforms such as Facebook and Instagram and other services added over time.",
+        "CRISP may allow users to connect third-party platforms for publishing, account connection or workflow purposes. These may include LinkedIn, Meta platforms such as Facebook and Instagram and other services added over time.",
         "When a user connects a third-party service, CRISP only uses the permissions required for the approved workflow. We do not receive the user's password for third-party platforms. Access can usually be revoked through the third-party platform or product settings.",
       ],
     },
     {
       heading: "AI-assisted processing",
       paragraphs: [
-        "CRISP Content Engine uses AI-assisted workflows to help users create drafts, image prompts, content ideas and related outputs. Brand profiles, prompts, content drafts and other context may be processed by AI providers or infrastructure services when required to deliver the requested product functionality.",
+        "CRISP uses AI-assisted workflows to help users create drafts, image prompts, content ideas and related outputs. Brand profiles, prompts, content drafts and other context may be processed by AI providers or infrastructure services when required to deliver the requested product functionality.",
         "Users remain responsible for reviewing, approving and deciding whether content is suitable before export or publishing.",
       ],
     },
@@ -205,7 +205,7 @@ export const privacyPolicyPage: LegalPageContent = {
     {
       heading: "Data retention",
       paragraphs: [
-        "We retain information for as long as needed to provide CRISP Content Engine, meet legal and accounting obligations, resolve disputes, maintain security and improve the product. Users may request deletion of their data, subject to legal, security and operational requirements.",
+        "We retain information for as long as needed to provide CRISP, meet legal and accounting obligations, resolve disputes, maintain security and improve the product. Users may request deletion of their data, subject to legal, security and operational requirements.",
       ],
     },
     {
@@ -218,13 +218,13 @@ export const privacyPolicyPage: LegalPageContent = {
     {
       heading: "International transfers",
       paragraphs: [
-        "CRISP Content Engine is operated from the United Arab Emirates and may use service providers in other countries. By using the service, users understand that information may be processed in locations where our service providers operate, subject to applicable safeguards and legal requirements.",
+        "CRISP is operated from the United Arab Emirates and may use service providers in other countries. By using the service, users understand that information may be processed in locations where our service providers operate, subject to applicable safeguards and legal requirements.",
       ],
     },
     {
       heading: "Children",
       paragraphs: [
-        "CRISP Content Engine is intended for business and professional use. Users must be able to enter into a binding agreement or have appropriate authority to use the service on behalf of an organisation.",
+        "CRISP is intended for business and professional use. Users must be able to enter into a binding agreement or have appropriate authority to use the service on behalf of an organisation.",
       ],
     },
     {
@@ -248,13 +248,13 @@ export const privacyPolicyPage: LegalPageContent = {
 
 export const cookiesPolicyPage: LegalPageContent = {
   title: "Cookies Policy",
-  seoTitle: "Cookies Policy | CRISP Content Engine",
+  seoTitle: "Cookies Policy | CRISP",
   description:
     "Read how CRISP uses cookies and similar technologies for essential site functions, analytics, preferences and marketing measurement.",
   path: "/cookies",
   updated: "Updated: 29 May 2026",
   intro: [
-    "This Cookies Policy explains how CRISP Content Engine uses cookies and similar technologies on crisp.you, app.crispdigital.io and related product pages. CRISP Content Engine is created and developed by CrisP Digital trading as ABL International FZE.",
+    "This Cookies Policy explains how CRISP, formerly CRISP Content Engine, uses cookies and similar technologies on crisp.you, app.crispdigital.io and related product pages. CRISP is created and developed by CrisP Digital trading as ABL International FZE.",
   ],
   sections: [
     {
@@ -294,7 +294,7 @@ export const cookiesPolicyPage: LegalPageContent = {
     {
       heading: "Third-party services",
       paragraphs: [
-        "Some cookies or similar technologies may be placed by third-party services used by CRISP Content Engine, such as analytics, hosting, performance monitoring, advertising platforms, embedded content or product tools. These third-party services may process information according to their own policies.",
+        "Some cookies or similar technologies may be placed by third-party services used by CRISP, such as analytics, hosting, performance monitoring, advertising platforms, embedded content or product tools. These third-party services may process information according to their own policies.",
         "Examples may include:",
       ],
       cards: [
@@ -362,27 +362,27 @@ export const cookiesPolicyPage: LegalPageContent = {
 
 export const termsOfServicePage: LegalPageContent = {
   title: "Terms of Service",
-  seoTitle: "Terms of Service | CRISP Content Engine",
+  seoTitle: "Terms of Service | CRISP",
   description:
     "Read the terms that govern access to and use of CRISP, including accounts, subscriptions, content, publishing integrations and acceptable use.",
   path: "/terms",
   updated: "Updated: 29 May 2026",
   intro: [
-    "These Terms of Service govern access to and use of CRISP Content Engine, including the public website at crisp.you, the application at app.crispdigital.io and related product features, tools, workflows and services. CRISP Content Engine is created and developed by CrisP Digital trading as ABL International FZE, registered in the United Arab Emirates.",
-    "By accessing or using CRISP Content Engine, users agree to these Terms. If a user does not agree, they should not use the service.",
+    "These Terms of Service govern access to and use of CRISP, formerly CRISP Content Engine, including the public website at crisp.you, the application at app.crispdigital.io and related product features, tools, workflows and services. CRISP is created and developed by CrisP Digital trading as ABL International FZE, registered in the United Arab Emirates.",
+    "By accessing or using CRISP, users agree to these Terms. If a user does not agree, they should not use the service.",
   ],
   sections: [
     {
       heading: "Services provided",
       paragraphs: [
-        "CRISP Content Engine provides content workflow tools that may include brand profiles, AI-assisted content generation, content queues, image prompts, review workflows, export features, connected publishing paths, analytics or reporting features and related services.",
+        "CRISP provides content workflow tools that may include brand profiles, AI-assisted content generation, content queues, image prompts, review workflows, export features, connected publishing paths, analytics or reporting features and related services.",
         "Some features may depend on the user's plan, third-party platform permissions, account connections, geographic availability or current product rollout.",
       ],
     },
     {
       heading: "Eligibility and authority",
       paragraphs: [
-        "Users must be at least 18 years old or otherwise legally able to enter into a binding agreement. If using CRISP Content Engine on behalf of a company, client or organisation, the user confirms they have authority to do so.",
+        "Users must be at least 18 years old or otherwise legally able to enter into a binding agreement. If using CRISP on behalf of a company, client or organisation, the user confirms they have authority to do so.",
       ],
     },
     {
@@ -394,7 +394,7 @@ export const termsOfServicePage: LegalPageContent = {
     {
       heading: "Plans, subscriptions and billing",
       paragraphs: [
-        "CRISP Content Engine may offer free and paid plans. Paid plans, billing terms, limits and included features are shown on the pricing page and inside the billing area of the app. Payments may be processed by Stripe or another payment provider.",
+        "CRISP may offer free and paid plans. Paid plans, billing terms, limits and included features are shown on the pricing page and inside the billing area of the app. Payments may be processed by Stripe or another payment provider.",
       ],
       table: {
         headers: ["Billing area", "Policy"],
@@ -425,35 +425,35 @@ export const termsOfServicePage: LegalPageContent = {
     {
       heading: "User content and ownership",
       paragraphs: [
-        "Users retain ownership of the content, brand information, prompts, drafts, images, files and other materials they submit to or create with CRISP Content Engine.",
-        "By using the service, users grant us the limited rights needed to host, process, display, transmit and operate the submitted content for the purpose of providing and improving CRISP Content Engine.",
+        "Users retain ownership of the content, brand information, prompts, drafts, images, files and other materials they submit to or create with CRISP.",
+        "By using the service, users grant us the limited rights needed to host, process, display, transmit and operate the submitted content for the purpose of providing and improving CRISP.",
         "Users are responsible for ensuring that content they create, approve, export or publish is accurate, lawful, appropriate and compliant with applicable third-party platform policies.",
       ],
     },
     {
       heading: "AI-assisted outputs",
       paragraphs: [
-        "CRISP Content Engine may use AI-assisted systems to generate drafts, image prompts, content ideas, outlines and other outputs. AI-assisted outputs may contain errors, incomplete information or unsuitable suggestions.",
-        "Users are responsible for reviewing and approving any content before using, exporting or publishing it. CRISP Content Engine does not guarantee that AI-assisted outputs will be accurate, compliant, original or suitable for every use case.",
+        "CRISP may use AI-assisted systems to generate drafts, image prompts, content ideas, outlines and other outputs. AI-assisted outputs may contain errors, incomplete information or unsuitable suggestions.",
+        "Users are responsible for reviewing and approving any content before using, exporting or publishing it. CRISP does not guarantee that AI-assisted outputs will be accurate, compliant, original or suitable for every use case.",
       ],
     },
     {
       heading: "Connected third-party platforms",
       paragraphs: [
-        "CRISP Content Engine may allow users to connect third-party services such as LinkedIn, Meta platforms or other publishing and workflow tools. By connecting a third-party service, the user authorises CRISP Content Engine to access and use the approved permissions for the requested workflow.",
+        "CRISP may allow users to connect third-party services such as LinkedIn, Meta platforms or other publishing and workflow tools. By connecting a third-party service, the user authorises CRISP to access and use the approved permissions for the requested workflow.",
         "Publishing may fail or be delayed due to permissions, platform outages, token expiry, API changes, rate limits, account restrictions or content policy decisions made by third-party platforms.",
       ],
     },
     {
       heading: "Publishing and scheduling",
       paragraphs: [
-        "CRISP Content Engine may support export or auto-publishing depending on the user's plan, channel, connected accounts and product availability. The user remains responsible for reviewing content before it is published and for ensuring that published content complies with applicable laws and platform rules.",
+        "CRISP may support export or auto-publishing depending on the user's plan, channel, connected accounts and product availability. The user remains responsible for reviewing content before it is published and for ensuring that published content complies with applicable laws and platform rules.",
         "We do not guarantee exact publish times, successful delivery, platform acceptance or continued availability of third-party publishing integrations.",
       ],
     },
     {
       heading: "Acceptable use",
-      paragraphs: ["Users agree not to use CRISP Content Engine for unlawful, harmful, misleading, infringing, abusive or deceptive activity."],
+      paragraphs: ["Users agree not to use CRISP for unlawful, harmful, misleading, infringing, abusive or deceptive activity."],
       cards: [
         { title: "Illegal activity", body: "Do not use the service to violate laws or regulations." },
         {
@@ -467,45 +467,45 @@ export const termsOfServicePage: LegalPageContent = {
         },
         {
           title: "Platform violations",
-          body: "Do not use CRISP Content Engine to bypass third-party platform rules, rate limits or safeguards.",
+          body: "Do not use CRISP to bypass third-party platform rules, rate limits or safeguards.",
         },
       ],
     },
     {
       heading: "Intellectual property",
       paragraphs: [
-        "CRISP Content Engine, including its software, branding, interface, design, workflows, documentation and related materials, is owned by ABL International FZE or its licensors. Users may not copy, modify, reverse engineer, resell or exploit the service except as permitted by these Terms or agreed in writing.",
+        "CRISP, including its software, branding, interface, design, workflows, documentation and related materials, is owned by ABL International FZE or its licensors. Users may not copy, modify, reverse engineer, resell or exploit the service except as permitted by these Terms or agreed in writing.",
       ],
     },
     {
       heading: "Service availability and changes",
       paragraphs: [
-        "We aim to provide reliable access to CRISP Content Engine, but we do not guarantee uninterrupted or error-free service. We may update, modify, suspend or discontinue features where needed for security, product development, operational reasons or legal compliance.",
+        "We aim to provide reliable access to CRISP, but we do not guarantee uninterrupted or error-free service. We may update, modify, suspend or discontinue features where needed for security, product development, operational reasons or legal compliance.",
       ],
     },
     {
       heading: "Termination",
       paragraphs: [
-        "Users may stop using CRISP Content Engine at any time. We may suspend or terminate access if a user breaches these Terms, creates risk for the service, violates platform policies, fails to pay applicable fees or uses the service in a harmful or unlawful way.",
+        "Users may stop using CRISP at any time. We may suspend or terminate access if a user breaches these Terms, creates risk for the service, violates platform policies, fails to pay applicable fees or uses the service in a harmful or unlawful way.",
       ],
     },
     {
       heading: "Disclaimers",
       paragraphs: [
-        'CRISP Content Engine is provided on an "as is" and "as available" basis. To the maximum extent permitted by law, we disclaim warranties of merchantability, fitness for a particular purpose, non-infringement and uninterrupted availability.',
+        'CRISP is provided on an "as is" and "as available" basis. To the maximum extent permitted by law, we disclaim warranties of merchantability, fitness for a particular purpose, non-infringement and uninterrupted availability.',
       ],
     },
     {
       heading: "Limitation of liability",
       paragraphs: [
-        "To the fullest extent permitted by law, CRISP Content Engine, CrisP Digital and ABL International FZE shall not be liable for indirect, incidental, consequential or special damages, loss of profits, loss of data, loss of business or failures caused by third-party platforms.",
-        "Our total liability shall not exceed the amount paid by the user to CRISP Content Engine in the preceding 12 months, unless a higher amount is required by applicable law.",
+        "To the fullest extent permitted by law, CRISP, CrisP Digital and ABL International FZE shall not be liable for indirect, incidental, consequential or special damages, loss of profits, loss of data, loss of business or failures caused by third-party platforms.",
+        "Our total liability shall not exceed the amount paid by the user to CRISP in the preceding 12 months, unless a higher amount is required by applicable law.",
       ],
     },
     {
       heading: "Indemnity",
       paragraphs: [
-        "Users agree to indemnify and hold harmless CRISP Content Engine, CrisP Digital, ABL International FZE and related parties from claims, losses, damages, liabilities and expenses arising from user content, misuse of the service, breach of these Terms or violation of third-party rights or platform policies.",
+        "Users agree to indemnify and hold harmless CRISP, CrisP Digital, ABL International FZE and related parties from claims, losses, damages, liabilities and expenses arising from user content, misuse of the service, breach of these Terms or violation of third-party rights or platform policies.",
       ],
     },
     {
@@ -517,7 +517,7 @@ export const termsOfServicePage: LegalPageContent = {
     {
       heading: "Changes to these Terms",
       paragraphs: [
-        "We may update these Terms from time to time. Updated versions will be posted on this page with a revised date. Continued use of CRISP Content Engine after changes are posted means the user accepts the updated Terms.",
+        "We may update these Terms from time to time. Updated versions will be posted on this page with a revised date. Continued use of CRISP after changes are posted means the user accepts the updated Terms.",
       ],
     },
     {

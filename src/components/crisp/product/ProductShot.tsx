@@ -99,7 +99,7 @@ function Inbox({ detail }: { detail: boolean }) {
 function Delivery() {
   return (
     <>
-      <div className={styles.lead}><p className={styles.flag}>Delivered as a draft</p></div>
+      <div className={styles.receipt}><p className={styles.flag}>Example record</p><p>Made up to show the layout. Nothing was sent or published.</p></div>
       <Rows rows={northline.delivery} />
     </>
   );
@@ -130,7 +130,7 @@ export function ProductShot({ id, detail = false, brief = false, note = true, ea
         <p className={styles.bar}>
           <BrandMark variant="monogram" tone="alpine" decorative className={styles.mark} />
           <span>{title}</span>
-          <span className={styles.label}>Illustrative</span>
+          <span className={styles.label}>Illustrative example</span>
         </p>
         {id === "brand" && <Rows rows={detail ? northline.brand.filter(([, term]) => term !== "Sounds like" && term !== "For") : northline.brand} />}
         {id === "signals" && <Signals detail={detail} />}

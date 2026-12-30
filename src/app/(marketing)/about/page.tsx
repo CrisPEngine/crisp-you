@@ -10,7 +10,7 @@ import { site, cta } from "@/config/site";
 const staticMetadata = createMetadata({
   title: "About CRISP | Intelligence. Orchestrated.",
   description:
-    "CRISP is one intelligence layer for the technology and AI a business already uses. Meet the company behind it and how we decide what to build.",
+    "CRISP is AI marketing software made by CrisP Digital in Dubai. Why it exists, who’s behind it and how we decide what to build.",
   path: "/about",
 });
 
@@ -55,7 +55,25 @@ export default async function AboutPage() {
           <div className="crisp-body grid max-w-[62ch] gap-4">
             <p>AI has made it very easy to produce things. It hasn’t made it any easier to know what’s worth doing, whether it’s true or what became of it afterwards.</p>
             <p>Plenty of businesses have excellent services and thin marketing. The knowledge is there, in people’s heads and in customer conversations. The tools are usually there too: a website, a few channels and, these days, an AI assistant. What’s missing is the layer that connects them, understands the business and keeps things moving without taking over.</p>
-            <p>CRISP started life as a content tool. It’s now the place where marketing gets decided, coordinated and checked, using the technology and AI a business has already chosen. That core platform is what we sell today, and we keep improving it. Customer reviews and growth opportunities come next, as optional modules that build on it.</p>
+            <p>CRISP started life as a content tool. It’s now where marketing gets decided, prepared and checked. CRISP Core is what we sell today, with new capabilities released regularly.</p>
+          </div>
+        </div>
+      </Section>
+      <Section tone="alpine" id="company">
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.85fr_1.15fr]">
+          <h2 className="crisp-h2 max-w-[14ch]">Who’s behind it.</h2>
+          <div>
+            <div className="crisp-body grid max-w-[62ch] gap-4">
+              <p>CRISP is made by {site.creator}, a digital growth studio in Dubai founded by {site.founder} after more than two decades in digital marketing, brand, ecommerce and customer experience, across consumer products, finance, automotive, telecommunications and hospitality.</p>
+              <p>The studio works by a simple rule: “If it does not add value, do not do it.” CRISP asks the same of your marketing, which is why it starts with what’s worth doing and gives you the reason.</p>
+            </div>
+            <dl className="crisp-article-list mt-6">
+              <div><dt>Company</dt><dd>{site.creator} trading as {site.legalName}</dd></div>
+              <div><dt>Registered in</dt><dd>Dubai, United Arab Emirates</dd></div>
+              <div><dt>Who it’s for</dt><dd>Established businesses in the UAE, across the Gulf and beyond</dd></div>
+              <div><dt>Contact</dt><dd><a href={`mailto:${site.contactEmail}`} className="break-all underline underline-offset-4">{site.contactEmail}</a></dd></div>
+            </dl>
+            <p className="mt-4 text-sm text-[var(--color-muted)]">CRISP at crisp.you is marketing software. It isn’t connected to Crisp, the customer messaging service.</p>
           </div>
         </div>
       </Section>
@@ -67,7 +85,6 @@ export default async function AboutPage() {
         <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
           <div>
             <h2 className="crisp-h2 max-w-[12ch]">How we make decisions.</h2>
-            <p className="crisp-body mt-5 max-w-[40ch] text-[var(--color-muted)]">{`CRISP is created and developed by ${site.creator}, trading as ${site.legalName}, registered in Dubai, United Arab Emirates.`}</p>
           </div>
           <dl className="crisp-editorial-list">
             {PRINCIPLES.map((item) => <div key={item.title} className="border-t border-[var(--color-line)] py-6"><dt className="crisp-h3">{item.title}</dt><dd className="mt-2 max-w-[56ch] text-[var(--color-muted)]">{item.body}</dd></div>)}

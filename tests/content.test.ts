@@ -30,7 +30,7 @@ test("a capability’s status is written only in the registry", () => {
 });
 
 test("no page makes a claim we can’t support", () => {
-  for (const claim of [/risk taken out/i, /CRISP can’t send work anywhere else/, /always (excludes?|rules? out|catches)/i, /won’t (invent|carry on past)/i, /free (plan|trial|tier)/i, /\b(Starter|Creator|Growth) plan\b/, /[£$€]\s?\d/, /pilot/i, /Crisp Desk/i, /unlimited (use|usage|posts)/i])
+  for (const claim of [/risk taken out/i, /CRISP can’t send work anywhere else/, /always (excludes?|rules? out|catches)/i, /won’t (invent|carry on past)/i, /free (plan|trial|tier)/i, /\b(Starter|Creator|Growth) plan\b/, /[£$€]\s?\d/, /pilot/i, /Crisp Desk/i, /unlimited (use|usage|posts)/i, /complete (marketing )?platform/i, /free forever/i])
     assert.deepEqual(using(claim), [], String(claim));
   assert.deepEqual(using(/Content Engine/, ["src/content/legal-context.ts", "src/content/routes.ts", "src/content/roadmap.ts"]).filter((path) => !/blog/.test(path)), []);
 });
@@ -75,7 +75,10 @@ test("llms files follow the published format and stay public", () => {
   assert.match(llmsFullText(), /isn’t a copy of the website/);
 });
 
-test("structured data has no offers, ratings or invented people", () => {
+test("structured data has only the public offer, and no ratings or invented people", () => {
   const all = JSON.stringify([softwareApplicationSchema(), articleSchema({ slug: "a", title: "A", image: "/a.jpg" })]);
-  assert.doesNotMatch(all, /"(offers|aggregateRating|review)"|"Person"/);
+  assert.doesNotMatch(all, /"(aggregateRating|review)"|"Person"/);
+  // The only prices are the public launch offer’s. Any other amount fails, whatever it is.
+  const amounts = [...all.matchAll(/US\$(\d+)|"price":"([\d.]+)"/g)].map(([, words, field]) => Number(words ?? field));
+  for (const amount of amounts) assert.ok([29, 49].includes(amount), `${amount} isn’t a public price`);
 });

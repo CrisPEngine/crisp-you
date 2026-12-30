@@ -103,9 +103,9 @@ export const shots: Record<ShotId, Shot> = {
   },
   delivery: {
     title: "Delivery record", capture: null,
-    alt: "The delivery record for the kitchen budget plan: revision 2 approved, received by the CMS as a draft and not published, with the supporting Facebook post approved.",
+    alt: "The delivery record for the kitchen budget plan: revision 2 approved, saved in the website system as a draft and not published, with the supporting Facebook post approved but not posted.",
     parts: [
-      { id: "same", label: "The version that was approved", note: "Revision 2 was approved, and revision 2 is what the CMS confirms. The record shows both." },
+      { id: "same", label: "The version that was approved", note: "Revision 2 was approved, and revision 2 is what the website system (CMS) confirms. The record shows both." },
       { id: "receipt", label: "The destination’s answer", note: "Work counts as delivered when the CMS confirms it has the draft, not when CRISP tries to send it." },
       { id: "post", label: "The rest of the plan", note: "The post that supports the guide is part of the same record, so nobody has to remember it." },
       { id: "next", label: "Whose turn it is", note: "Northline’s editor makes the guide live. CRISP doesn’t." },
@@ -161,9 +161,9 @@ export const northline = {
   ],
   delivery: [
     ["same", "Approved", "Revision 2, by Northline’s editor"],
-    ["receipt", "Website", "Revision 2, confirmed by the CMS as a draft"],
-    ["post", "Facebook post", "Approved, ready for the connected Page"],
-    ["next", "Live site", "Unchanged until your editor publishes"],
+    ["receipt", "Draft sent", "Revision 2, saved in the website system"],
+    ["post", "Facebook post", "Approved, not posted yet"],
+    ["next", "Published", "Nothing yet. That’s the editor’s decision"],
   ],
 } as const;
 

@@ -4,6 +4,7 @@ import { sales, talkHref, talkLabel } from "@/config/commercial";
 import { site, footerLinks } from "@/config/site";
 import { BrandMark } from "./BrandMark";
 import { CookiePreferencesTrigger } from "./ConsentProvider";
+import { PhoneFold } from "./PhoneFold";
 
 const FOOTER_COLUMNS = [
   {
@@ -61,7 +62,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
       className="border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
     >
       <div className="crisp-container py-[var(--section-compact)]">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-8 md:gap-12 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
             <Link
@@ -93,30 +94,30 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
           </div>
 
           {/* Navigation columns */}
-          <div className="grid grid-cols-2 gap-x-5 gap-y-7 lg:col-span-8 lg:grid-cols-4">
+          <div className="grid gap-x-5 md:grid-cols-2 md:gap-y-7 lg:col-span-8 lg:grid-cols-4">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2 className="font-display text-lg font-semibold text-[#F5F4ED]">
+                <h2 className="font-display text-lg font-semibold text-[#F5F4ED] max-md:sr-only">
                   {col.title}
                 </h2>
-                <ul className="mt-3">
+                <PhoneFold label={col.title} tone="dark"><ul className="mt-3 max-md:mb-3">
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="crisp-footer-link inline-flex min-h-9 items-center text-[.95rem] text-[#A8B9C4] hover:text-[#F5F4ED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4F53C]"
+                        className="crisp-footer-link inline-flex min-h-11 items-center md:min-h-9 text-[.95rem] text-[#A8B9C4] hover:text-[#F5F4ED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4F53C]"
                       >
                         {editorialLinks?.find((item) => item.href === link.href)?.label ?? link.label}
                       </Link>
                     </li>
                   ))}
-                </ul>
+                </ul></PhoneFold>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-[#35483F] pt-8 text-sm text-[#A8B9C4] md:flex-row md:items-center md:justify-between">
+        <div className="mt-8 flex flex-col gap-4 md:mt-12 border-t border-[#35483F] pt-8 text-sm text-[#A8B9C4] md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.name} &middot; Created by{" "}
             {site.creator} trading as {site.legalName}.

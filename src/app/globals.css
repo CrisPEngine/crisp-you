@@ -379,8 +379,8 @@
 .crisp-tab-panels > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; filter: blur(6px); transition: opacity var(--motion-fast) var(--ease-crisp), filter var(--motion-fast) var(--ease-crisp), visibility 0s var(--motion-fast); }
 .crisp-tab-panels > [data-active] { visibility: visible; opacity: 1; filter: none; transition: opacity var(--motion-slow) var(--ease-crisp) 60ms, filter var(--motion-slow) var(--ease-crisp) 60ms; }
 @media (max-width: 640px) {
-  .crisp-tabs [role="tablist"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .crisp-tabs [role="tab"] { flex: 1 0 auto; padding-inline: .6rem; font-size: .92rem; white-space: nowrap; }
+  /* Every choice is in view. Nothing waits off the edge of the screen. */
+  .crisp-tabs [role="tab"] { flex: 1 0 auto; padding-inline: .6rem; font-size: .95rem; white-space: nowrap; }
   .crisp-tabs [role="tab"]:focus-visible { outline-offset: -3px; }
 }
 @media (scripting: none) { .crisp-tab-panels > * { grid-area: auto; visibility: visible; opacity: 1; filter: none; } }
@@ -412,6 +412,39 @@
 @media (min-width: 700px) { .crisp-doors { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .crisp-doors { grid-template-columns: repeat(4, 1fr); } .crisp-doors a { min-height: 16rem; } .crisp-doors span { margin-top: auto; } }
 
+/* Detail that waits behind a button on phones. See PhoneFold. */
+.crisp-fold > button { display: none; }
+@media (max-width: 767px) and (scripting: enabled) {
+  .crisp-fold > button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 52px; padding-block: .6rem; border-block: 1px solid var(--color-stone); font: 600 1.05rem/1.3 var(--font-display); text-align: left; }
+  .crisp-fold[data-tone="dark"] > button { border-color: var(--color-dark-line); }
+  .crisp-fold > button::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--motion-travel) var(--ease-glide); }
+  .crisp-core-module .crisp-fold { margin-top: .9rem; }
+  .crisp-fold[data-open] > button::after { rotate: 225deg; }
+  .crisp-fold:not([data-open]) > div { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .crisp-fold > button::after { transition: none; } }
+
+/* What someone receives, in order. */
+.crisp-receive { counter-reset: receive; display: grid; list-style: none; }
+.crisp-receive li { counter-increment: receive; display: grid; grid-template-columns: 2.2rem 1fr; gap: .15rem 0; padding-block: .9rem; border-top: 1px solid var(--color-dark-line); }
+.crisp-receive li::before { content: counter(receive); font: 700 1.6rem/1.1 var(--font-display); color: var(--color-summit); }
+.crisp-receive strong { font: 600 1.25rem/1.25 var(--font-display); letter-spacing: -.02em; }
+.crisp-receive span { grid-column: 2; max-width: 40ch; font-size: 1rem; line-height: 1.45; color: var(--color-glacier); }
+@media (min-width: 700px) { .crisp-receive { grid-template-columns: 1fr 1fr; gap: 0 2.5rem; } }
+@media (min-width: 1100px) { .crisp-receive { grid-template-columns: repeat(4, 1fr); gap: 0 2rem; } .crisp-receive li { display: block; border-top: 3px solid var(--color-summit); } .crisp-receive li::before { display: block; margin-bottom: .8rem; font-size: 2.2rem; } .crisp-receive span { display: block; margin-top: .4rem; } }
+
+/* The problem in the owner’s words. On phones the quotation already says how it usually goes. */
+.crisp-versus-said [role="rowheader"] { font-size: clamp(1.25rem, 1.75vw, 1.55rem); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; text-indent: -.42em; padding-left: .42em; }
+.crisp-versus-said [role="cell"]:not(:last-child) { color: var(--color-muted); }
+@media (max-width: 899px) { .crisp-versus-said > div { padding-block: 1rem; } .crisp-versus-said [role="cell"]:not(:last-child), .crisp-versus-said b { display: none; } }
+.crisp-inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.crisp-inline-links strong { font: 600 1rem/1.3 var(--font-display); }
+.crisp-inline-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-stone); text-underline-offset: .28em; }
+.crisp-inline-links a:hover { text-decoration-color: currentColor; }
+.crisp-facts dd a { display: inline-block; padding-block: .25rem; font-weight: 600; color: var(--color-text); text-decoration: underline; text-underline-offset: .25em; }
+.crisp-editorial-link-small { padding-block: .8rem; }
+.crisp-editorial-link-small strong { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.25; }
+
 .crisp-versus-large [role="rowheader"] { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.12; letter-spacing: var(--tracking-section); }
 .crisp-versus-large > div { padding-block: 1.6rem; }
 .crisp-versus-large [role="cell"]:not(:last-child) { color: var(--color-muted); }
@@ -426,9 +459,13 @@
 .crisp-rail:not(.crisp-rail-bar) a { padding-left: 1.5rem; }
 .crisp-rail:not(.crisp-rail-bar) a::before { left: 0; width: .9rem; height: .4rem; }
 .crisp-rail-bar { position: sticky; z-index: 20; top: var(--site-header-size); background: var(--color-mineral); }
-.crisp-rail-bar ol { display: flex; gap: clamp(1.2rem, 3vw, 2.75rem); width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--page-gutter); overflow-x: auto; scrollbar-width: none; }
-.crisp-rail-bar ol::-webkit-scrollbar { display: none; }
+.crisp-rail-bar ol { display: flex; flex-wrap: wrap; gap: 0 clamp(.7rem, 3vw, 2.75rem); width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--page-gutter); }
 .crisp-rail-bar a { min-height: 2.9rem; white-space: nowrap; color: var(--color-glacier); }
+/* On phones every step stays in view: five in one row, six in two. */
+@media (max-width: 599px) {
+  .crisp-rail-bar ol { justify-content: space-between; }
+  .crisp-rail-bar a { min-height: 44px; font-size: clamp(.8rem, 3.7vw, .98rem); }
+}
 .crisp-rail-bar a:hover, .crisp-rail-bar a[aria-current] { color: var(--color-alpine); }
 .crisp-rail-bar a::before { inset: auto 0 0; height: 4px; outline: 0; }
 .crisp-rail-bar a:focus-visible { outline-color: var(--color-summit); outline-offset: -4px; }

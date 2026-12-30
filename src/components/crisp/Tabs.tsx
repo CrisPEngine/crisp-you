@@ -23,8 +23,6 @@ export function Tabs({ id, label, items, onSelect, className }: { id: string; la
       row.style.setProperty("--tab-x", `${tab.offsetLeft}px`);
       row.style.setProperty("--tab-y", `${tab.offsetTop + tab.offsetHeight}px`);
       row.style.setProperty("--tab-w", `${tab.offsetWidth}`);
-      // On phones the row scrolls sideways. Bring the choice into view without moving the page.
-      if (row.scrollWidth > row.clientWidth) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
     };
     place();
     const observer = new ResizeObserver(place);

@@ -6,7 +6,7 @@ import { FaqAccordion } from "@/components/crisp/FaqAccordion";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import { ShotExplorer } from "@/components/crisp/product/ShotExplorer";
-import { statusSentence } from "@/content/roadmap";
+import { metaAccounts, statusSentence } from "@/content/roadmap";
 import { cta } from "@/config/site";
 
 export const metadata = createMetadata({
@@ -20,7 +20,7 @@ const life = [
   ["Checked", "Compared with your voice, your rules and the sources attached to each claim."],
   ["Read by a person", "The reviewer sees the draft, the results and anything that was taken out."],
   ["Approved or returned", "Approval covers that revision. A return carries a reason, so the next version answers it."],
-  ["Handed over", `An approved post can go to a connected Facebook Page or Instagram account. You move website work across yourself for now. ${statusSentence("payload")}`],
+  ["Handed over", `An approved post can go to ${metaAccounts} you’ve connected. You move website work across yourself for now. ${statusSentence("payload")}`],
 ] as const;
 
 const faq = [
