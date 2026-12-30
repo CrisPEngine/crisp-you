@@ -1,8 +1,9 @@
 import type { EditorialLink } from "@/cms/public-content";
 import Link from "next/link";
 import { sales, talkHref, talkLabel } from "@/config/commercial";
-import { site, footerLinks } from "@/config/site";
+import { cta, site, footerLinks } from "@/config/site";
 import { BrandMark } from "./BrandMark";
+import { CrispButton } from "./Button";
 import { CookiePreferencesTrigger } from "./ConsentProvider";
 import { PhoneFold } from "./PhoneFold";
 
@@ -76,8 +77,9 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
               {site.tagline}
             </p>
             <p className="mt-3 max-w-[36ch] text-sm leading-6 text-[#A8B9C4]">
-              {site.proposition}
+              AI marketing software for businesses that want to grow.
             </p>
+            <CrispButton href={cta.href} className="mt-5" event="hero_cta_click" eventProps={{ location: "footer" }}>{cta.primary}</CrispButton>
             <div className="mt-4 flex flex-wrap gap-x-5">
               {footerLinks.map((item) => (
                 <a

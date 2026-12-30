@@ -14,13 +14,13 @@ export function OfferLine({ className }: { className?: string }) {
   const { state, launch, standard, short } = offerWords();
   return (
     <p className={`${styles.line} ${className ?? ""}`}>
-      {state === "available" ? <><strong>{launch} a month</strong> <span>for the first {launchOffer.firstPayingCustomers} paying customers. Standard price {standard}.</span></> : <strong>{short}</strong>}{" "}
+      {state === "available" ? <><strong>{launch}/month</strong> <span>for our first {launchOffer.firstPayingCustomers} paying customers. Standard price {standard}/month.</span></> : <strong>{short}</strong>}{" "}
       <Link href="/pricing">See pricing</Link>
     </p>
   );
 }
 
-/** How the launch places are shared out. Drawn only from approved counts that add up. */
+/** How the founding places are shared out. Drawn only from approved counts that add up. */
 function Capacity({ offer }: { offer: Offer }) {
   const view = capacityView(offer);
   if (!view) return null;
@@ -28,11 +28,11 @@ function Capacity({ offer }: { offer: Offer }) {
   return (
     <div className={styles.capacity}>
       <p><strong>{left} of {places(total)} open</strong></p>
-      <div className={styles.bar} role="img" aria-label={`${places(total)} in the launch offer. ${reserved} reserved for prospective launch customers, ${allocated} confirmed for new customers and ${left} open.`}>
+      <div className={styles.bar} role="img" aria-label={`${places(total)} in the founding offer. ${reserved} reserved for prospective customers, ${allocated} confirmed for new customers and ${left} open.`}>
         <i data-reserved="" style={{ width: `${reservedPart}%` }} /><i data-allocated="" style={{ width: `${allocatedPart}%` }} />
       </div>
       <ul>
-        <li data-reserved="">{reserved} reserved for prospective launch customers. They haven’t necessarily bought.</li>
+        <li data-reserved="">{reserved} reserved for prospective customers. They haven’t necessarily bought.</li>
         <li data-allocated="">{allocated} confirmed for new customers</li>
       </ul>
       <p className={styles.counted}>Counted on {day(countedOn)}.</p>
@@ -43,17 +43,17 @@ function Capacity({ offer }: { offer: Offer }) {
 /** The offer itself: what it costs, what the condition is and what to do next. */
 export function LaunchOffer({ offer = launchOffer, location, children }: { offer?: Offer; location: string; /** What’s included. */ children: React.ReactNode }) {
   if (selling && offer === launchOffer) return null;
-  const { state, launch, standard, saving, percent, price, sentence, limit, requests } = offerWords(offer);
+  const { state, standard, saving, price, sentence, limit, keep, requests } = offerWords(offer);
   const window = state === "available" ? offer.window : null;
   return (
     <div className={styles.offer} data-crisp-theme="mineral" data-offer={offer.version} data-offer-state={state}>
       <div className={styles.price}>
-        <h3>{offer.product}{state === "available" && <span>Launch offer</span>}</h3>
+        <h3>{offer.product}{state === "available" && <span>Founding offer</span>}</h3>
         {price ? <p className={styles.amount}><strong>{price}</strong> a month</p> : <p className={styles.sentence}>{sentence}</p>}
         {state === "available" && (
           <>
-            <p className={styles.standard}>The standard price will be <strong>{standard} a month</strong> once the offer closes. At launch you pay <strong>{saving} less</strong>, about {percent}%.</p>
-            <p className={styles.limit}>{limit}{window && ` Open until ${day(window.endsAt)}.`}</p>
+            <p className={styles.standard}>{limit} {keep}</p>
+            <p className={styles.limit}>Standard price {standard}/month, so you pay {saving} less each month.{window && ` Open until ${day(window.endsAt)}.`}</p>
             <Capacity offer={offer} />
           </>
         )}
@@ -61,7 +61,7 @@ export function LaunchOffer({ offer = launchOffer, location, children }: { offer
         <div className={styles.actions}>
           <CrispButton href={talkHref} size="lg" event="hero_cta_click" eventProps={{ location }}>{cta.primary}</CrispButton>
         </div>
-        <p className={styles.small}>{requests} We confirm the price, usage, any tax and terms in writing before you choose. Online checkout isn’t open yet.</p>
+        <p className={styles.small}>{requests} We confirm the price, usage, any tax and terms in writing before you choose. Online checkout isn’t open yet, so nothing is charged on this site.</p>
       </div>
       <div className={styles.included}>{children}</div>
     </div>

@@ -15,7 +15,7 @@ export const metadata = createMetadata({
 });
 
 const holds = [
-  ["What you sell, and what you don’t", "“Kitchen renovation” is a service. “Lofts” is a distraction.", "“We do all kinds of home improvement”"],
+  ["What you sell, and what you don’t", "“Kitchen renovation” is a service. “Room additions” is a distraction.", "“We do all kinds of home improvement”"],
   ["Who it’s for", "“Homeowners planning their first big project, worried about cost”", "“Homeowners aged 30 to 65”"],
   ["What you’re trying to achieve", "“More enquiries from people who are ready to plan”", "“Raise awareness”"],
   ["How you sound", "“Calm and practical. We explain the order things happen in”", "“Professional yet friendly”"],
@@ -23,7 +23,7 @@ const holds = [
 ] as const;
 
 const uses = [
-  ["Choosing", "The Idea Engine uses your services and goal to judge whether an idea is worth pursuing."],
+  ["Choosing", "CRISP uses your services and goal to judge whether an idea is worth pursuing."],
   ["Preparing", "Research and drafting use your customers, your voice and the facts you’ve confirmed."],
   ["Checking", "Editorial review compares a draft with your rules, so the reviewer starts with the likely problems already marked."],
 ] as const;
@@ -40,7 +40,7 @@ export default function BrandProfilePage() {
     <>
       <PageHero
         status="Available"
-        aside={<ProductShot id="brand" eager />}
+        aside={<ProductShot id="rules" detail eager />}
         heading="Teach CRISP your business once."
         body="Brand Brain is the business knowledge and preferences CRISP remembers: what you sell, who buys it, how you sound and what you’d never say. Every recommendation and draft starts from it."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product", href: "/product" }, { label: "Brand Brain" }]}
@@ -64,7 +64,7 @@ export default function BrandProfilePage() {
       </Section>
       <Section tone="alpine">
         <div className="grid gap-8 md:grid-cols-[.7fr_1.3fr] md:gap-16"><h2 className="crisp-h2">Setting it up.</h2><FaqAccordion items={faq} /></div>
-        <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-x-10"><Link href="/product#idea-engine" className="crisp-arrow-link">Next: the Idea Engine</Link><Link href="/features/content-queue" className="crisp-arrow-link">Editorial review</Link></nav>
+        <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-x-10"><Link href="/product#idea-engine" className="crisp-arrow-link">Next: opportunity discovery</Link><Link href="/features/content-queue" className="crisp-arrow-link">Editorial review</Link></nav>
       </Section>
       <FinalCtaBand heading="What should CRISP know about you?" body="Tell us what you sell and one thing you’d never say about it. That’s a good beginning." />
     </>

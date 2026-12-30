@@ -27,6 +27,8 @@ type ConsentContextValue = {
   acceptAll: () => void;
   rejectNonEssential: () => void;
   openPreferences: () => void;
+  /** False until the stored choice has been read. */
+  ready: boolean;
 };
 
 const ConsentContext = createContext<ConsentContextValue>({
@@ -34,6 +36,7 @@ const ConsentContext = createContext<ConsentContextValue>({
   acceptAll: () => {},
   rejectNonEssential: () => {},
   openPreferences: () => {},
+  ready: false,
 });
 
 export function useConsent() {
@@ -128,7 +131,8 @@ export function ConsentProvider({
     setDrawerOpen(true);
   }, []);
 
-  const showBanner = mounted && (consent === "unset" || drawerOpen);
+  // The first question sits in the page (ConsentNotice). Only a visitor who opens their preferences sees this panel.
+  const showBanner = mounted && drawerOpen;
 
   // The page reads the notice’s height, so nothing it needs sits underneath: the Ascent’s step links move up by this much.
   useEffect(() => {
@@ -143,7 +147,7 @@ export function ConsentProvider({
 
   return (
     <ConsentContext.Provider
-      value={{ consent, acceptAll, rejectNonEssential, openPreferences }}
+      value={{ consent, acceptAll, rejectNonEssential, openPreferences, ready: mounted }}
     >
       {children}
 
@@ -168,10 +172,7 @@ export function ConsentProvider({
             className="crisp-notice fixed inset-x-0 bottom-0 z-50 border-t border-[#35483F] bg-[#172522] text-[#F5F4ED]"
           >
             <div className="crisp-container flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <p className="text-sm leading-5 text-[#A8B9C4]">
-                <strong className="text-[#F5F4ED]">{selling ? "Optional analytics and campaign measurement?" : "Allow optional analytics?"}</strong> <span className="max-sm:sr-only">{selling ? "They show us how the site is used and what brought you here." : "They show us how the site is used."}</span>{" "}
-                <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies<span className="max-sm:sr-only"> Policy</span></Link>
-              </p>
+              {question()}
               <div className="flex items-center gap-2">
                 <button type="button" ref={essentialButton} onClick={rejectNonEssential} className={consentButton}>Essential only</button>
                 <button type="button" onClick={acceptAll} className={consentButton}>Accept analytics</button>
@@ -184,6 +185,33 @@ export function ConsentProvider({
         </>
       ) : null}
     </ConsentContext.Provider>
+  );
+}
+
+const question = () => (
+  <p className="text-sm leading-5 text-[#A8B9C4]">
+    <strong className="text-[#F5F4ED]">{selling ? "Optional analytics and campaign measurement?" : "Allow optional analytics?"}</strong> <span className="max-sm:sr-only">{selling ? "They show us how the site is used and what brought you here." : "They show us how the site is used."}</span>{" "}
+    <Link href="/cookies" className="text-[#D4F53C] underline underline-offset-2 hover:text-[#F5F4ED]">Cookies<span className="max-sm:sr-only"> Policy</span></Link>
+  </p>
+);
+
+/**
+ * The first question, in the flow of the page under the header. It takes its own space, so it can never cover a
+ * price or a button, and it scrolls away. Optional analytics stay off until someone accepts.
+ */
+export function ConsentNotice() {
+  const { consent, ready, acceptAll, rejectNonEssential } = useConsent();
+  if (ready && consent !== "unset") return null;
+  return (
+    <aside data-consent="" aria-label="Cookie choices" role="region" className="crisp-consent bg-[#172522] text-[#F5F4ED]">
+      <div className="crisp-container flex flex-col gap-1.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        {question()}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={rejectNonEssential} className={consentButton}>Essential only</button>
+          <button type="button" onClick={acceptAll} className={consentButton}>Accept analytics</button>
+        </div>
+      </div>
+    </aside>
   );
 }
 

@@ -28,7 +28,7 @@ const problems = [
   {
     says: "Our website describes the business we were three years ago.",
     why: "Updating it is nobody’s job, and it’s hard to see where to begin.",
-    does: "The Idea Engine looks at existing pages as well as new ideas. An improvement is a small, specific piece of work with a reason attached, such as a clearer service page or a better search title and description. It can be finished between other things.",
+    does: "CRISP looks at existing pages as well as new ideas. An improvement is a small, specific piece of work with a reason attached, such as a clearer service page or a better search title and description. It can be finished between other things.",
     first: "One service page, brought up to date with how you work now.",
     link: ["/use-cases/founders", "For founders and owners"],
   },
@@ -94,7 +94,7 @@ export default function UseCasesPage() {
           <h2 className="crisp-h2">What that looks like in your line of work.</h2>
           <p className="crisp-body text-[var(--color-muted)]">What CRISP is told, what it would suggest and a sample of what you’d get to review.</p>
         </div>
-        <div className="crisp-on-alpine"><PhoneFold label="See six kinds of business" className="mt-6"><Sectors page="/use-cases" /></PhoneFold></div>
+        <div className="crisp-on-alpine"><PhoneFold label="See the examples" className="mt-6"><Sectors page="/use-cases" /></PhoneFold></div>
       </Section>
       <Section tone="snow">
         <div className="crisp-split-head">

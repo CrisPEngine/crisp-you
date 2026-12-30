@@ -9,6 +9,7 @@ import { featureLandingPages } from "../src/content/landing-pages/features-pages
 import { useCaseLandingPages } from "../src/content/landing-pages/use-cases-pages";
 import { llmsFullText, llmsText } from "../src/content/llms";
 import { available, building, planned, statusSentence } from "../src/content/roadmap";
+import { sectors } from "../src/content/sectors";
 import { publicRoutes } from "../src/content/routes";
 import { articleSchema, postSchema, softwareApplicationSchema } from "../src/lib/schema";
 
@@ -38,6 +39,13 @@ test("no page makes a claim we can’t support", () => {
 test("CRISP is sold as a finished product, not a waiting list", () => {
   for (const phrase of [/request access/i, /waitlist|waiting list/i, /early access/i, /\bbeta\b/i, /access (&|&amp;) plans/i, /by request/i, /active development/i])
     assert.deepEqual(using(phrase), [], String(phrase));
+});
+
+test("the site speaks to customers worldwide and describes one set of capabilities", () => {
+  for (const phrase of [/\b(GCC|Gulf|Middle East)\b/, /Idea Engine/, /your stack/i, /loft conversion/i, /\b(six|seven|ten) (parts|capabilities|features)\b/i, /launch (offer|price)/i, /CrisP Digital in Dubai/])
+    assert.deepEqual(using(phrase), [], String(phrase));
+  for (const text of [llmsText(), llmsFullText()]) assert.match(text, /United States, the United Kingdom, Australia and the United Arab Emirates/);
+  assert.ok(new Set(sectors.map(({ business }) => business)).size === sectors.length && sectors.every(({ business }) => !/renovation/i.test(business)));
 });
 
 test("every article has a source that can be followed, a card and working old links", () => {

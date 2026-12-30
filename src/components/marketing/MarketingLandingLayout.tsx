@@ -13,7 +13,7 @@ const pageShots: Record<string, ShotId> = {
   "/use-cases/founders": "signals",
   "/use-cases/lean-teams": "inbox",
   "/use-cases/consultants": "review",
-  "/use-cases/agencies": "brand",
+  "/use-cases/agencies": "rules",
   "/features/linkedin-content-system": "article",
 };
 
@@ -61,7 +61,7 @@ function RenderSection({ section, index }: { section: LandingSection; index: num
           </div>
           <div className="decide"><strong>Your decision</strong><span>{section.decision}</span></div>
         </div>
-        <p className="mt-3 text-sm text-[var(--color-muted)]">Illustrative example. The business is fictional.</p>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">This is an example. The business is made up.</p>
       </Section>
     );
   }
@@ -103,7 +103,7 @@ export function MarketingLandingLayout({ page }: { page: LandingPageContent }) {
   return (
     <>
       <PageHero
-        aside={shot ? <ProductShot id={shot} eager /> : undefined}
+        aside={shot ? <ProductShot id={shot} detail eager /> : undefined}
         heading={page.headline}
         body={page.heroCopy}
         breadcrumbs={[{ label: "Home", href: "/" }, page.parent, { label: page.crumb }]}

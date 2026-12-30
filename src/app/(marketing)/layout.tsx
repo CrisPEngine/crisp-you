@@ -1,7 +1,8 @@
 import { readPublishedGlobals } from "@/cms/public-content";
 import type { Metadata } from "next";
 import { brand, site } from "@/config/site";
-import { ConsentProvider } from "@/components/crisp/ConsentProvider";
+import { ConsentNotice, ConsentProvider } from "@/components/crisp/ConsentProvider";
+import { consentScript } from "@/lib/consent-script";
 import "../globals.css";
 import { Header } from "@/components/crisp/Header";
 import { Footer } from "@/components/crisp/Footer";
@@ -19,7 +20,7 @@ const staticMetadata: Metadata = {
     template: "%s",
   },
   description:
-    "AI marketing software for growing businesses. CRISP finds worthwhile opportunities, prepares website and social content, and coordinates approval and delivery.",
+    "AI marketing software for businesses that want to grow. CRISP finds marketing opportunities, researches them and prepares website content and social posts for your approval.",
   icons: {
     icon: [
       { url: brand.favicon, sizes: "any" },
@@ -62,14 +63,16 @@ export default async function RootLayout({
   const globals = await readPublishedGlobals();
   const preview = isHostedPreview();
   return (
-    <html lang="en" className="h-full" data-scroll-behavior="smooth" data-hosted-preview={preview ? "true" : undefined}>
+    <html lang="en" suppressHydrationWarning className="h-full" data-scroll-behavior="smooth" data-hosted-preview={preview ? "true" : undefined}>
       <head>
         <link rel="preload" href="/fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/inter-regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: consentScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-[#F5F4ED] text-[#172522] antialiased">
         <ConsentProvider gaMeasurementId={gaMeasurementId} analyticsEnabled={!preview}>
           <Header editorialLinks={globals?.navigation} />
+          <ConsentNotice />
           <main tabIndex={-1} id="main-content" className="flex-1"><PageTransition>{children}</PageTransition></main>
           <Footer editorialLinks={globals?.footer} />
           <Toaster />

@@ -26,7 +26,7 @@ const week = [
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP coordinates the first, across your tools and your AI, so the people who know the business can spend their time on the second." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]} heading="CRISP prepares. You decide." body="Good marketing takes groundwork and judgement. CRISP takes on the first, so the people who know the business can spend their time on the second." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See a full example", href: "/demo" }} />
       <Section tone="snow">
         <h2 className="crisp-h2">Who does what.</h2>
         <div className="crisp-duties mt-8" role="table" aria-label="Who does what at each stage">
@@ -44,7 +44,7 @@ export default function HowItWorksPage() {
         <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 className="crisp-h2 max-w-[14ch]">Where the work stops and waits.</h2>
-            <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-glacier)]">Orchestration is as much about stopping as it is about moving. Which of these apply depends on the workflow you’ve set up. Publishing always needs its own approval and permission.</p>
+            <p className="crisp-body mt-4 max-w-[42ch] text-[var(--color-glacier)]">Some steps wait for a person. Which of these apply depends on the workflow you’ve set up. Publishing always needs its own approval and permission.</p>
           </div>
           <div>{stops.map(([title, detail]) => <Disclosure key={title} summary={title}>{detail}</Disclosure>)}</div>
         </div>

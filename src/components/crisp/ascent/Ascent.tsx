@@ -14,7 +14,7 @@ export function Ascent() {
     <section id="the-ascent" data-crisp-theme="mineral" className={styles.ascent} aria-labelledby="ascent-title">
       <header className={`crisp-container ${styles.intro}`}>
         <h2 id="ascent-title" className="crisp-h2">The Ascent</h2>
-        <p>One piece of marketing, from what a business knows to finished work. An illustrative example: Northline Interiors, a renovation firm, is fictional.</p>
+        <p>One piece of marketing, from what a business knows to finished work. These are CRISP’s own screens, shown with demo data for a made-up renovation company, Northline Interiors.</p>
         <a href="#layer" className={styles.skip}>Skip the story <span aria-hidden="true">↓</span></a>
       </header>
 

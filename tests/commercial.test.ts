@@ -6,7 +6,7 @@ import { exampleCatalogue } from "../src/content/example-catalogue";
 import { core, modules, planned, building } from "../src/content/roadmap";
 import { campaignFields, publicAddress, startAddress } from "../src/lib/attribution";
 import { isCurrent, isFresh, parseCatalogue, price } from "../src/lib/catalogue";
-import { capacityView, launchOffer, offerState, offerWords, type LaunchOffer } from "../src/config/offer";
+import { capacityView, foundingTerms, launchOffer, offerState, offerWords, type LaunchOffer } from "../src/config/offer";
 import { softwareApplicationSchema } from "../src/lib/schema";
 
 /** The example plans with real-looking fields, to test the rules for an approved catalogue. No price here is proposed. */
@@ -111,9 +111,9 @@ test("the launch offer states two public prices and the difference between them"
   assert.deepEqual([launchOffer.launchMinor, launchOffer.standardMinor, launchOffer.currency], [2900, 4900, "USD"]);
   const words = offerWords();
   assert.deepEqual([words.launch, words.standard, words.saving, words.percent], ["US$29", "US$49", "US$20", 41]);
-  assert.match(words.sentence, /standard price will be/);
+  assert.match(words.sentence, /standard price is/);
   assert.equal(launchOffer.firstPayingCustomers, 50);
-  assert.equal(words.limit, "For the first 50 paying customers.");
+  assert.equal(words.limit, "For our first 50 paying customers.");
   assert.equal(offerState(launchOffer, Date.parse("2028-01-01T00:00:00Z")), "available");
   assert.equal(capacityView(launchOffer), null);
   assert.match(words.requests, /isn’t a purchase/);
@@ -129,6 +129,16 @@ test("the capacity bar needs approved counts that add up", () => {
     assert.equal(offerState(counted(wrong)), "unavailable", JSON.stringify(wrong));
   }
   assert.equal(offerState(counted({ allocated: 5 })), "ended");
+});
+
+test("the founding terms say how the rate is kept and lost", () => {
+  const { sentence, limit, keep } = offerWords();
+  assert.equal(`${sentence} ${keep}`, "CRISP Core is US$29/month for our first 50 paying customers. The standard price is US$49/month. Keep your founding rate while your Core subscription remains active.");
+  assert.equal(limit, "For our first 50 paying customers.");
+  const text = foundingTerms.map((row) => row.join(" ")).join(" ");
+  for (const topic of [/cancel/i, /come back/i, /change plan/i, /add-ons/i, /isn’t lifetime access/, /doesn’t include unlimited AI/]) assert.match(text, topic);
+  // An amount here would be a second source for the price.
+  assert.doesNotMatch(text, /\$|\d/);
 });
 
 test("the launch price closes on its date and never stays up afterwards", () => {

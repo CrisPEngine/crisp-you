@@ -8,15 +8,15 @@
  * Only public prices belong here. A price agreed privately with a customer never goes in this repository.
  */
 export type OfferState =
-  /** New customers can ask for the launch price. */
+  /** New customers can ask for the founding price. */
   | "available"
-  /** The launch price has closed. New customers pay the standard price. */
+  /** The founding offer has closed. New customers pay the standard price. */
   | "ended"
   /** No price is shown. People talk to us. */
   | "unavailable";
 
 /**
- * Places in the launch offer. Reserved means set aside for businesses we’ve invited. Allocated means confirmed
+ * Places in the founding offer. Reserved means set aside for businesses we’ve invited. Allocated means confirmed
  * for customers who came through the public offer. Update the counts from the approved record, never by guesswork.
  */
 export type OfferCapacity = { total: number; reserved: number; allocated: number; countedOn: string; approvedBy: string };
@@ -34,7 +34,7 @@ export type LaunchOffer = {
 };
 
 export const launchOffer: LaunchOffer = {
-  version: "core-launch-2",
+  version: "core-launch-3",
   product: "CRISP Core", currency: "USD", interval: "month",
   launchMinor: 2900, standardMinor: 4900,
   state: "available",
@@ -84,13 +84,34 @@ export function offerWords(offer: LaunchOffer = launchOffer, now = Date.now()) {
   const saving = money(offer.standardMinor - offer.launchMinor);
   const percent = Math.round((1 - offer.launchMinor / offer.standardMinor) * 100);
   const requests = "Asking for access isn’t a purchase, and it doesn’t hold a place.";
-  if (state === "unavailable") return { state, launch, standard, saving, percent, price: null, short: "Ask us for the current price", sentence: "We’ll confirm the current price with you in writing before you commit.", limit: "", requests } as const;
-  if (state === "ended") return { state, launch, standard, saving, percent, price: standard, short: `${standard} a month`, sentence: `${offer.product} is ${standard} a month. The launch offer has closed.`, limit: "The launch offer has closed.", requests } as const;
+  if (state === "unavailable") return { state, launch, standard, saving, percent, price: null, short: "Ask us for the current price", sentence: "We’ll confirm the current price with you in writing before you commit.", limit: "", keep: "", requests } as const;
+  if (state === "ended") return { state, launch, standard, saving, percent, price: standard, short: `${standard}/month`, sentence: `${offer.product} is ${standard}/month. The founding offer has closed.`, limit: "The founding offer has closed.", keep: "", requests } as const;
   return {
     state, launch, standard, saving, percent, price: launch,
-    short: `${launch} a month at launch. Standard price ${standard}`,
-    sentence: `${offer.product} is ${launch} a month in our launch offer. The standard price will be ${standard} a month once the offer closes.`,
-    limit: `For the first ${offer.firstPayingCustomers} paying customers.`,
+    short: `${launch}/month for our first ${offer.firstPayingCustomers} paying customers`,
+    sentence: `${offer.product} is ${launch}/month for our first ${offer.firstPayingCustomers} paying customers. The standard price is ${standard}/month.`,
+    limit: `For our first ${offer.firstPayingCustomers} paying customers.`,
+    keep: "Keep your founding rate while your Core subscription remains active.",
     requests,
   } as const;
 }
+
+/**
+ * The founding offer’s conditions, as the founder confirmed them on 30 December 2026. They describe version
+ * core-launch-3. A customer’s written agreement always comes first, so a change here never alters one.
+ */
+export const foundingTerms = [
+  ["How long the rate lasts", "For as long as your original CRISP Core subscription stays active without a break, within the plan scope and usage limits we agree with you. It isn’t lifetime access, and it doesn’t include unlimited AI."],
+  ["If you cancel", "You keep access until the end of the period you’ve paid for. The founding rate ends when the subscription does."],
+  ["If you come back later", "You start a new subscription at the price offered then. The founding rate doesn’t carry over."],
+  ["If you change plan", "The rate belongs to your original Core subscription. A different plan has its own price, which you see before you agree."],
+  ["If you add something", "Optional add-ons are priced separately. The founding rate covers Core only."],
+] as const;
+
+/** How any monthly subscription works, whichever price applies. */
+export const subscriptionTerms = [
+  ["Renewal", "Monthly subscriptions renew until you cancel."],
+  ["Cancelling", "Cancel before the renewal date and you keep access until the end of the period you’ve paid for."],
+  ["Refunds", "Where the law requires one, or where we’ve agreed one with you separately."],
+  ["Tax and total", "Prices are in US dollars. You see any tax and the full amount before you buy."],
+] as const;

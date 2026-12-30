@@ -75,7 +75,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
       const accepted = receipt.status === 202 ? await receipt.json() : null;
       if (accepted?.ok !== true || accepted.requestId !== attempt.current.requestId) throw new Error("Delivery unconfirmed");
       trackEvent("access_request_accepted", { page: "/contact" });
-      setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave. This isn’t a purchase, and it doesn’t hold a launch place." });
+      setResult({ status: "accepted", reference: accepted.requestId, message: "The CRISP team will reply to the address you gave. This isn’t a purchase, and it doesn’t hold a founding place." });
     } catch {
       setResult({ status: "error", title: "We can’t tell whether that arrived.", message: "We couldn’t confirm your request was accepted. You can retry here without changing the details. Or email us instead." });
     } finally {
@@ -158,7 +158,7 @@ export function RequestAccessForm({ serverDelivery = false, preview = false }: {
           </form>
           <p role="status" className={feedback ? "mt-2 text-sm" : "sr-only"}>{feedback}</p>
           <p className="mt-5 text-sm text-[var(--color-muted)]">Prefer email? <a href={serverDelivery ? email : address} onClick={() => openEmail("email_address")} className="inline-block break-all py-1 text-[var(--color-mineral)] underline underline-offset-4">{site.contactEmail}</a></p>
-          <p className="mt-2 text-sm text-[var(--color-muted)]">We use these details to answer your request. <Link href="/privacy" className="inline-block py-1 underline underline-offset-4">Privacy Policy</Link></p>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">{serverDelivery ? "Sending this form sends a message to the CRISP team, and we use your details to answer it. It doesn’t create an account, start a payment or subscription, or sign you up for marketing." : "We use these details to answer your request."} <Link href="/privacy" className="inline-block py-1 underline underline-offset-4">Privacy Policy</Link></p>
         </>
       )}
     </section>

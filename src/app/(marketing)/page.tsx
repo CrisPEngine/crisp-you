@@ -17,10 +17,11 @@ import { getBlogPost } from "@/content/blog";
 import { metaAccounts, state, statusSentence } from "@/content/roadmap";
 import { sales, selling } from "@/config/commercial";
 import { site } from "@/config/site";
+import { FolianProof } from "@/components/crisp/FolianProof";
 
 export const metadata = createMetadata({
   title: "CRISP | AI Marketing Software for Growing Businesses",
-  description: "Know what marketing to do next, and get it done. CRISP finds opportunities, prepares website and social content in your voice, and coordinates approval and delivery.",
+  description: "Know what marketing to do next, and get it done. CRISP finds marketing opportunities, researches them and prepares website content and social posts for your approval.",
   path: "/",
 });
 
@@ -36,15 +37,13 @@ const receive = [
   ["A short list of what to do next", "New ideas, and improvements to pages you already have. Each one comes with its reason."],
   ["The work, prepared", "Articles, website changes and social posts, drafted from your own facts and rules."],
   ["One version to approve", "Someone on your team reads it and says yes. Nothing is published without that."],
-  ["Delivery, and a record", `Approved posts go to ${metaAccounts}. You move website work across yourself for now.`],
+  ["A way out, and a record", `Approved posts can go to ${metaAccounts}. You move website work across yourself for now. CRISP records what happened.`],
 ] as const;
 
 const problems = [
   ["We’re good at what we do, but we hardly ever publish anything.", "Marketing waits for a quiet week, and there isn’t one.", "The article, the page and the posts arrive prepared. You correct them and approve."],
   ["We get enquiries, but not the right ones.", "Subjects get chosen because they’re popular.", "Ideas are judged against what you sell. You see the reasons before you choose."],
   ["Our website is out of date, and nobody has time to improve it.", "Nobody knows where to begin, so nobody does.", "You get one specific change to one page, including the title and description people see in search."],
-  ["We know things customers would find useful. It never becomes marketing.", "The best explanations stay in meetings.", "Start from the question customers ask. CRISP researches it and drafts an answer in your voice."],
-  ["We keep explaining our business to AI, then correcting what it writes.", "Every tool starts from nothing, every time.", "You explain it once, in Brand Brain: the business knowledge and preferences CRISP remembers. Every draft starts there."],
 ] as const;
 
 const featuredInsights = ["how-to-build-a-content-system-for-your-business", "ai-content-with-brand-voice", "content-workflow-for-consultants"].flatMap((slug) => getBlogPost(slug) ?? []);
@@ -69,7 +68,7 @@ export default function HomePage() {
       <Section id="what" tone="mineral" compact>
         <div className="crisp-split-head">
           <h2 className="crisp-h2">What you’re buying.</h2>
-          <p className="crisp-body text-[var(--color-glacier)]">CRISP Core is software your team signs in to. You tell it about your business once. It works out what’s worth doing, prepares it and keeps track of it.</p>
+          <p className="crisp-body text-[var(--color-glacier)]">CRISP Core is software your team signs in to. You tell it about your business once. It works out what’s worth doing, prepares it for your approval and keeps track of it.</p>
         </div>
         <ol className="crisp-receive mt-7">{receive.map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}</ol>
       </Section>
@@ -88,17 +87,18 @@ export default function HomePage() {
       <Section id="solutions" tone="snow" className="scroll-mt-16">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">What it could prepare for a business like yours.</h2>
-          <p className="crisp-body text-[var(--color-muted)]">For businesses with more expertise than marketing time. Choose the closest one.</p>
+          <p className="crisp-body text-[var(--color-muted)]">The problem, the suggestion and a sample of the work. Choose the closest one.</p>
         </div>
         <Sectors page="/" />
         <nav aria-label="Solutions" className="crisp-inline-links mt-5"><strong>More for</strong>{audiences.map(([who, href]) => <Link key={href} href={href}>{who}</Link>)}</nav>
       </Section>
-      <Section id="control" tone="alpine" compact>
+      <FolianProof brief />
+      <Section id="control" tone="alpine" compact borderTop>
         <h2 className="crisp-h2">You stay in charge of what goes out.</h2>
         <dl className="crisp-facts crisp-facts-light mt-6">
           <div><dt>You approve the exact version</dt><dd>If someone edits it afterwards in CRISP, it needs approving again. <Link href="/trust">How control works</Link></dd></div>
           <div><dt>It connects to what you choose</dt><dd>Facebook, Instagram and AI assistants today. LinkedIn publishing is {state("linkedin")}. <Link href="/integrations">What connects today</Link></dd></div>
-          <div><dt>You’ll know who’s behind it</dt><dd>CRISP is made by {site.creator} in Dubai, founded by {site.founder}. <Link href="/about">About us</Link></dd></div>
+          <div><dt>You’ll know who’s behind it</dt><dd>CRISP is a global software business, founded in Dubai by {site.founder}. <Link href="/about">About us</Link></dd></div>
         </dl>
       </Section>
       <Section id="featured-insights" tone="alpine" compact borderTop>

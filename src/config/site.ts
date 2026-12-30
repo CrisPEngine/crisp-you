@@ -9,7 +9,6 @@ export const site = {
   name: "CRISP",
   legacyName: "CRISP Content Engine",
   tagline: "Intelligence. Orchestrated.",
-  proposition: "Your technology. Your AI. One intelligence layer.",
   legalName: "ABL International FZE",
   creator: "CrisP Digital",
   // Published on crispdigital.io/about.
