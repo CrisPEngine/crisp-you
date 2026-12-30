@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { core, modules } from "@/content/roadmap";
+import { PhoneFold } from "./PhoneFold";
 import { StatusTag } from "./StatusTag";
 
 /** What a customer buys today, and the optional modules that would build on it. */
@@ -8,7 +9,7 @@ export function CorePlatform({ detail = true }: { detail?: boolean }) {
     <div className="crisp-core mt-8">
       <div className="crisp-core-main" data-crisp-theme="mineral">
         <h3>CRISP Core <StatusTag status="Available" surface="dark" /></h3>
-        <p>A complete platform for deciding, preparing, approving and tracking marketing.</p>
+        <p>For deciding what to do, preparing it, approving it and keeping track.</p>
         <ul>{core.map(({ id, name, outcome }) => <li key={id}><strong>{name}</strong>{detail && <span>{outcome}</span>}</li>)}</ul>
       </div>
       {modules.map(({ id, name, outcome, does, status }) => (
@@ -16,7 +17,7 @@ export function CorePlatform({ detail = true }: { detail?: boolean }) {
           <h3>{name}</h3>
           <StatusTag status={status} label={`${status} optional module`} />
           <p>{outcome}</p>
-          {detail && <ul>{does.map((item) => <li key={item}>{item}</li>)}</ul>}
+          {detail && <PhoneFold label="What’s planned"><ul>{does.map((item) => <li key={item}>{item}</li>)}</ul></PhoneFold>}
           <Link href={`/roadmap#${id}`} className="crisp-arrow-link">Where {name} stands</Link>
         </div>
       ))}

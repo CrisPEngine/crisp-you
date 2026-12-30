@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { salesCopyFor, talkHref, talkLabel, actionLabel, plansHref } from "@/config/commercial";
 import { site } from "@/config/site";
+import { launchOffer, offerWords, type LaunchOffer as Offer } from "@/config/offer";
 import { building, planned, stage, statusSentence } from "@/content/roadmap";
 import type { Reading } from "@/lib/catalogue";
 import { faqPageSchema } from "@/lib/schema";
 import { StructuredData } from "@/components/marketing/StructuredData";
+import { CoreIncluded } from "../CoreIncluded";
 import { CorePlatform } from "../CorePlatform";
 import { FaqAccordion, type FaqItem } from "../FaqAccordion";
+import { LaunchOffer } from "../LaunchOffer";
+import { PhoneFold } from "../PhoneFold";
 import { OlderAnchors } from "../OlderAnchors";
 import { PageHero } from "../PageHero";
 import { Section } from "../Section";
@@ -43,9 +47,9 @@ const covers = [
 
 const steps = {
   enquiry: [
-    ["Talk to us", "Leave an email address and a line about what you want more of."],
-    ["See if it fits", "We reply by email about fit, timing and the tools you use. If CRISP isn’t right for you, we’ll say so."],
-    ["Agree what’s included", "You see the scope, the cost and the terms in writing before you commit."],
+    ["Ask for access", "Leave an email address and a line about what you want more of."],
+    ["We confirm the details", "We reply by email about fit, the price, how much use is included and the terms. If CRISP isn’t right for you, we’ll say so."],
+    ["You choose", "Nothing starts and nothing is charged until you’ve agreed in writing."],
     ["Start with one goal", "Set up Brand Brain and your connections, then take the first opportunity through."],
   ],
   selling: [
@@ -65,8 +69,14 @@ const funding = [
 const faqs = (state: "enquiry" | "selling"): readonly FaqItem[] => [
   state === "selling"
     ? { question: "What does it cost?", answer: "The current prices are at the top of this page. You see the full amount, including any tax, before you pay." }
-    : { question: "What does it cost?", answer: "We agree the cost with you in writing before you commit to anything. We’ll publish plans and prices here once they’re approved." },
-  { question: "Are Reviews and Growth included?", answer: `No. They’re optional modules, and CRISP Core is complete without them. ${statusSentence("reviews", "growth")} Nothing is added to your plan unless you choose it.` },
+    : { question: "What does it cost?", answer: `${offerWords().sentence} ${offerWords().limit} We confirm any tax and how much use is included in writing before you agree.` },
+  ...(state === "enquiry" ? [
+    { question: "Does asking for access hold my place?", answer: "No. A request isn’t a purchase or a reservation. We confirm by email whether a place is open, and you decide after you’ve seen the terms." },
+    { question: "Can I pay online now?", answer: "Not yet. We’re finishing the checkout. Until it opens, we confirm the price and terms with you by email." },
+    { question: "What happens to the launch price later?", answer: "We put the renewal price and the cancellation terms in writing before you agree, so you know both from the start." },
+    { question: "Can we use it without paying?", answer: "No. CRISP is a paid product. The demo on this site is open to everyone, with no form to fill in." },
+  ] : []),
+  { question: "Are Reviews and Growth included?", answer: `No. They’re optional modules, and CRISP Core doesn’t depend on them. ${statusSentence("reviews", "growth")} Nothing is added to your plan unless you choose it.` },
   { question: "Do we need our own AI subscription?", answer: `Only if you want to use your own assistant with CRISP. That conversation runs on your plan with the assistant’s provider. The work CRISP runs inside your workspace is separate. ${salesCopyFor(state).managedAi}` },
   ...(state === "selling" ? [
     { question: "What happens when we reach a limit?", answer: "Your plan says whether that kind of work stops or asks you first. We don’t charge you for extra work without your agreement." },
@@ -79,7 +89,7 @@ const faqs = (state: "enquiry" | "selling"): readonly FaqItem[] => [
 ];
 
 /** /pricing in either state. The launch preview passes example plans, so both states can be reviewed early. */
-export function PricingView({ reading, unavailable = false }: { reading?: Reading; unavailable?: boolean }) {
+export function PricingView({ reading, unavailable = false, offer = launchOffer }: { reading?: Reading; unavailable?: boolean; offer?: Offer }) {
   const catalogue = reading?.catalogue;
   const state = catalogue || unavailable ? "selling" : "enquiry";
   const copy = salesCopyFor(state);
@@ -122,7 +132,13 @@ export function PricingView({ reading, unavailable = false }: { reading?: Readin
       ) : catalogue ? (
         <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="Choose your plan." body="Every plan includes CRISP Core: business knowledge, opportunities, research, content, approvals and the record of what happened. Plans differ in how much they cover." primaryCta={{ label: "Choose your plan", href: plansHref, event: "pricing_intent" }} secondaryCta={{ label: talkLabel, href: talkHref }} />
       ) : (
-        <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="Start with one marketing goal." body="CRISP Core is a complete platform. Tell us what you want more of, and we’ll agree what’s included, the cost and the terms before you commit. Prices will be published here when you can buy online." primaryCta={{ label: copy.primary, href: copy.primaryHref, event: "pricing_intent" }} secondaryCta={{ label: actionLabel, href: "/demo" }} />
+        <>
+          <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: copy.pricingLabel }]} heading="One product. One price." body={offerWords(offer).state === "available" ? "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it. Early customers pay less while the launch offer is open." : "CRISP Core helps you decide what marketing to do next, prepares it and keeps track of it."} />
+          <Section tone="snow" id="offer" compact className="scroll-mt-16">
+            <h2 className="sr-only">Price</h2>
+            <LaunchOffer offer={offer} location="pricing_offer"><CoreIncluded full="#included" /></LaunchOffer>
+          </Section>
+        </>
       )}
       {catalogue && (
         <Section tone="snow" id="plans" className="scroll-mt-16">
@@ -137,8 +153,8 @@ export function PricingView({ reading, unavailable = false }: { reading?: Readin
       </Section>
       <Section tone="alpine" id="included">
         <div className="crisp-split-head">
-          <h2 className="crisp-h2">What you’re buying.</h2>
-          <p className="crisp-body text-[var(--color-muted)]">CRISP Core works by itself, and we keep improving it. Optional modules will add to it later.</p>
+          <h2 className="crisp-h2">Everything in CRISP Core.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">Available now, with new capabilities released regularly. Optional modules will add to it later, and none is included in the price above.</p>
         </div>
         <CorePlatform />
         <p className="mt-6 max-w-[80ch] text-[var(--color-muted)]"><strong className="text-[var(--color-mineral)]">Not in CRISP Core today:</strong> {later.map(({ name, status }) => `${name} (${status.toLowerCase()})`).join(", ")}. <Link href="/roadmap" className="underline underline-offset-4">See the roadmap</Link></p>
@@ -148,9 +164,9 @@ export function PricingView({ reading, unavailable = false }: { reading?: Readin
           <OlderAnchors ids={["compare-plans"]} />
           <div className="crisp-split-head">
             <h2 className="crisp-h2">What we put in writing.</h2>
-            <p className="crisp-body text-[var(--color-muted)]">You’ll have these answers before you commit.{!unavailable && " When you can buy online, each plan will show them beside its price."}</p>
+            <p className="crisp-body text-[var(--color-muted)]">You’ll have these answers before you commit.</p>
           </div>
-          <dl className="crisp-facts crisp-facts-light mt-8">{covers.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+          <PhoneFold label="See all six" className="mt-6"><dl className="crisp-facts crisp-facts-light mt-8">{covers.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></PhoneFold>
         </Section>
       )}
       <Section tone={catalogue ? "snow" : "alpine"} id="ai-costs">

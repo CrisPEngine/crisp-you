@@ -44,7 +44,7 @@ More: [release steps](LAUNCH_CHECKLIST.md), [commercial launch](docs/COMMERCIAL-
 
 ## Website enquiries: launch and recovery
 
-The public website has one form: **Talk to us** at `/contact#request-access`. Until the site is selling, the main button on every page leads there. Afterwards it stays as the way to contact us. It collects a reply address and, optionally, one business goal (up to 1,200 characters). It does not create a product account, customer subscription, mailing-list contact or CMS lead. Privacy/legal email links open the visitor's email client. Optional analytics record interaction events after consent, never the reply address, note or enquiry reference. Declining analytics does not prevent a request.
+The public website has one form, for launch access and general questions, at `/contact#request-access`. Until the site is selling, the main button on every page leads there. Afterwards it stays as the way to contact us. It collects a reply address and, optionally, one business goal (up to 1,200 characters). It does not create a product account, customer subscription, mailing-list contact or CMS lead. Privacy/legal email links open the visitor's email client. Optional analytics record interaction events after consent, never the reply address, note or enquiry reference. Declining analytics does not prevent a request.
 
 **Delivery.** Keep the existing Resend account and its verified sending domain; make a separate domain-restricted sending-only credential for this website if one doesn't already exist. Do not share a broad application key or reconfigure the application's sending. In the website's Vercel project, set these server-side values:
 

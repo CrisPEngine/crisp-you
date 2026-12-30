@@ -6,6 +6,7 @@ import { exampleCatalogue } from "../src/content/example-catalogue";
 import { core, modules, planned, building } from "../src/content/roadmap";
 import { campaignFields, publicAddress, startAddress } from "../src/lib/attribution";
 import { isCurrent, isFresh, parseCatalogue, price } from "../src/lib/catalogue";
+import { capacityView, launchOffer, offerState, offerWords, type LaunchOffer } from "../src/config/offer";
 import { softwareApplicationSchema } from "../src/lib/schema";
 
 /** The example plans with real-looking fields, to test the rules for an approved catalogue. No price here is proposed. */
@@ -24,7 +25,7 @@ test("the site sells only when the switch is exactly true", () => {
   assert.equal(resolveSalesState("true"), "selling");
   assert.equal(cta.primary, sales.primary);
   assert.equal(cta.href, salesState === "selling" ? "/pricing#plans" : "/contact#request-access");
-  assert.equal(salesCopyFor("enquiry").primary, "Talk to us");
+  assert.equal(salesCopyFor("enquiry").primary, "Get launch access");
   assert.deepEqual([salesCopyFor("selling").primary, salesCopyFor("selling").pricingLink], ["Get started", "Choose your plan"]);
 });
 
@@ -85,7 +86,8 @@ test("an old price or an ended offer can’t be chosen", () => {
 
 test("prices reach search engines only from an approved catalogue that’s open", () => {
   const schema = (value?: Parameters<typeof softwareApplicationSchema>[0]) => JSON.stringify(softwareApplicationSchema(value));
-  assert.doesNotMatch(schema(), /offers/);
+  if (salesState === "selling") assert.doesNotMatch(schema(), /offers/);
+  else assert.match(schema(), /"price":"29.00","priceCurrency":"USD","availability":"https:\/\/schema.org\/LimitedAvailability"/);
   assert.doesNotMatch(schema(parseCatalogue(exampleCatalogue, undefined, true)), /offers/);
   assert.doesNotMatch(schema(parseCatalogue(approved((d) => { d.checkout = "closed"; }))), /offers/);
   assert.match(schema(parseCatalogue(approved())), /"price":"111.00","priceCurrency":"EUR"/);
@@ -103,4 +105,34 @@ test("the application receives an offer name, never a price or a return address"
   const url = new URL(startAddress("core-monthly-v1", "2027-01", { id, at: 0, utm_source: "news", utm_campaign: "someone@example.com" }));
   assert.equal(url.origin + url.pathname, "https://app.crispdigital.io/start");
   assert.deepEqual(Object.fromEntries(url.searchParams), { offer: "core-monthly-v1", catalogue: "2027-01", utm_source: "news", visit: id });
+});
+
+test("the launch offer states two public prices and the difference between them", () => {
+  assert.deepEqual([launchOffer.launchMinor, launchOffer.standardMinor, launchOffer.currency], [2900, 4900, "USD"]);
+  const words = offerWords();
+  assert.deepEqual([words.launch, words.standard, words.saving, words.percent], ["US$29", "US$49", "US$20", 41]);
+  assert.match(words.sentence, /standard price will be/);
+  assert.match(words.requests, /isn’t a purchase/);
+});
+
+test("the capacity bar needs approved counts that add up", () => {
+  assert.equal(launchOffer.capacity, null);
+  assert.equal(launchOffer.window, null);
+  const counted = (capacity: Partial<NonNullable<LaunchOffer["capacity"]>>): LaunchOffer => ({ ...launchOffer, capacity: { total: 10, reserved: 5, allocated: 1, countedOn: "2027-01-05", approvedBy: "Example", ...capacity } });
+  assert.deepEqual([capacityView(counted({}))?.left, capacityView(counted({}))?.reservedPart], [4, 50]);
+  for (const wrong of [{ reserved: 10, allocated: 1 }, { allocated: -1 }, { total: 0, reserved: 0, allocated: 0 }, { allocated: 1.5 }, { approvedBy: "" }, { countedOn: "soon" }]) {
+    assert.equal(capacityView(counted(wrong)), null, JSON.stringify(wrong));
+    assert.equal(offerState(counted(wrong)), "unavailable", JSON.stringify(wrong));
+  }
+  assert.equal(offerState(counted({ allocated: 5 })), "ended");
+});
+
+test("the launch price closes on its date and never stays up afterwards", () => {
+  const dated: LaunchOffer = { ...launchOffer, window: { startsAt: "2027-01-01T00:00:00Z", endsAt: "2027-02-01T00:00:00Z", approvedBy: "Example" } };
+  const at = (iso: string) => offerState(dated, Date.parse(iso));
+  assert.deepEqual([at("2026-12-31T00:00:00Z"), at("2027-01-15T00:00:00Z"), at("2027-02-01T00:00:00Z")], ["unavailable", "available", "ended"]);
+  const ended = offerWords(dated, Date.parse("2027-02-01T00:00:00Z"));
+  assert.equal(ended.price, "US$49");
+  assert.doesNotMatch(ended.sentence + ended.short, /29/);
+  assert.equal(offerWords({ ...launchOffer, state: "unavailable" }).price, null);
 });

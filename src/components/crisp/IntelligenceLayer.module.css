@@ -47,3 +47,20 @@
 /* Without scripting nothing can be chosen, so every route is listed and no part is singled out. */
 @media (scripting: none) { .diagram li::before { display: none; } .diagram li { padding-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .diagram li::before { transition: none; } }
+
+/* Phones: the two sides become short lists beside each other, so the diagram fits about one screen. */
+@media (max-width: 899px) {
+  .side { padding: var(--space-4); }
+  .side ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
+  .side ul li:only-child { grid-column: 1 / -1; }
+  .side ul + h3 { margin-top: var(--space-3); }
+  .diagram li { padding-block: .5rem; }
+  .diagram li::before { top: .85rem; }
+  .side li strong { font-size: 1.02rem; }
+  .side ul:not(:last-child) li span, .side:nth-child(3) li span { display: none; }
+  .core { padding: var(--space-5) var(--space-4); }
+  .core ul { gap: 0; margin-top: var(--space-2); }
+  .core li strong { font-size: 1.45rem; }
+  .core li::before { top: .95rem; }
+  .gate { padding: var(--space-4); }
+}

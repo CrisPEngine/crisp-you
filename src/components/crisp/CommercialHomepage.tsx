@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { cta, site } from "@/config/site";
 import { ProductShot } from "./product/ProductShot";
 import { CrispButton } from "./Button";
+import { OfferLine } from "./LaunchOffer";
 import { HeroDepth } from "./HeroDepth";
 import styles from "./CommercialHomepage.module.css";
 
@@ -10,14 +10,15 @@ export function CommercialHero() {
     <section className={styles.hero} aria-labelledby="home-title">
       <div className={`crisp-container ${styles.layout}`}>
         <div className={styles.copy}>
-          <p className={styles.signature}>{site.tagline}</p>
-          <h1 id="home-title"><span>Your technology.</span> <span>Your AI.</span> <span>One intelligence layer.</span></h1>
-          <p className={styles.lead}>CRISP connects the tools and AI assistants you already use to what your business knows. It finds the marketing worth doing, coordinates the work and checks what happened.</p>
+          <p className={styles.category}>AI marketing software for growing businesses.</p>
+          <h1 id="home-title">Know what marketing to do next. <span>Get it done.</span></h1>
+          <p className={styles.lead}>CRISP finds worthwhile marketing opportunities, prepares on-brand website and social content, and coordinates review and delivery through the tools you already use.</p>
           <div className={styles.actions}>
             <CrispButton href={cta.href} size="lg" event="hero_cta_click" eventProps={{ location: "hero_primary" }}>{cta.primary}</CrispButton>
             <CrispButton href="/demo" variant="secondary" size="lg" className={styles.second} event="demo_engagement" eventProps={{ location: "hero" }}>See CRISP in action</CrispButton>
           </div>
-          <p className={styles.availability}><strong>A complete platform,</strong> with new capabilities released regularly. <Link href="/roadmap">See the roadmap</Link></p>
+          <OfferLine className={styles.offer} />
+          <p className={styles.signature}><span>{site.proposition}</span> <strong>{site.tagline}</strong></p>
         </div>
         <HeroDepth className={styles.art}>
           <div className={styles.wedge} />

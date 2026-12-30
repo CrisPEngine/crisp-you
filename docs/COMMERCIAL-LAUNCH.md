@@ -4,19 +4,19 @@ What the website does before and after CRISP goes on sale, and what the applicat
 
 **Status:** the website side is built and tested against made-up plans. The two application addresses below are the agreed interface. The application doesn't serve them yet, and the website stays in the `enquiry` state until it does.
 
-This is the only catalogue interface. The application owns the approved, versioned plans, grandfathered offers, prices, limits, workspace entitlements, terms and AI funding rules. The website keeps no copy.
+This is the only catalogue interface. The application owns the approved, versioned plans, grandfathered offers, prices, limits, workspace entitlements, terms and AI funding rules. The website keeps no copy. Until the application serves it, the website shows one launch offer from `src/config/offer.ts` (see section 5).
 
 ## Two states, one switch
 
 | | `enquiry` (default) | `selling` |
 | --- | --- | --- |
 | Set by | `WEBSITE_COMMERCIAL_LAUNCH` absent, or anything but `true` | `WEBSITE_COMMERCIAL_LAUNCH=true`, then redeploy |
-| Main button | Talk to us, to the enquiry form | Get started, to the plans |
+| Main button | Get launch access, to the enquiry form | Get started, to the plans |
 | Second button | See CRISP in action | See CRISP in action |
-| Menu and `/pricing` | "Plans": what's in CRISP Core, what we put in writing, how it starts | "Pricing": plans from the catalogue, "Choose your plan" |
+| Menu and `/pricing` | "Pricing": the launch offer, what's in CRISP Core, how it starts | "Pricing": plans from the catalogue, "Choose your plan" |
 | Contact | Talk to us | Talk to us |
 | Sign in | Unchanged | Unchanged |
-| Prices in structured data | None | From the approved catalogue, while checkout is open |
+| Prices in structured data | The launch offer, with its conditions | From the approved catalogue, while checkout is open |
 | Campaign details | Not stored | Stored for 90 days, only after consent |
 
 The state is fixed when the site is built, so a page, its metadata and the browser code can't disagree. `/commercial-preview` shows the selling page with made-up plans on a protected preview. It returns 404 in Production.
@@ -101,6 +101,9 @@ The application should:
 | --- | --- | --- |
 | `pricing_view`, `pricing_intent` | Website, after consent | Someone looked at plans |
 | `plan_selected` | Website, after consent | Someone chose a plan and left for the application |
+| `hero_cta_click` | Website, after consent | Someone pressed the main button |
+| `demo_engagement`, `sign_in_click` | Website, after consent | Someone opened the demo, or left to sign in |
+| `access_request_submit` | Website, after consent | Someone sent the form. It may still fail |
 | `access_request_accepted` | Website, after consent | The enquiry service accepted a message |
 | Registration, confirmed email | Application server | An account exists, and its email address is real |
 | Checkout started | Application server | The payment page was created |
@@ -119,3 +122,17 @@ See [Commercial launch: start selling](../LAUNCH_CHECKLIST.md#commercial-launch-
 ```sh
 WEBSITE_COMMERCIAL_LAUNCH=true WEBSITE_PLAN_CATALOGUE_REHEARSAL=http://127.0.0.1:4000/catalogue.json npm run build
 ```
+
+## 5. The launch offer, until checkout opens
+
+`src/config/offer.ts` is the only place a price is written. Pages, FAQs, metadata, structured data and the llms files all read it, and tests check that no price is written anywhere else. In the `selling` state the site ignores this file and uses the application's catalogue.
+
+| Field | Now | To change it |
+| --- | --- | --- |
+| `state` | `available` | `ended` shows the standard price only. `unavailable` shows no price |
+| `capacity` | Empty, so no bar or count is shown | Add approved figures: `total`, `reserved` (set aside for invited businesses), `allocated` (confirmed for new customers), `countedOn` and `approvedBy` |
+| `window` | Empty, so no date is shown | Add approved start and end times in UTC, and `approvedBy` |
+
+The bar labels reserved places as reserved, never as bought. If the counts don't add up, the site shows no price until they're corrected. When the end date passes, the offer panels on the homepage and Pricing switch to the standard price within about five minutes. That’s a safeguard. Copy elsewhere is fixed when the site is built, so set `state` to `ended` and redeploy on the day.
+
+This is a public repository. Never write a price agreed privately with a customer here, in a commit message or in a pull request.

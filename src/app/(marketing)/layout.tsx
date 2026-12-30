@@ -19,7 +19,7 @@ const staticMetadata: Metadata = {
     template: "%s",
   },
   description:
-    "Your technology. Your AI. One intelligence layer. CRISP connects the tools and assistants you already use to what your business knows, then coordinates the marketing worth doing.",
+    "AI marketing software for growing businesses. CRISP finds worthwhile opportunities, prepares website and social content, and coordinates approval and delivery.",
   icons: {
     icon: [
       { url: brand.favicon, sizes: "any" },

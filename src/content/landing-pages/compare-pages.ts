@@ -1,5 +1,6 @@
+import { sales } from "../../config/commercial";
 import type { LandingPageContent } from "@/content/landing-page";
-import { statusSentence } from "@/content/roadmap";
+import { metaAccounts, statusSentence } from "@/content/roadmap";
 
 // The slugs keep an earlier product name so that existing links and rankings survive.
 const parent = { label: "Product", href: "/product" };
@@ -24,7 +25,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
             ["Choosing what to work on", "Can suggest ideas when you ask", "Recommends an opportunity with its evidence and confidence"],
             ["Your brand", "Can use instructions, files and memory that you set up", "Works from a shared brand record that your team confirms"],
             ["Review", "You decide how to handle it", "Checks, numbered revisions and approval by a person"],
-            ["Acting on the result", "You move the work yourself, or connect other tools", `Publishes approved posts to eligible Facebook and Instagram accounts. ${statusSentence("payload")}`],
+            ["Acting on the result", "You move the work yourself, or connect other tools", `Publishes approved posts to ${metaAccounts}. ${statusSentence("payload")}`],
             ["Everything else", "Coding, analysis, images and much more", "Not what it’s for"],
           ],
         },
@@ -60,7 +61,7 @@ export const compareLandingPages: readonly LandingPageContent[] = [
     ],
     faq: [
       { question: "Can I use both?", answer: "Yes, if your ChatGPT plan supports custom MCP connections. On 30 December 2026, OpenAI’s help centre listed them for Business, Enterprise and Edu workspaces, on the web, with an administrator’s involvement. You then authorise it to work with your CRISP workspace. Your ChatGPT subscription covers those conversations. It doesn’t power the work CRISP runs itself." },
-      { question: "Is CRISP more expensive than ChatGPT?", answer: "CRISP doesn’t have public pricing yet. We agree the scope, cost and terms with you before any commitment." },
+      { question: "Is CRISP more expensive than ChatGPT?", answer: `They’re priced for different jobs, so compare what each one does for you. ${sales.buying}` },
       { question: "How current is this comparison?", answer: "We last reviewed it in December 2026. ChatGPT changes often, so check OpenAI’s own documentation before you decide." },
     ],
     relatedLinks: [

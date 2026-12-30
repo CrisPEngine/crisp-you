@@ -25,3 +25,13 @@
   .words { grid-template-columns: .8fr 1.2fr; align-items: baseline; }
   .split { grid-template-columns: 1fr 1fr; }
 }
+
+.fold + .moment, .moment + .fold .moment { margin-top: var(--space-8); }
+/* Phones: the page says once that this is an illustration, and every view’s own bar repeats it. */
+@media (max-width: 767px) {
+  .view figcaption { display: none; }
+  .moment { margin-top: var(--space-6); }
+  .fold { margin-top: var(--space-6); }
+  .fold + .moment, .moment + .fold .moment { margin-top: var(--space-6); }
+  .split { margin-top: var(--space-6); }
+}

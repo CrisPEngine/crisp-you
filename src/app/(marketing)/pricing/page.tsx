@@ -18,10 +18,10 @@ export default async function PricingPage() {
   return (
     <>
       <PageViewTracker event="pricing_view" props={{ page: "/pricing" }} />
-      {reading && <StructuredData data={softwareApplicationSchema(reading.catalogue)} />}
+      {!(selling && !reading) && <StructuredData data={softwareApplicationSchema(reading?.catalogue)} />}
       <PricingView reading={reading} unavailable={selling && !reading} />
       <JourneyLinks page="/pricing" routes={["demo", "roadmap", "integrations", "trust"]} />
-      <FinalCtaBand heading="Tell us what you want more of." body="Two or three sentences about your business is plenty. We’ll reply about fit and what to do first." />
+      <FinalCtaBand heading="Tell us what you want more of." body="An email address and a line about your business is enough. We’ll confirm whether CRISP fits, the price and the terms." />
     </>
   );
 }

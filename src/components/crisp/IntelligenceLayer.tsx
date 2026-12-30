@@ -3,23 +3,24 @@
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { PhoneFold } from "./PhoneFold";
 import { SectionViewEvent } from "./SectionViewEvent";
 import { StatusTag } from "./StatusTag";
 import { Tabs } from "./Tabs";
-import { stage, statusSentence, type Stage } from "@/content/roadmap";
+import { metaAccounts, stage, statusSentence, type Stage } from "@/content/roadmap";
 import styles from "./IntelligenceLayer.module.css";
 
 type Node = readonly [id: string, name: string, detail: string];
 
 const technology: readonly Node[] = [
-  ["site", "Your website and CMS", "Stays where it is"],
+  ["site", "Your website", "Stays where it is, on the system you use now"],
   ["social", "Your social accounts", "Connected if you choose"],
 ];
 const assistants: readonly Node[] = [
-  ["ai", "Claude, ChatGPT and others", "Connected through MCP, an open standard"],
+  ["ai", "Claude, ChatGPT and others", "Optional. CRISP works without one"],
 ];
 const layer: readonly Node[] = [
-  ["brain", "Brand Brain", "What’s true about your business"],
+  ["brain", "Brand Brain", "The business knowledge and preferences CRISP remembers"],
   ["opportunity", "Opportunity intelligence", "What’s worth doing next, and why"],
   ["orchestration", "Orchestration", "Who does what, in which order, and who approves"],
 ];
@@ -33,7 +34,7 @@ const outcomes: readonly Node[] = [
 const routes: readonly { id: string; label: string; status: Stage; uses: readonly string[]; text: string }[] = [
   {
     id: "ask", label: "Ask from your AI", status: stage("mcp"), uses: ["ai", "brain", "opportunity", "results"],
-    text: "You ask your assistant what to work on next. Through a connection you authorised, it reads Brand Brain and your current opportunities, so the answer is about your business. It sees only what you’ve allowed.",
+    text: "If you use Claude or ChatGPT, you can ask it what to work on next. It connects through MCP, a standard way to link compatible AI assistants, and answers from what CRISP knows about you. It sees only what you’ve allowed.",
   },
   {
     id: "plan", label: "Act on an opportunity", status: stage("campaigns"), uses: ["site", "brain", "opportunity", "orchestration", "content"],
@@ -41,7 +42,7 @@ const routes: readonly { id: string; label: string; status: Stage; uses: readonl
   },
   {
     id: "publish", label: "Publish and check", status: stage("meta"), uses: ["social", "orchestration", "tools", "results"],
-    text: `Someone approves a numbered version. CRISP publishes it to an eligible Facebook Page or Instagram account you’ve connected, then records what happened. ${statusSentence("linkedin", "payload")}`,
+    text: `Someone approves the exact version. CRISP publishes it to ${metaAccounts} you’ve connected, then records what happened. ${statusSentence("linkedin", "payload")}`,
   },
 ];
 
@@ -57,12 +58,12 @@ export function IntelligenceLayer({ page = "/" }: { page?: string }) {
       <div className="crisp-container">
         <div className={styles.head}>
           <h2 id="layer-title" className="crisp-h2">Keep your tools. Add the layer that connects them.</h2>
-          <p className="crisp-body">Your CMS doesn’t know your goals. Your AI assistant doesn’t know what was approved. CRISP holds that knowledge in one place, works out what should happen next and coordinates it through the tools you already have.</p>
+          <p className="crisp-body">Your website doesn’t know your goals. Your AI assistant doesn’t know what was approved. CRISP keeps that knowledge in one place and works alongside what you have, so there’s nothing to replace.</p>
         </div>
         <Tabs id="route" label="Ways to use CRISP" className={styles.routes}
           onSelect={(id) => { setRoute(routes.find((item) => item.id === id) ?? routes[0]); trackEvent("capability_explored", { page, location: `layer_${id}` }); }}
           items={routes.map(({ id, label, status, text }) => ({ id, label, content: <p className={styles.route}><StatusTag status={status} /> <span>{text}</span></p> }))} />
-        <div className={styles.diagram}>
+        <PhoneFold label="See how the parts connect"><div className={styles.diagram}>
           <div className={styles.side}>
             <h3>Your technology</h3>
             {list(technology)}
@@ -78,7 +79,7 @@ export function IntelligenceLayer({ page = "/" }: { page?: string }) {
             {list(outcomes)}
           </div>
           <p className={styles.gate}><strong>People make the decisions.</strong> <span>Your team chooses what to pursue, approves what gets published and authorises every connection.</span></p>
-        </div>
+        </div></PhoneFold>
         <p className={styles.links}>
           {page !== "/integrations" && <Link href="/integrations" className="crisp-arrow-link">See what connects today</Link>}
           <Link href="/integrations#ai" className="crisp-arrow-link">How your AI fits in</Link>

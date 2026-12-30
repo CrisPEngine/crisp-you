@@ -1,5 +1,6 @@
 export type AnalyticsEvent =
   | "landing_view"
+  /** The main button anywhere on the site. While the launch offer is open it reads “Get launch access”. */
   | "hero_cta_click"
   | "demo_view"
   | "demo_engagement"
@@ -14,6 +15,7 @@ export type AnalyticsEvent =
   | "pricing_view"
   | "access_request_start"
   | "access_request_email_open"
+  | "access_request_submit"
   | "access_request_accepted"
   | "signin_click"
   /** A visitor chose a plan and left for the application. It doesn’t mean they registered or paid. */

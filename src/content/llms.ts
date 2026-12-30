@@ -10,11 +10,11 @@ import { blogRoutes, compareRoutes, coreRoutes, featureRoutes, guideRoutes, lega
  */
 const intro = `# ${site.name}
 
-> ${site.proposition} CRISP connects the technology and AI assistants a business already uses to what that business knows, finds the marketing worth doing, coordinates the work and records what happened. People make the decisions.
+> AI marketing software for growing businesses. CRISP finds worthwhile marketing opportunities, prepares on-brand website and social content, and coordinates review and delivery through the tools a business already uses. People make the decisions.
 
-CRISP doesn’t replace a CMS, marketing tools or an AI assistant, and it isn’t an article-writing tool. It’s made for established small and medium-sized businesses and lean marketing teams, then consultants and agencies. It was previously called ${site.legacyName}. CRISP is created and developed by ${site.creator}, trading as ${site.legalName}, Dubai, United Arab Emirates.
+${site.proposition} ${site.tagline} CRISP doesn’t replace a CMS, marketing tools or an AI assistant, and it isn’t an article-writing tool. It’s made for established small and medium-sized businesses and lean marketing teams, then consultants and agencies. It was previously called ${site.legacyName}. It isn’t related to Crisp, the customer messaging service. CRISP is created and developed by ${site.creator}, trading as ${site.legalName}, Dubai, United Arab Emirates.
 
-CRISP Core is a commercial product with a defined set of available capabilities, improved continuously. CRISP Reviews and CRISP Growth are optional modules that would build on it. ${statusSentence("reviews", "growth")} ${sales.buying} Existing customers can sign in.`;
+CRISP Core is a commercial product that’s available now, with new capabilities released regularly. CRISP Reviews and CRISP Growth are optional modules that would build on it. ${statusSentence("reviews", "growth")} ${sales.buying} Existing customers can sign in.`;
 
 const links = (heading: string, routes: readonly PublicRoute[]) =>
   `## ${heading}\n\n${routes.map(({ path, label, summary }) => `- [${label}](${site.url}${path || "/"}): ${summary}`).join("\n")}`;

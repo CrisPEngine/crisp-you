@@ -2,6 +2,8 @@ import { brand, parentProfiles, site } from "@/config/site";
 import { minorToDecimal, type Catalogue } from "@/lib/catalogue";
 import { articleCard, type BlogPost } from "@/content/blog";
 import { core } from "@/content/roadmap";
+import { selling } from "@/config/commercial";
+import { launchOffer, offerWords } from "@/config/offer";
 
 const id = (name: string) => `${site.url}/#${name}`;
 const ref = (name: string) => ({ "@id": id(name) });
@@ -26,6 +28,8 @@ const organization = {
   logo: { "@type": "ImageObject", url: `${site.url}${brand.icon512}`, width: 512, height: 512 },
   email: site.contactEmail,
   slogan: site.tagline,
+  description: "Marketing intelligence and orchestration software for growing businesses, made by CrisP Digital in Dubai. Not related to the Crisp customer messaging service.",
+  disambiguatingDescription: "AI marketing software at crisp.you",
   parentOrganization: company,
 };
 
@@ -38,11 +42,27 @@ export const websiteSchema = () => ({
   name: site.name,
   url: site.url,
   inLanguage: "en-GB",
-  description: "CRISP connects the tools and AI assistants a business already uses to what the business knows, then coordinates the marketing worth doing.",
+  description: "CRISP finds worthwhile marketing opportunities, prepares on-brand website and social content, and coordinates review and delivery through the tools a business already uses.",
   publisher: ref("organization"),
 });
 
-/** No rating or review: none exists to publish. Prices appear only when an approved catalogue is passed in. */
+/** The public launch offer, with its conditions in words. Nothing is published once the application’s catalogue takes over. */
+function launchOfferSchema() {
+  const { state, sentence, limit } = offerWords();
+  if (selling || state === "unavailable") return {};
+  const price = minorToDecimal(state === "ended" ? launchOffer.standardMinor : launchOffer.launchMinor, launchOffer.currency);
+  return {
+    offers: {
+      "@type": "Offer", name: `${launchOffer.product}, monthly`, url: `${site.url}/pricing`, price, priceCurrency: launchOffer.currency,
+      availability: `https://schema.org/${state === "ended" ? "InStock" : "LimitedAvailability"}`,
+      description: `${sentence} ${state === "ended" ? "" : `${limit} `}New customers ask for access. Online checkout isn’t open yet.`,
+      ...(launchOffer.window && state === "available" ? { priceValidUntil: launchOffer.window.endsAt.slice(0, 10) } : {}),
+      priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: launchOffer.currency, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } },
+    },
+  };
+}
+
+/** No rating or review: none exists to publish. Prices come from the launch offer, or from an approved catalogue when one is passed in. */
 export const softwareApplicationSchema = (catalogue?: Catalogue) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -51,7 +71,7 @@ export const softwareApplicationSchema = (catalogue?: Catalogue) => ({
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: `${site.url}/product`,
-  description: "One intelligence layer between a business’s technology, its AI assistants and its marketing.",
+  description: "AI marketing software for growing businesses. CRISP recommends what marketing to do next, prepares website and social content, and coordinates approval and delivery.",
   featureList: core.map(({ name }) => name),
   provider: ref("organization"),
   ...(catalogue?.status === "approved" && catalogue.checkout === "open" ? {
@@ -63,7 +83,7 @@ export const softwareApplicationSchema = (catalogue?: Catalogue) => ({
         referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: interval === "month" ? "MON" : "ANN" },
       },
     }))),
-  } : {}),
+  } : catalogue ? {} : launchOfferSchema()),
 });
 
 export function faqPageSchema(items: readonly { question: string; answer: string }[]) {

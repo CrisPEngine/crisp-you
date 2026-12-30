@@ -5,6 +5,7 @@ import { ManagedPage, managedMetadata } from "@/cms/ManagedPage";
 import { createMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/crisp/PageHero";
 import { CorePlatform } from "@/components/crisp/CorePlatform";
+import { PhoneFold } from "@/components/crisp/PhoneFold";
 import { Section } from "@/components/crisp/Section";
 import { FinalCtaBand } from "@/components/crisp/FinalCtaBand";
 import { StatusTag } from "@/components/crisp/StatusTag";
@@ -13,10 +14,10 @@ import { Disclosure } from "@/components/crisp/Disclosure";
 import { Rail } from "@/components/crisp/Rail";
 import { ProductShot } from "@/components/crisp/product/ProductShot";
 import type { ShotId } from "@/content/northline";
-import { planned, statusSentence } from "@/content/roadmap";
+import { metaAccounts, planned, statusSentence } from "@/content/roadmap";
 import { cta } from "@/config/site";
 
-const staticMetadata = createMetadata({ title: "Product: Brand Brain to Verified Delivery | CRISP", description: "See each part of CRISP with a worked example: Brand Brain, opportunities for new and existing pages, campaign planning, editorial review, the Inbox and connections.", path: "/product" });
+const staticMetadata = createMetadata({ title: "Product: What CRISP Core Does | CRISP", description: "See each part of CRISP with a worked example: Brand Brain, opportunities for new and existing pages, campaign planning, editorial review, the Inbox and connections.", path: "/product" });
 
 type Chapter = {
   id: string; name: string; from: string; gives: string;
@@ -79,10 +80,10 @@ const chapters: readonly Chapter[] = [
     id: "connections", name: "Connections", shot: "delivery",
     from: "Your tools, your AI assistant and the permissions you grant", gives: "Work where it belongs, and a record of its arrival",
     problem: "Your tools and your AI each know a little. None of them knows what the others are doing.",
-    answer: "Connect a supported assistant, such as Claude or ChatGPT, and it can work with Brand Brain and your opportunities within the permissions you grant. Connect an eligible Facebook Page or Instagram account, and approved posts can be published there. CRISP records what each system confirms.",
+    answer: `Connect a compatible AI assistant, such as Claude or ChatGPT, and it can work with Brand Brain and your opportunities within the permissions you grant. Approved posts can be published to ${metaAccounts} you’ve connected. CRISP records what each system confirms.`,
     decisions: ["Which accounts and destinations CRISP may use", "What a connected assistant is allowed to see and do", "When website work goes live"],
     example: "Northline’s owner asks their AI assistant what needs deciding this week. It reads the answer from CRISP: the budget guide is ready for approval, and the post that supports it is ready to follow.",
-    limits: `${statusSentence("linkedin", "payload", "cms-publish", "wordpress")} A delivery record says where work arrived. It doesn’t measure what the work achieved.`,
+    limits: `Threads depends on the permissions Meta allows, so we confirm it with you first. ${statusSentence("linkedin", "payload", "cms-publish", "wordpress")} A delivery record says where work arrived. It doesn’t measure what the work achieved.`,
     link: ["See what connects today", "/integrations"],
   },
 ];
@@ -99,18 +100,18 @@ export default async function ProductPage() {
   if (document) return <ManagedPage document={document} label="Product" />;
   return (
     <>
-      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="One intelligence layer for the tools and AI you already use." body="Keep your technology. Keep your AI. CRISP sits between them with one understanding of your business, finds what’s worth doing and coordinates it through to a result you can check." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
+      <PageHero breadcrumbs={[{ label: "Home", href: "/" }, { label: "Product" }]} heading="Six parts. One understanding of your business." body="CRISP recommends what marketing to do next, prepares it, takes it through approval and keeps the record. It works alongside the website, tools and AI you already use." primaryCta={{ label: cta.primary, href: cta.href }} secondaryCta={{ label: "See CRISP in action", href: "/demo" }} photo={{ src: "/brand/imagery/ascent/sequence/ridge-wide.webp", position: "60% 40%" }} />
       <Section tone="snow">
         <div className="crisp-split-head">
           <h2 className="crisp-h2">How it fits together.</h2>
           <p className="crisp-body text-[var(--color-muted)]">Each part works from what the one before it established. Your team can step in at any point, and some steps wait until it does.</p>
         </div>
-        <div className="crisp-parts mt-8" role="table" aria-label="The parts of CRISP">
+        <PhoneFold label="See each part’s input and output" className="mt-6"><div className="crisp-parts mt-8" role="table" aria-label="The parts of CRISP">
           <div role="row"><span role="columnheader">Part</span><span role="columnheader">Works from</span><span role="columnheader">Gives you</span></div>
           {chapters.map(({ id, name, from, gives }) => (
             <div role="row" key={id}><span role="rowheader"><a href={`#${id}`}>{name}</a></span><span role="cell"><b aria-hidden="true">Works from</b>{from}</span><span role="cell"><b aria-hidden="true">Gives you</b>{gives}</span></div>
           ))}
-        </div>
+        </div></PhoneFold>
       </Section>
       <div className="bg-[var(--color-alpine)]">
         <Rail items={chapters.map(({ id, name }) => ({ id, label: name }))} label="Parts of the platform" className="crisp-rail-bar" />
@@ -121,9 +122,11 @@ export default async function ProductPage() {
                 <h2 id={`${id}-title`} className="crisp-h2 crisp-chapter-title">{name}</h2>
                 <p className="mt-4 max-w-[30ch] font-display text-[clamp(1.2rem,1.8vw,1.5rem)] font-semibold leading-[1.25] tracking-[-.015em]">{problem}</p>
                 <p className="crisp-body mt-4 max-w-[52ch]">{answer}</p>
-                <h3 className="mt-6 font-display text-lg font-semibold">Decisions it helps you make</h3>
-                <ul className="crisp-points mt-2">{decisions.map((point) => <li key={point}>{point}</li>)}</ul>
-                <div className="mt-5 max-w-[34rem]">
+                <PhoneFold label="Decisions it helps you make" className="mt-5">
+                  <h3 className="mt-6 font-display text-lg font-semibold max-md:sr-only">Decisions it helps you make</h3>
+                  <ul className="crisp-points mt-2">{decisions.map((point) => <li key={point}>{point}</li>)}</ul>
+                </PhoneFold>
+                <div className="max-w-[34rem] md:mt-5">
                   <Disclosure summary="An example from Northline Interiors">{example}</Disclosure>
                   <Disclosure summary="Where it stops">{limits}</Disclosure>
                 </div>
@@ -136,10 +139,10 @@ export default async function ProductPage() {
       </div>
       <Section tone="snow" id="core">
         <div className="crisp-split-head">
-          <h2 className="crisp-h2">One core platform. Modules when you want them.</h2>
-          <p className="crisp-body text-[var(--color-muted)]">CRISP isn’t an article-writing tool. The parts above work together as CRISP Core, within the limits each one lists. We improve it continuously, and optional modules will build on it.</p>
+          <h2 className="crisp-h2">CRISP Core today. Modules when you want them.</h2>
+          <p className="crisp-body text-[var(--color-muted)]">CRISP Core is available now, within the limits each part lists, with new capabilities released regularly. Optional modules will build on it.</p>
         </div>
-        <CorePlatform detail={false} />
+        <PhoneFold label="See what’s in Core, and what isn’t" className="mt-6"><CorePlatform detail={false} /></PhoneFold>
       </Section>
       <Section tone="mineral" id="status">
         <div className="crisp-split-head">

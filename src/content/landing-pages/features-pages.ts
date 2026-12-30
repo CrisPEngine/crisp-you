@@ -57,7 +57,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Can CRISP publish to LinkedIn?", answer: "Not yet. Direct publishing is built, and we’re repeating the live delivery test before we offer it. Until then, you publish approved posts from LinkedIn or your existing tools." },
+      { question: "Can CRISP publish to LinkedIn?", answer: "Not as something to rely on yet. The connection, drafting and publishing are built, and we’re repeating the live delivery test. Until that’s done, you post approved drafts from LinkedIn or your existing tools." },
       { question: "How often should we post?", answer: "As often as you have something useful to say. A steady pace you can keep is better than a busy fortnight followed by silence." },
     ],
     relatedLinks: [
@@ -70,7 +70,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
     path: "/features/ai-image-prompts",
     parent,
     crumb: "Visual direction",
-    seoTitle: "Visual Direction and AI Image Prompts | CRISP",
+    seoTitle: "Visual Concepts and AI Image Prompts | CRISP",
     description: "How to brief an image, for a photographer, a designer or an AI tool, so that it supports the message and fits the brand.",
     headline: "Brief the image, not just the words",
     heroCopy: "A picture should help someone understand the point. Whoever makes it, a photographer, a designer or an AI tool, they need a better brief than “something modern”.",
@@ -110,7 +110,7 @@ export const featureLandingPages: readonly LandingPageContent[] = [
       },
     ],
     faq: [
-      { question: "Does CRISP make images?", answer: "It can, where image generation is set up for your workspace. There’s a limit on how many it will make, and a person still has to choose and approve what’s used. We confirm whether it’s included when we agree your access." },
+      { question: "Does CRISP make images?", answer: "It prepares visual concepts and written prompts that suit an article. Making a finished image is a separate step. It depends on the image service set up for your workspace and has a limit, so we confirm whether it’s included before you start. A person still chooses and approves what’s used." },
       { question: "Can we use our own photographs?", answer: "Yes, and for real work you should. Generated images suit ideas and explanations. They should never stand in for a project, a place or a person." },
     ],
     relatedLinks: [
