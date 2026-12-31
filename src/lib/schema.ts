@@ -8,12 +8,18 @@ import { launchOffer, offerWords } from "@/config/offer";
 const id = (name: string) => `${site.url}/#${name}`;
 const ref = (name: string) => ({ "@id": id(name) });
 
-/** CRISP is the product. CrisP Digital, trading as ABL International FZE, is the company behind it. */
+/** CRISP is the product. ABL International (FZE) is the legal operator; CrisP Digital is the creator. */
 const company = {
   "@type": "Organization",
   "@id": `${site.creatorUrl}/#organization`,
   name: site.creator,
   legalName: site.legalName,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Block B – B19-005, SRTIP",
+    addressLocality: "Sharjah",
+    addressCountry: "AE",
+  },
   url: site.creatorUrl,
   // The profiles belong to the company, so they’re listed here and never as CRISP’s own.
   sameAs: parentProfiles.map(({ href }) => href),

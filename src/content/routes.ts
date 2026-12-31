@@ -27,7 +27,7 @@ export const coreRoutes: readonly PublicRoute[] = [
   core("/roadmap", "Roadmap", "The current status of every capability, with the date it was last checked."),
   core("/pricing", sales.pricingLabel, sales.pricingSummary),
   core("/trust", "Trust", "Human approval, AI permissions, business data and what CRISP doesn’t claim."),
-  core("/about", "About CRISP", "Why CRISP exists, who makes it and how Insights articles are written."),
+  core("/about", "About CRISP", "Why CRISP exists, who makes it and how Insights articles are written.", "2026-12-31"),
   core("/contact", "Get launch access", "Ask for launch access, or send a question."),
 ];
 

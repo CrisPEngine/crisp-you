@@ -1,0 +1,193 @@
+{
+  "title": "Terms of Service",
+  "seoTitle": "Terms of Service | CRISP",
+  "description": "Terms governing CRISP accounts, subscriptions, customer data, AI-assisted work, integrations, service suspension and liability.",
+  "path": "/terms",
+  "updated": "Updated: 31 December 2026",
+  "intro": [
+    "These Terms describe the conditions for using CRISP, operated by ABL International (FZE), a Free Zone Establishment licensed by the Sharjah Research Technology & Innovation Park (SRTIP) Free Zone Authority, Government of Sharjah, UAE (licence no. 3637) (CRISP, we, us). Our registered business address is Block B – B19-005, SRTIP, Sharjah, United Arab Emirates. They cover crisp.you, app.crispdigital.io and related services. CRISP was previously called CRISP Content Engine.",
+    "CRISP is designed for business and professional use. These Terms apply to a new service agreement when accepted, including through an agreed order or other affirmative acceptance process. A website enquiry, viewing a page or creating an account alone does not purchase a subscription or establish acceptance of new commercial terms. Existing agreements and mandatory rights are not overridden merely by posting these Terms."
+  ],
+  "sections": [
+    {
+      "heading": "Agreement and scope",
+      "paragraphs": [
+        "These Terms, together with an accepted order or plan specifying the price, features, allowances and billing period and any separately agreed conditions, form the applicable service agreement. If there is a conflict, mandatory law prevails; a separately agreed data processing agreement governs personal data processing within its scope, and specific written commercial terms govern the agreed price and scope. You may retain a copy of the terms applicable to your agreement by requesting one from us.",
+        "You must be at least 18 and legally capable of contracting. If you act for a business, client or organisation, you confirm that you are authorised to bind it and manage authorised users and connections. References to you mean that customer or authorised user as the context requires."
+      ]
+    },
+    {
+      "heading": "What CRISP provides",
+      "paragraphs": [
+        "CRISP is marketing intelligence and orchestration software. Available capabilities may include business knowledge and brand profiles, opportunity discovery, research, strategies, AI-assisted generation, editorial review, workflow coordination, reporting, content export and integration with authorised destinations and assistants. Feature availability depends on the agreed plan, supported regions, configuration, provider access and product release status. Roadmap items and demonstrations are not promises that an unreleased capability will become available on a particular date.",
+        "We grant you and authorised users a limited, non-exclusive, non-transferable right to access the agreed service for your business during the applicable subscription or agreed access period, subject to these Terms. Agencies may manage authorised client workspaces only within their agreed scope and permissions."
+      ]
+    },
+    {
+      "heading": "Accounts, credentials and workspace access",
+      "paragraphs": [
+        "Provide accurate account information, keep credentials secure, use appropriate access permissions and notify us promptly of suspected unauthorised use. The customer is responsible for managing its authorised users, their instructions and permissions, and for ensuring that it is entitled to grant access to connected systems. Responsibility for activity is subject to applicable law and does not excuse CRISP's own security obligations.",
+        "We may verify account ownership or authority, impose proportionate usage and security controls, or restrict access to a specific integration when required to protect the service and customers. Do not share credentials or use another organisation's data without authority."
+      ]
+    },
+    {
+      "heading": "Plans, subscriptions and billing",
+      "paragraphs": [
+        "CRISP is a paid product for new public customers. The current offer is shown on the Pricing page. There is no public free plan or free trial. We may agree limited complimentary or discounted invite-only access with specific customers; an invitation is not an automatic conversion to a paid subscription. New customers presently request access and receive written confirmation of the price, applicable tax, included use and terms before any purchase. An enquiry is not a purchase, payment obligation or guaranteed founding-rate reservation.",
+        "The agreed order and plan version determine your subscription, capacity, included features and funding of AI or external services. No additional paid feature, prepaid allowance or overage is charged without your affirmative agreement. Existing customers retain their agreed terms, including any legacy entitlement."
+      ],
+      "table": {
+        "headers": [
+          "Billing area",
+          "Policy"
+        ],
+        "rows": [
+          [
+            "Founding offer",
+            "Eligible early paying Core customers receive the advertised founding monthly rate, subject to the first-50 allocation and written terms. That rate is retained while the original Core subscription remains continuously active, within the agreed scope and usage limits. It does not cover new optional modules or additional capacity unless specified. The standard rate applies to other new customers. Cancellation or lapse ends the founding entitlement unless separately agreed."
+          ],
+          [
+            "Payment and renewal",
+            "Monthly plans renew at the agreed price each month until cancelled, unless a different period is agreed in writing. We disclose the renewal date, amount, applicable currency and taxes before purchase. Payment providers process payment according to their terms."
+          ],
+          [
+            "Cancellation",
+            "Cancel before the next renewal through the available billing controls or contact enquiries@crispdigital.io. A cancellation request made before renewal prevents the next renewal; you ordinarily retain access through the paid period, unless you request earlier closure or lawful suspension applies."
+          ],
+          [
+            "Changes and limits",
+            "Plan changes, add-ons and usage limits must be clear before purchase. We may revise offers for future customers. For existing customers, material changes apply prospectively with reasonable advance notice and an opportunity to cancel before they take effect, consistent with the agreed order, founding-rate terms and mandatory law."
+          ],
+          [
+            "Refunds",
+            "Except where law, the agreed order or these Terms require otherwise, fees for a paid period are not refunded merely because you stop using the service. This does not limit mandatory remedies, cooling-off or refund rights, or repayment of unused prepaid service if CRISP ends paid access early for its convenience."
+          ],
+          [
+            "Customer-funded AI",
+            "Where supported, costs charged by a customer-selected AI or other provider are governed by that provider's terms and account. A CRISP subscription does not include unlimited third-party intelligence or publishing access. Any CRISP-funded usage allowance is defined in the agreement."
+          ]
+        ]
+      },
+      "inlineLink": {
+        "before": "See the current public offer on our ",
+        "label": "Pricing page",
+        "href": "/pricing",
+        "after": "."
+      }
+    },
+    {
+      "heading": "Customer content, ownership and processing rights",
+      "paragraphs": [
+        "As between you and CRISP, you retain the rights you hold in your workspace information, brand materials, prompts, drafts, assets and other content you provide. You represent that you have the rights, permissions and lawful basis needed to provide that content and authorise the requested processing and actions, including when acting for a client.",
+        "You grant CRISP a limited, non-exclusive, worldwide licence to host, store, copy, format, transform, transmit and display your content only to the extent reasonably necessary to provide, support, secure and maintain the agreed service, follow authorised workflow instructions, troubleshoot and comply with law. CRISP may use contracted providers to perform those functions subject to applicable confidentiality and data protection obligations. This permission lasts only as long as necessary for those purposes and lawful retention. It does not transfer ownership or grant a right to sell customer data, use confidential content for unrelated advertising, publicly identify you as a customer, or train general-purpose models on customer content without a separate express agreement and lawful basis.",
+        "As between the parties, you may use generated outputs for your lawful business purposes, subject to applicable rights and third-party terms. No exclusive copyright, uniqueness or freedom from third-party rights is guaranteed. You remain responsible for checking your use of third-party material and permissions. CRISP may use genuinely anonymised, non-identifiable aggregate information to improve the service."
+      ]
+    },
+    {
+      "heading": "Privacy, confidentiality and data processing",
+      "paragraphs": [
+        "Our Privacy Policy describes how we handle personal data. These Terms do not constitute consent to optional tracking or unrelated data processing. Where we act as a processor for a business customer, processing is limited to documented instructions and an applicable data processing agreement when required. A customer must not supply data requiring special contractual or regulatory safeguards until those safeguards have been agreed.",
+        "Both parties must take reasonable steps to protect the other's non-public confidential information received through the relationship and use it only for authorised purposes. Disclosure may be made to personnel and providers with a need to know and appropriate obligations, where required by law, or where the information is lawfully public. Nothing limits lawful reporting of security issues or statutory rights."
+      ],
+      "inlineLink": {
+        "before": "See our ",
+        "label": "Privacy Policy",
+        "href": "/privacy",
+        "after": "."
+      }
+    },
+    {
+      "heading": "AI, research and decision-making",
+      "paragraphs": [
+        "AI and research results are probabilistic and can be incomplete, misleading, outdated, inaccurate, repetitive or infringe rights. Sources, citations, suggestions, predictions, images and metadata may require independent verification. CRISP provides assistance, not professional legal, medical, financial or other regulated advice, and does not guarantee marketing rankings, traffic, conversions, return on investment or any business outcome.",
+        "Review outputs, permissions, claims, factual accuracy, source licences, legal disclosures and suitability before acting, exporting or publishing. The customer is responsible for its own business decisions and for ensuring that authorised automation meets applicable laws and platform requirements. Do not use CRISP for consequential automated decisions about individuals or other regulated high-risk uses without appropriate separately agreed safeguards.",
+        "These provisions describe the limits of AI and do not exclude CRISP's obligations under the agreement or mandatory law."
+      ]
+    },
+    {
+      "heading": "Third-party services and publishing",
+      "paragraphs": [
+        "You may connect supported tools, service providers, CMSs, publishing destinations and external AI assistants. You authorise CRISP to use the permissions you grant only to provide the relevant workflow and any separately authorised action. A connection alone does not constitute approval to publish, spend money, or take every available action. Approval requirements, credentials, scopes and other safeguards remain applicable.",
+        "You are responsible for complying with the third party's terms and data permissions, including when accessing research, reviews, analytics or copyrighted material. Third parties may change access, terms, quotas, fees or functionality, revoke tokens or suffer outages; CRISP cannot control those changes. You may withdraw authorisations for future operations, but content already delivered to an external service is subject to that service's controls.",
+        "Scheduling, draft creation, editorial approval, requested publication and a destination's confirmation are different states. Review status and receipts, and do not assume that a queued or approved item has been published. We do not guarantee exact timing, external acceptance or performance of independent providers, but remain responsible for the agreed services to the extent required by law."
+      ]
+    },
+    {
+      "heading": "Acceptable use",
+      "paragraphs": [
+        "Do not use CRISP to violate law, infringe rights, harass, defraud, deceive, send unlawful spam, manipulate platforms, distribute malware, compromise accounts or systems, or bypass rate limits, security, consent, approval or publication controls. Do not attempt unauthorised access to another workspace or service, or submit information you are not entitled to process.",
+        "Do not copy, resell or commercially exploit the platform itself except as agreed. This does not prevent lawful use of your own content, authorised client workspaces, or activity expressly permitted by law. Security concerns may be reported privately to legal@abl.international. We may respond proportionately to credible misuse, infringement notices or legal requests, including restricting affected content or functions."
+      ]
+    },
+    {
+      "heading": "Platform intellectual property",
+      "paragraphs": [
+        "CRISP's software, interface, branding, documentation, workflows, code and related materials are owned by ABL International (FZE) or its licensors. Except for the limited access right and any express written permission, no platform intellectual property is transferred. Restrictions are subject to statutory rights, including any mandatory interoperability rights. Your feedback may be used to improve the product, without disclosing your confidential information or claiming ownership of your pre-existing intellectual property."
+      ]
+    },
+    {
+      "heading": "Service availability and changes",
+      "paragraphs": [
+        "We aim to provide a reliable service with reasonable care, but availability may be affected by maintenance, security measures, technical failures, circumstances outside our reasonable control and third-party dependencies. We may modify, replace, limit or withdraw features for legitimate security, legal, operational, commercial or technical reasons. We will give reasonable advance notice of a material adverse change where practicable, and comply with the agreed service and mandatory law.",
+        "If we materially reduce or withdraw a paid service in a way that adversely affects your agreement, you may end the affected subscription without a penalty for the change. Where we discontinue paid access before the prepaid term ends for reasons other than your material breach, we will refund the unused prepaid portion, subject to any greater remedy required by law. Routine improvements, corrective maintenance and changes that do not materially impair agreed access may be made without separate consent."
+      ]
+    },
+    {
+      "heading": "Suspension and termination",
+      "paragraphs": [
+        "We may immediately suspend or restrict affected access, content, scheduled jobs or integrations when reasonably necessary to respond to an active security threat, suspected fraud or unlawful conduct, credible risk of serious harm, material misuse, or a binding legal requirement, or where a third-party restriction makes performance impossible. We will limit the suspension to what is reasonably necessary, tell you the reason before or promptly after the action where lawful and safe, and consider restoration when the reason is resolved. You can contact us to request review.",
+        "For remediable material breaches or unpaid valid fees, we will normally give notice and a reasonable opportunity to remedy before termination. We may terminate for a serious or repeated material breach or where continuation would be unsafe or unlawful. Either party may decline renewal in accordance with its agreement. We may discontinue the service or end an agreement for legitimate business reasons on reasonable notice, ordinarily at the end of the current paid term, or with a refund of unused prepaid service if we end access early other than for your material breach.",
+        "On termination, access and authorisations end as applicable; you must pay amounts properly due. We will make reasonable arrangements to return or export eligible customer content where requested, technically practicable and lawful, subject to security and legal restrictions and any applicable data processing agreement. We may retain only records required or permitted by law and our applicable retention obligations. Termination does not automatically remove content from connected services or replay queued actions. Provisions intended to survive, including ownership, confidentiality, payment obligations and dispute terms, continue as applicable."
+      ]
+    },
+    {
+      "heading": "Warranties and disclaimers",
+      "paragraphs": [
+        "Except for commitments in the service agreement and rights that cannot lawfully be excluded, the service is provided as available. We do not warrant uninterrupted or error-free access, that AI or research outputs meet every need, that any external service remains compatible, or that using CRISP produces a particular business result. Nothing excludes non-excludable guarantees, obligations to provide services with reasonable care or legally required remedies."
+      ]
+    },
+    {
+      "heading": "Limitation of liability",
+      "paragraphs": [
+        "To the extent lawful and reasonable for business contracts, neither party is liable to the other for indirect or consequential loss, including lost profit, opportunity or revenue, to the extent such loss is indirect or consequential and not a reasonably foreseeable direct loss. CRISP is not liable for losses attributable solely to independent third-party services, unauthorised customer instructions or customer misuse, but this does not excuse responsibility for our own actionable conduct.",
+        "For claims arising under or relating to a paid business service agreement, CRISP's aggregate contractual liability is limited, to the extent permitted by law, to the fees paid or payable for the affected service in the 12 months preceding the event giving rise to the claim. This cap does not remove mandatory rights or remedies and does not apply where it would unlawfully exclude or restrict liability, including in relation to fraud, wilful misconduct, gross fault, death or personal injury, or other liability that cannot be limited under applicable law.",
+        "The exclusions and cap apply only to the extent enforceable in the circumstances; they do not restrict a data subject's statutory rights or a regulator's powers. They do not limit your right to a refund or other remedy expressly provided in these Terms or required by law."
+      ]
+    },
+    {
+      "heading": "Third-party claims",
+      "paragraphs": [
+        "Where applicable and lawful for a business contract, each party remains responsible for third-party claims to the extent caused by its own unlawful conduct. The customer will reimburse reasonable, documented losses and defence costs arising from third-party claims to the extent caused by its knowing infringement, unlawful customer content or instructions, or material misuse of the service, except to the extent caused by CRISP's own fault. The parties will give prompt notice, reasonably cooperate, mitigate loss and not agree to admissions or settlement obligations for the other party without consent. This is not an indemnity for losses caused by CRISP or a waiver of mandatory protections."
+      ]
+    },
+    {
+      "heading": "Governing law and disputes",
+      "paragraphs": [
+        "Please contact legal@abl.international first if you have a concern so we can try to resolve it promptly. This does not prevent seeking urgent relief, a statutory remedy or making a complaint to a competent authority. Business agreements are governed by applicable laws of the United Arab Emirates and disputes may be brought before the competent courts of the United Arab Emirates, subject to applicable mandatory law, any valid written agreement and jurisdiction rules. Nothing deprives consumers or protected small businesses of mandatory rights or forums available under the laws that apply to them.",
+        "If a provision is unlawful or unenforceable, the remaining provisions continue where the law permits. No delay in enforcement is a permanent waiver of rights. Neither party may transfer the agreement in a way that unlawfully impairs the other's rights; CRISP may transfer the service as part of a legitimate business reorganisation or sale with appropriate notice and protections."
+      ]
+    },
+    {
+      "heading": "Changes to these Terms",
+      "paragraphs": [
+        "We may update these Terms to reflect changes in law, security, functionality or business operations. We will identify the current version and provide reasonable advance notice of materially adverse contractual changes where applicable, with an opportunity to decline or end the affected subscription before the change applies and obtain any remedy required by law. We will obtain affirmative acceptance where required. A public policy update does not retroactively change an existing agreed contract, price or data permission."
+      ]
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Contact us for legal questions, account cancellation requests, notices and disputes."
+      ],
+      "contactLines": [
+        "ABL International (FZE)",
+        "Free Zone Establishment",
+        "SRTIP Free Zone Authority, Government of Sharjah",
+        "Trade licence no. 3637",
+        "Registered address: Block B – B19-005",
+        "Sharjah Research Technology & Innovation Park, Sharjah, United Arab Emirates",
+        "Email: legal@abl.international"
+      ],
+      "productEnquiry": "enquiries@crispdigital.io"
+    }
+  ]
+}
