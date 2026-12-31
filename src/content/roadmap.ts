@@ -20,9 +20,13 @@ export type RoadmapItem = {
 /** The date a person last checked every status below. */
 export const roadmapReviewed = "30 December 2026";
 
-/** The same words wherever Meta publishing is described, so Threads is never missed or oversold. */
-export const metaAccounts = "eligible Facebook, Instagram and Threads accounts";
-export const metaScope = "For eligible Facebook Pages and Instagram business accounts you’ve connected. Threads depends on the permissions Meta allows for your account, so we confirm it with you first.";
+/**
+ * The same words wherever Meta publishing is described. Facebook and Instagram are the plain promise.
+ * Threads always comes with its condition, so it’s never missed or oversold.
+ */
+export const metaAccounts = "eligible Facebook and Instagram accounts";
+export const threadsNote = "Threads depends on the permissions Meta allows for your account, so we confirm it with you first.";
+export const metaScope = `For eligible Facebook Pages and Instagram business accounts you’ve connected. ${threadsNote}`;
 
 const capabilities: readonly RoadmapItem[] = [
   { id: "brand-brain", name: "Brand Brain", phrase: "Brand Brain", status: "Available", outcome: "Stop explaining your business to every new tool.", detail: "Your services, customers, goals, voice and limits, confirmed by your team and shared with the rest of CRISP.", href: "/features/brand-profile" },

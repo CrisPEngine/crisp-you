@@ -35,12 +35,6 @@ export function FinalCtaBand({
         <BrandMark variant="monogram" tone="alpine" decorative className="w-full" />
       </div>
 
-      {/* Restrained Summit Lime vertical architectural bar */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-[var(--color-summit)]"
-      />
-
       <div className="crisp-container relative z-10">
         <div className="max-w-3xl">
           <h2 className="crisp-h2">{words.heading}</h2>

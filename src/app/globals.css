@@ -78,6 +78,7 @@
   font-size: var(--font-size-hero);
   line-height: var(--line-height-hero);
   letter-spacing: var(--tracking-display);
+  word-spacing: var(--word-display);
   font-weight: 700;
 }
 
@@ -154,7 +155,6 @@
   font-weight: 600;
   font-size: 0.875rem;
   border-radius: var(--radius-control);
-  transition: top var(--motion-fast) var(--ease-crisp);
 }
 
 .crisp-skip-link:focus {
@@ -169,7 +169,8 @@
 .crisp-editorial-list > li { border-block-start: 1px solid var(--color-line); }
 .crisp-editorial-list > li:last-child { border-block-end: 1px solid var(--color-line); }
 .crisp-editorial-link > span:last-child:not(:first-child) { transition: translate var(--motion-fast) var(--ease-crisp); }
-.crisp-editorial-link:is(:hover, :focus-visible) > span:last-child:not(:first-child) { translate: .2rem -.2rem; }
+@media (hover: hover) { .crisp-editorial-link:hover > span:last-child:not(:first-child) { translate: .2rem -.2rem; } }
+.crisp-editorial-link:focus-visible > span:last-child:not(:first-child) { translate: .2rem -.2rem; }
 .crisp-editorial-link:active > span:first-child { translate: .25rem 0; }
 .crisp-editorial-link > span:first-child { transition: translate var(--motion-press) var(--ease-crisp); }
 .crisp-editorial-link { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.15rem; }
@@ -182,13 +183,13 @@
 .proof-input li::marker { color: var(--color-muted); }
 .proof-outputs { display: grid; grid-template-columns: 1fr 1fr; background: var(--color-alpine); }
 .proof-outputs article { padding: clamp(1.05rem, 2vw, 1.9rem); }
-.proof-outputs article p { max-width: 48ch; font: 500 clamp(1.04rem, 1.7vw, 1.35rem)/1.45 var(--font-display); }
+.proof-outputs article p { max-width: 32.2em; font: 500 clamp(1.04rem, 1.7vw, 1.35rem)/1.45 var(--font-display); }
 .proof-outputs [data-brand-output] { background: var(--color-mineral); color: var(--color-alpine); }
 .proof-outputs [data-brand-output] h3 { color: var(--color-summit); }
-.proof-stake { margin-bottom: 1.1rem; font: 600 clamp(1.15rem, 1.6vw, 1.4rem)/1.3 var(--font-display); max-width: 32ch; }
+.proof-stake { margin-bottom: 1.1rem; font: 600 clamp(1.15rem, 1.6vw, 1.4rem)/1.3 var(--font-display); max-width: 21.4em; }
 .proof-why { margin-top: 1.4rem; list-style: none; font-size: .95rem; line-height: 1.45; }
 .proof-why li { padding-block: .5rem; border-top: 1px solid var(--color-dark-line); color: var(--color-glacier); }
-@keyframes proof-enter { from { opacity: 0; filter: blur(6px); } }
+@keyframes proof-enter { from { opacity: 0; translate: 0 .25rem; } }
 .crisp-handoff { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--color-mineral); }
 .crisp-handoff li { position: relative; padding: 1rem clamp(.65rem, 1.8vw, 1.5rem) 1.15rem; }
 .crisp-handoff li + li { border-inline-start: 1px solid var(--color-line); }
@@ -234,8 +235,9 @@
 .crisp-editorial-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ---------- Motion language ----------
- * Press: 90ms, a slight squeeze. Hover and focus: 150ms. Anything that opens or travels: up to 420ms on one glide curve.
- * Headings and images sharpen as they enter, tied to scroll position, so they are always finished before they are read.
+ * Press: 90ms, a slight squeeze. Hover and focus: 150 to 220ms. Anything that opens or travels: 300ms on one glide curve.
+ * A change of scene (a photograph arriving, a product screen moving closer) has 420ms. Nothing blurs, and leaving is quicker than arriving.
+ * Headings and pictures don’t animate on scroll: a page at rest is always finished. Only the Ascent follows the scroll.
  * Page change: 140ms, incoming page only, so two pages are never on screen together. Every duration token is zero under reduced motion. */
 #main-content:focus { outline: none; }
 ::view-transition-group(*) { animation: none; }
@@ -244,7 +246,7 @@
 ::view-transition-old(.crisp-page) { display: none; }
 ::view-transition-new(.crisp-page) { animation: crisp-page-in 140ms var(--ease-crisp) both; }
 ::view-transition { pointer-events: none; }
-@keyframes crisp-page-in { from { opacity: .4; filter: blur(3px); } }
+@keyframes crisp-page-in { from { opacity: .4; } }
 
 .crisp-confirm { animation: proof-enter var(--motion-standard) var(--ease-crisp) both; }
 @media (prefers-reduced-motion: reduce) {
@@ -257,7 +259,8 @@
 .crisp-question-nav ol { display: grid; list-style: none; }
 .crisp-question-nav a { display: flex; align-items: center; min-height: 3rem; border-top: 1px solid var(--color-dark-line); font: 600 1.05rem/1.25 var(--font-display); transition: color var(--motion-fast) var(--ease-crisp); }
 .crisp-question-nav li:first-child a { border-top: 0; }
-.crisp-question-nav a:is(:hover, :focus-visible) { color: var(--color-summit); }
+@media (hover: hover) { .crisp-question-nav a:hover { color: var(--color-summit); } }
+.crisp-question-nav a:focus-visible { color: var(--color-summit); }
 .crisp-question-nav a:focus-visible { outline-color: var(--color-summit); outline-offset: -2px; }
 @media (min-width: 900px) {
   .crisp-question-nav ol { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
@@ -316,24 +319,17 @@
 /* A heading and its explanation, side by side. */
 .crisp-split-head { display: grid; gap: var(--space-3) var(--space-7); }
 .crisp-split-head > p { max-width: 54ch; }
-@media (min-width: 900px) { .crisp-split-head { grid-template-columns: 1.1fr .9fr; align-items: end; } }
+@media (min-width: 900px) { .crisp-split-head { grid-template-columns: 1.1fr .9fr; align-items: end; align-items: last baseline; } }
 
-/* Sharpening on entry. Bound to scroll, so there is no timer, no script and nothing hidden without support. */
+/* Page openings. The words are there at once; only the picture settles into its cut. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    main .crisp-h2:not([id="request-heading"]), .crisp-sharpen { animation: crisp-sharpen linear both; animation-timeline: view(); animation-range: entry 0% entry 9rem; }
-    .crisp-unmask { animation: crisp-unmask linear both; animation-timeline: view(); animation-range: entry 0% entry 20rem; }
-  }
-  @keyframes crisp-sharpen { from { opacity: .35; filter: blur(9px); translate: 0 10px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
-  @keyframes crisp-unmask { from { clip-path: polygon(0 0, 34% 0, 14% 100%, 0 100%); } to { clip-path: polygon(0 0, 122% 0, 102% 100%, 0 100%); } }
-  /* Page openings. The words are there at once; only the picture is drawn in. */
-  .crisp-hero-photo { animation: crisp-photo-in 620ms var(--ease-glide) both; }
-  @keyframes crisp-photo-in { from { opacity: .2; translate: 3rem 0; } }
+  .crisp-hero-photo { animation: crisp-photo-in var(--motion-scene) var(--ease-glide) both; }
+  @keyframes crisp-photo-in { from { opacity: .4; translate: 1.25rem 0; } }
 }
 
 /* Buttons: the fill crosses on the brand diagonal, and pressing gives slightly. */
 .crisp-button { --fill: transparent; position: relative; isolation: isolate; overflow: hidden; transition: color var(--motion-standard) var(--ease-crisp), border-color var(--motion-standard) var(--ease-crisp), scale var(--motion-standard) var(--ease-glide); }
-.crisp-button::before { content: ""; position: absolute; z-index: -1; inset: -1px -30%; background: var(--fill); clip-path: polygon(0 0, 0 0, -14% 100%, 0 100%); transition: clip-path 300ms var(--ease-glide); }
+.crisp-button::before { content: ""; position: absolute; z-index: -1; inset: -1px -30%; background: var(--fill); clip-path: polygon(0 0, 0 0, -14% 100%, 0 100%); transition: clip-path var(--motion-standard) var(--ease-glide); }
 @media (hover: hover) { .crisp-button:hover::before { clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%); } }
 .crisp-button:focus-visible::before { clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%); }
 .crisp-button:active { scale: var(--press-scale); transition-duration: var(--motion-press); }
@@ -355,14 +351,14 @@
 .crisp-disclosure:last-child { border-bottom: 1px solid var(--color-line); }
 .crisp-disclosure summary { position: relative; display: flex; align-items: center; min-height: 3.5rem; padding: .75rem 3rem .75rem 0; list-style: none; cursor: pointer; font: 600 1.13rem/1.35 var(--font-display); }
 .crisp-disclosure summary::-webkit-details-marker { display: none; }
-.crisp-disclosure summary > span { transition: translate var(--motion-standard) var(--ease-glide); }
+.crisp-disclosure summary > span { transition: translate var(--motion-press) var(--ease-crisp); }
 .crisp-disclosure summary:active > span { translate: .25rem 0; }
 .crisp-disclosure summary i { position: absolute; right: .25rem; width: 1.75rem; height: 1.75rem; border-radius: 2px; transition: background-color var(--motion-standard) var(--ease-crisp); }
 .crisp-disclosure summary i::before, .crisp-disclosure summary i::after { content: ""; position: absolute; left: .45rem; top: calc(50% - 1px); width: .85rem; height: 2px; background: currentColor; transition: rotate var(--motion-travel) var(--ease-glide); }
 .crisp-disclosure summary i::after { rotate: 90deg; }
 .crisp-disclosure[open]:not([data-closing]) summary i { background: var(--color-summit); color: var(--color-mineral); }
 .crisp-disclosure[open]:not([data-closing]) summary i::after { rotate: 0deg; }
-@media (hover: hover) { .crisp-disclosure summary:hover i { background: var(--color-line); color: var(--color-mineral); } .crisp-disclosure summary:hover > span { translate: .25rem 0; } }
+@media (hover: hover) { .crisp-disclosure summary:hover i { background: var(--color-line); color: var(--color-mineral); } }
 .crisp-disclosure-body { overflow: hidden; }
 .crisp-disclosure-body > div { max-width: 68ch; padding: 0 0 1.35rem; line-height: 1.6; color: var(--color-muted); }
 [data-crisp-theme="mineral"] .crisp-disclosure { border-color: var(--color-dark-line); }
@@ -372,34 +368,36 @@
 .crisp-tabs [role="tablist"] { position: relative; display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--color-mineral); }
 .crisp-tabs [role="tablist"]::after { content: ""; position: absolute; left: 0; top: -4px; width: 1px; height: 4px; background: var(--color-summit); box-shadow: 0 1px 0 var(--color-mineral); transform-origin: 0 0; transform: translate(var(--tab-x, 0), var(--tab-y, 3rem)) scaleX(var(--tab-w, 0)); transition: transform var(--motion-travel) var(--ease-glide); }
 .crisp-tabs [role="tab"] { min-height: 3rem; padding: .65rem 1.1rem; font: 600 1.05rem/1.3 var(--font-display); color: var(--color-muted); cursor: pointer; transition: color var(--motion-fast) var(--ease-crisp), background-color var(--motion-fast) var(--ease-crisp); }
-.crisp-tabs [role="tab"]:hover { color: var(--color-mineral); }
+@media (hover: hover) { .crisp-tabs [role="tab"]:hover { color: var(--color-mineral); } }
 .crisp-tabs [role="tab"]:active { background: var(--color-line); }
 .crisp-tabs [role="tab"][aria-selected="true"] { color: var(--color-mineral); }
 .crisp-tab-panels { display: grid; }
-.crisp-tab-panels > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; filter: blur(6px); transition: opacity var(--motion-fast) var(--ease-crisp), filter var(--motion-fast) var(--ease-crisp), visibility 0s var(--motion-fast); }
-.crisp-tab-panels > [data-active] { visibility: visible; opacity: 1; filter: none; transition: opacity var(--motion-slow) var(--ease-crisp) 60ms, filter var(--motion-slow) var(--ease-crisp) 60ms; }
+.crisp-tab-panels > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: .5; }
+/* The old panel leaves at once and the new one firms up in its place, so two texts are never on top of each other. */
+.crisp-tab-panels > [data-active] { visibility: visible; opacity: 1; transition: opacity var(--motion-standard) var(--ease-crisp); }
 @media (max-width: 640px) {
-  /* Every choice is in view. Nothing waits off the edge of the screen. */
-  .crisp-tabs [role="tab"] { flex: 1 0 auto; padding-inline: .6rem; font-size: .95rem; white-space: nowrap; }
+  /* Every choice is in view, three to a row on one grid. Nothing waits off the edge of the screen. */
+  .crisp-tabs [role="tablist"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .crisp-tabs [role="tab"] { min-height: 3.5rem; padding: .5rem .3rem; font-size: .95rem; line-height: 1.2; text-align: center; text-wrap: balance; }
   .crisp-tabs [role="tab"]:focus-visible { outline-offset: -3px; }
 }
-@media (scripting: none) { .crisp-tab-panels > * { grid-area: auto; visibility: visible; opacity: 1; filter: none; } }
+@media (scripting: none) { .crisp-tab-panels > * { grid-area: auto; visibility: visible; opacity: 1; } }
 
 /* Confirmations. */
 .crisp-toasts { position: fixed; z-index: 55; inset: auto 0 calc(env(safe-area-inset-bottom) + 1rem); display: grid; justify-items: center; padding-inline: var(--page-gutter); pointer-events: none; }
-.crisp-toast { display: flex; align-items: center; gap: 1rem; max-width: 30rem; padding: .35rem .4rem .35rem 1.1rem; background: var(--color-obsidian); color: var(--color-alpine); border-left: 5px solid var(--color-summit); border-radius: 2px; pointer-events: auto; font-size: .95rem; line-height: 1.4; animation: crisp-toast-in var(--motion-travel) var(--ease-glide) both; transition: opacity 180ms var(--ease-crisp), translate 180ms var(--ease-crisp), filter 180ms; }
-.crisp-toast[data-leaving] { opacity: 0; translate: 0 .75rem; filter: blur(4px); }
+.crisp-toast { display: flex; align-items: center; gap: 1rem; max-width: 30rem; padding: .35rem .4rem .35rem 1.1rem; background: var(--color-obsidian); color: var(--color-alpine); border-left: 5px solid var(--color-summit); border-radius: 2px; pointer-events: auto; font-size: .95rem; line-height: 1.4; transition: opacity var(--motion-travel) var(--ease-glide), translate var(--motion-travel) var(--ease-glide); }
+@starting-style { .crisp-toast { opacity: 0; translate: 0 1rem; } }
+.crisp-toast[data-leaving] { opacity: 0; translate: 0 1rem; transition-duration: 180ms; }
 .crisp-toast button { min-height: 44px; padding-inline: .8rem; font: 600 .9rem/1 var(--font-display); color: var(--color-summit); cursor: pointer; }
 .crisp-toast button:hover { text-decoration: underline; text-underline-offset: .25em; }
 .crisp-toast button:focus-visible { outline-color: var(--color-summit); outline-offset: -4px; }
-@keyframes crisp-toast-in { from { opacity: 0; translate: 0 1.25rem; filter: blur(6px); } }
-@media (prefers-reduced-motion: reduce) { .crisp-toast { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .crisp-toast { transition: none; } }
 
 /* Four ways in. The lime edge rises from the ground line of the one you point at. */
 .crisp-doors { display: grid; gap: 2px; list-style: none; }
 .crisp-doors a { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: .7rem; height: 100%; padding: var(--space-5); padding-right: 3.5rem; overflow: hidden; background: var(--color-alpine); transition: color var(--motion-standard) var(--ease-crisp), scale var(--motion-standard) var(--ease-glide); }
-.crisp-doors a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-mineral); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path 360ms var(--ease-glide); }
-.crisp-doors strong { font: 700 clamp(1.4rem, 2vw, 1.75rem)/1.08 var(--font-display); letter-spacing: var(--tracking-section); max-width: 12ch; }
+.crisp-doors a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-mineral); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transition: clip-path var(--motion-travel) var(--ease-glide); }
+.crisp-doors strong { font: 700 clamp(1.4rem, 2vw, 1.75rem)/1.08 var(--font-display); letter-spacing: var(--tracking-section); max-width: 8.0em; }
 .crisp-doors span { max-width: 34ch; color: var(--color-muted); transition: color var(--motion-standard) var(--ease-crisp); }
 .crisp-doors i { position: absolute; right: 1.4rem; top: 1.65rem; width: 1.3rem; height: .9rem; background: var(--color-mineral); clip-path: polygon(0 42%, 68% 42%, 45% 8%, 60% 0, 100% 50%, 60% 100%, 45% 92%, 68% 58%, 0 58%); transition: translate var(--motion-standard) var(--ease-glide), background-color var(--motion-standard); }
 @media (hover: hover) {
@@ -452,7 +450,8 @@
 /* Contents that follow the reader. */
 .crisp-rail ol { list-style: none; }
 .crisp-rail a { position: relative; display: flex; align-items: center; min-height: 44px; font: 600 1rem/1.3 var(--font-display); color: var(--color-muted); transition: color var(--motion-fast) var(--ease-crisp); }
-.crisp-rail a:hover, .crisp-rail a[aria-current] { color: var(--color-mineral); }
+.crisp-rail a[aria-current] { color: var(--color-mineral); }
+@media (hover: hover) { .crisp-rail a:hover { color: var(--color-mineral); } }
 .crisp-rail a:active { translate: .15rem 0; }
 .crisp-rail a::before { content: ""; position: absolute; background: var(--color-summit); outline: 1px solid var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale var(--motion-travel) var(--ease-glide); }
 .crisp-rail a[aria-current]::before { scale: 1; }
@@ -466,7 +465,8 @@
   .crisp-rail-bar ol { justify-content: space-between; }
   .crisp-rail-bar a { min-height: 44px; font-size: clamp(.8rem, 3.7vw, .98rem); }
 }
-.crisp-rail-bar a:hover, .crisp-rail-bar a[aria-current] { color: var(--color-alpine); }
+.crisp-rail-bar a[aria-current] { color: var(--color-alpine); }
+@media (hover: hover) { .crisp-rail-bar a:hover { color: var(--color-alpine); } }
 .crisp-rail-bar a::before { inset: auto 0 0; height: 4px; outline: 0; }
 .crisp-rail-bar a:focus-visible { outline-color: var(--color-summit); outline-offset: -4px; }
 @media (max-height: 480px) { .crisp-rail-bar { position: static; } }
@@ -484,7 +484,8 @@
 .crisp-parts [role="rowheader"] a { display: inline-flex; min-height: 44px; align-items: center; font: 700 clamp(1.5rem, 2.6vw, 2.3rem)/1.05 var(--font-display); letter-spacing: var(--tracking-section); }
 .crisp-parts [role="rowheader"] a::after { content: ""; position: absolute; inset: 0; }
 .crisp-parts > div::before { content: ""; position: absolute; inset: -1px auto auto 0; height: 3px; width: 100%; background: var(--color-mineral); scale: 0 1; transform-origin: left; transition: scale var(--motion-travel) var(--ease-glide); }
-.crisp-parts > div:is(:hover, :focus-within)::before { scale: 1; }
+.crisp-parts > div:focus-within::before { scale: 1; }
+@media (hover: hover) { .crisp-parts > div:hover::before { scale: 1; } }
 .crisp-parts b { display: block; font: 600 .9rem/1.4 var(--font-display); color: var(--color-muted); }
 @media (min-width: 900px) {
   .crisp-parts > div, .crisp-parts > div:first-child { display: grid; grid-template-columns: 1fr 1.1fr 1.1fr; align-items: center; }
@@ -492,7 +493,7 @@
   .crisp-parts b { display: none; }
 }
 .crisp-chapter { scroll-margin-top: calc(var(--site-header-size) + 5rem); }
-.crisp-chapter-title { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: var(--tracking-display); font-weight: 700; }
+.crisp-chapter-title { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: var(--tracking-display); word-spacing: var(--word-display); font-weight: 700; }
 @media (min-width: 1000px) { .crisp-chapter { align-items: start; } .crisp-chapter-shot { position: sticky; top: calc(var(--site-header-size) + 5.5rem); } }
 .crisp-direction { display: grid; gap: 0 var(--space-7); }
 .crisp-direction > div { padding-block: 1.3rem; border-top: 1px solid var(--color-dark-line); }
@@ -546,7 +547,7 @@
 .crisp-core ul { list-style: none; margin-top: var(--space-4); }
 .crisp-core li { padding-block: .7rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .crisp-core-main { background: var(--color-mineral); color: var(--color-alpine); }
-.crisp-core-main > p { margin-top: .8rem; max-width: 46ch; font: 600 1.2rem/1.35 var(--font-display); }
+.crisp-core-main > p { margin-top: .8rem; max-width: 30.8em; font: 600 1.2rem/1.35 var(--font-display); }
 .crisp-core-main li strong { display: block; font: 600 1.05rem/1.35 var(--font-display); }
 .crisp-core-main li span { display: block; margin-top: .15rem; font-size: .95rem; color: var(--color-glacier); }
 .crisp-core-module { border: 1px dashed var(--color-muted); }
@@ -648,16 +649,15 @@
 .crisp-example li:first-child { border-top: 0; }
 .crisp-example .decide { display: grid; gap: .15rem; background: var(--color-summit); color: var(--color-mineral); padding-block: 1.1rem; }
 @media (min-width: 900px) { .crisp-example { grid-template-columns: 1fr 1fr; } .crisp-example .decide { grid-column: 1 / -1; grid-template-columns: auto 1fr; gap: 1.5rem; } .crisp-example > div:nth-child(2) { border-left: 1px solid var(--color-dark-line); } }
-.crisp-footer-link { transition: color var(--motion-fast) var(--ease-crisp), translate var(--motion-standard) var(--ease-glide); }
-@media (hover: hover) { .crisp-footer-link:hover { translate: .2rem 0; } }
+.crisp-footer-link { transition: color var(--motion-fast) var(--ease-crisp); }
 @keyframes crisp-notice-in { from { translate: 0 100%; } }
-@media (prefers-reduced-motion: no-preference) { .crisp-notice { animation: crisp-notice-in 380ms var(--ease-glide) both; } }
+@media (prefers-reduced-motion: no-preference) { .crisp-notice { animation: crisp-notice-in var(--motion-travel) var(--ease-glide) both; } }
 
 /* Articles and legal pages: one reading column, contents alongside. */
 .crisp-article-head { padding-block: var(--section-compact); background: var(--color-alpine); border-bottom: 1px solid var(--color-line); }
 .crisp-article-head .crisp-container { display: grid; gap: var(--space-4); }
-.crisp-article-head h1 { max-width: 20ch; text-wrap: balance; }
-.crisp-article-head .crisp-body { max-width: 52ch; font: 500 clamp(1.15rem, 1.7vw, 1.4rem)/1.4 var(--font-display); }
+.crisp-article-head h1 { max-width: 13.4em; text-wrap: balance; }
+.crisp-article-head .crisp-body { max-width: 34.8em; font: 500 clamp(1.15rem, 1.7vw, 1.4rem)/1.4 var(--font-display); }
 .crisp-article-layout { display: grid; gap: var(--space-6) var(--space-8); }
 .crisp-article-layout > aside a { min-height: 40px; font-size: .97rem; }
 .crisp-article-layout > article { min-width: 0; max-width: 46rem; }
@@ -700,7 +700,7 @@
 
 .crisp-anchor { position: absolute; scroll-margin-top: calc(var(--site-header-size) + 1.5rem); }
 .crisp-cite { display: inline-block; min-width: 1.5rem; padding: 0 .4rem; background: var(--color-glacier); color: var(--color-mineral); font: 600 .85rem/1.5rem var(--font-display); text-align: center; vertical-align: .12em; }
-.crisp-cite:hover { background: var(--color-summit); }
+@media (hover: hover) { .crisp-cite:hover { background: var(--color-summit); } }
 .crisp-sources { margin-top: .9rem; list-style: none; }
 .crisp-sources li { padding-block: .8rem; border-top: 1px solid var(--color-line); scroll-margin-top: calc(var(--site-header-size) + 1.5rem); }
 .crisp-sources a { font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }

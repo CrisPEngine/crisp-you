@@ -31,6 +31,8 @@
   --line-height-ui: 1.43;
   --tracking-display: -.045em;
   --tracking-section: -.03em;
+  /* Tight letters need the spaces between words held open. */
+  --word-display: .05em;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -66,10 +68,12 @@
 /* Interaction. Feedback is immediate; things that travel glide and settle. */
 :root {
   --motion-press: 90ms;
-  --motion-travel: 420ms;
+  --motion-travel: 300ms;
+  /* Only for a change of scene: a photograph arriving, a product screen moving closer. */
+  --motion-scene: 420ms;
   --ease-glide: cubic-bezier(.22,.9,.24,1);
   --press-scale: .975;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-press: 0ms; --motion-travel: 0ms; --press-scale: 1; }
+  :root { --motion-press: 0ms; --motion-travel: 0ms; --motion-scene: 0ms; --press-scale: 1; }
 }

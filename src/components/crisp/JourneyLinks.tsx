@@ -13,7 +13,7 @@ const evaluationLinks = {
 
 export function JourneyLinks({ page, routes }: { page: string; routes: readonly (keyof typeof evaluationLinks)[] }) {
   return (
-    <Section tone="alpine" compact borderTop>
+    <Section tone="alpine" compact borderTop className="py-[var(--space-5)]">
       <nav aria-label="Explore CRISP">
         <ul className="flex flex-wrap gap-3">
           {routes.map((route) => {

@@ -12,7 +12,7 @@ const places = [
 export default function NotFound() {
   return (
     <Section tone="alpine">
-      <h1 className="crisp-h1 max-w-[13ch]">There’s no page at this address.</h1>
+      <h1 className="crisp-h1 max-w-[8.7em]">There’s no page at this address.</h1>
       <p className="crisp-body mt-5 max-w-[46ch] text-[var(--color-muted)]">It may have moved, or the link may have a typo in it. One of these might be what you were after.</p>
       <ul className="crisp-editorial-list mt-8 max-w-3xl">
         {places.map(([href, title, body]) => <li key={href}><Link href={href} className="crisp-editorial-link"><span><strong>{title}</strong><span className="block text-[var(--color-muted)]">{body}</span></span><span aria-hidden="true">↗</span></Link></li>)}

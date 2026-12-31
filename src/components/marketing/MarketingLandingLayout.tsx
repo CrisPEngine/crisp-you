@@ -21,7 +21,7 @@ function RenderSection({ section, index }: { section: LandingSection; index: num
   const tone = index % 2 === 0 ? "snow" : "alpine";
   const intro = (
     <>
-      <h2 className="crisp-h2 max-w-[18ch]">{section.heading}</h2>
+      <h2 className="crisp-h2 max-w-[12.1em]">{section.heading}</h2>
       {section.body ? <p className="crisp-body mt-4 max-w-[52ch] text-[var(--color-muted)]">{section.body}</p> : null}
     </>
   );
@@ -116,7 +116,7 @@ export function MarketingLandingLayout({ page }: { page: LandingPageContent }) {
       {page.faq?.length ? (
         <Section tone={page.sections.length % 2 === 0 ? "snow" : "alpine"}>
           <div className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-            <h2 className="crisp-h2 max-w-[12ch]">Before you ask.</h2>
+            <h2 className="crisp-h2 max-w-[8.0em]">Before you ask.</h2>
             <FaqAccordion items={page.faq} />
           </div>
         </Section>

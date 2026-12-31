@@ -60,7 +60,7 @@
   transform: scaleY(0); transform-origin: bottom; transition: transform var(--motion-standard) var(--ease-crisp);
 }
 .rail li { --rail-pad: clamp(.4rem, 1.4vw, 1.25rem); isolation: isolate; }
-.rail a:hover { color: var(--color-alpine); }
+@media (hover: hover) { .rail a:not([aria-current]):hover { color: var(--color-alpine); } }
 .rail a[aria-current] { color: var(--color-mineral); }
 .rail a:active { color: var(--color-summit); }
 .rail a[aria-current]::before { transform: scaleY(1); }
@@ -115,11 +115,17 @@
     /* A solid tag, so a name stays whole wherever the lime field crosses it. */
     background: var(--color-mineral);
   }
+  /* While climbing, the place you are and the places ahead are named. At the summit the whole route is named again,
+     on the rock side of the line, where nothing stands in front of it. */
+  .marker[data-passed] span { opacity: 0; pointer-events: none; }
+  .track[data-summit] .marker[data-passed] span { inset: 8px auto auto 12px; opacity: 1; text-align: left; transition: opacity var(--motion-standard) var(--ease-crisp); }
   .marker[data-active] span { background: var(--color-alpine); color: var(--color-mineral); }
   .marker[data-active] small { color: var(--color-muted); }
   .marker small { margin-right: .35rem; font: 400 .85rem/1.2 var(--font-body); color: var(--color-glacier); }
-  .marker:hover span { text-decoration: underline; text-underline-offset: .25em; }
-  .marker:hover::before { border-color: var(--color-summit); }
+  @media (hover: hover) {
+    .marker:hover span { text-decoration: underline; text-underline-offset: .25em; }
+    .marker:hover::before { border-color: var(--color-summit); }
+  }
 
   .rail { position: absolute; inset: auto 0 var(--notice-size, 0px); background: var(--color-mineral); border-bottom: 0; }
 
@@ -131,7 +137,7 @@
   .step:last-child { margin-bottom: 0; }
   .pin { position: sticky; top: var(--stage-top); height: calc(100svh - var(--stage-top)); }
   .frame { height: 100%; padding-top: clamp(1rem, 7vh, 5rem); }
-  .caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: min(100%, 33rem); padding: 0; will-change: opacity, transform, filter; }
+  .caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: min(100%, 33rem); padding: 0; will-change: opacity, transform; }
   .track:not([data-ready]) .caption { background: var(--color-mineral); }
   .caption[data-active], .track:not([data-ready]) .caption { pointer-events: auto; }
   .evidence { width: 100%; }
