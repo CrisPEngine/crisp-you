@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -13,6 +14,7 @@ import { sectors } from "../src/content/sectors";
 import { legalRoutes, publicRoutes } from "../src/content/routes";
 import { legalPagesByKey } from "../src/content/legal-pages";
 import { legalContext } from "../src/content/legal-context";
+import { CURRENT_TERMS_VERSION, currentTerms, findTermsVersion, TERMS_VERSIONS } from "../src/content/terms-versions";
 import { articleSchema, postSchema, softwareApplicationSchema } from "../src/lib/schema";
 
 const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
@@ -119,4 +121,31 @@ test("public legal policy dates, anchors and launch terms agree", () => {
   const privacy = JSON.stringify(legalPagesByKey.privacy);
   assert.match(privacy, /Google API Services User Data Policy/);
   assert.match(privacy, /not blanket consent/);
+});
+
+
+test("versioned terms snapshots are fixed and current terms match the archive", () => {
+  const expected = {
+    "2026-12-31-v1": "aff75f0d2cd48200a5fa1af76d30939d20b49681eec88b4ff1c6b7907904b91b",
+    "2026-12-31-v2": "00fa37ba78d23cd74450bfe98d8e358a91c765aea1f456b3f4c92bb92e088ba3",
+  } as const;
+  for (const [version, hash] of Object.entries(expected)) {
+    const entry = findTermsVersion(version);
+    assert.ok(entry);
+    assert.equal(entry.sha256, hash);
+    const data = readFileSync(join("src/content/legal-terms", version + ".json"));
+    assert.equal(createHash("sha256").update(data).digest("hex"), hash);
+    assert.deepEqual(JSON.parse(data.toString("utf8")), entry.page);
+  }
+  for (const version of Object.keys(TERMS_VERSIONS)) assert.ok(findTermsVersion(version));
+  assert.equal(findTermsVersion("toString"), null);
+  assert.equal(findTermsVersion("unknown"), null);
+  assert.equal(CURRENT_TERMS_VERSION, "2026-12-31-v2");
+  assert.equal(legalPagesByKey.terms, currentTerms.page);
+  for (const page of Object.values(legalPagesByKey)) {
+    const content = JSON.stringify(page);
+    assert.match(content, /3637/);
+    assert.match(content, /Sharjah Research Technology & Innovation Park/);
+    assert.match(content, /Block B – B19-005/);
+  }
 });

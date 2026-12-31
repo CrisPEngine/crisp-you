@@ -9,7 +9,10 @@ export const site = {
   name: "CRISP",
   legacyName: "CRISP Content Engine",
   tagline: "Intelligence. Orchestrated.",
-  legalName: "ABL International FZE",
+  legalName: "ABL International (FZE)",
+  licenceNumber: "3637",
+  licensingAuthority: "Sharjah Research Technology & Innovation Park (SRTIP) Free Zone Authority",
+  registeredAddress: "Block B – B19-005, SRTIP, Sharjah, United Arab Emirates",
   creator: "CrisP Digital",
   // Published on crispdigital.io/about.
   founder: "Chris Pascoe",

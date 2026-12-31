@@ -122,7 +122,7 @@ export function Footer({ editorialLinks }: { editorialLinks?: EditorialLink[] })
         <div className="mt-8 flex flex-col gap-4 md:mt-12 border-t border-[#35483F] pt-8 text-sm text-[#A8B9C4] md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.name} &middot; Created by{" "}
-            {site.creator} trading as {site.legalName}.
+            {site.creator}; operated by {site.legalName} (licence {site.licenceNumber}, Sharjah, UAE).
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/privacy" className="hover:text-[#F5F4ED]">
