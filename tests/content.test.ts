@@ -10,7 +10,9 @@ import { useCaseLandingPages } from "../src/content/landing-pages/use-cases-page
 import { llmsFullText, llmsText } from "../src/content/llms";
 import { available, building, planned, statusSentence } from "../src/content/roadmap";
 import { sectors } from "../src/content/sectors";
-import { publicRoutes } from "../src/content/routes";
+import { legalRoutes, publicRoutes } from "../src/content/routes";
+import { legalPagesByKey } from "../src/content/legal-pages";
+import { legalContext } from "../src/content/legal-context";
 import { articleSchema, postSchema, softwareApplicationSchema } from "../src/lib/schema";
 
 const files = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
@@ -89,4 +91,32 @@ test("structured data has only the public offer, and no ratings or invented peop
   // The only prices are the public launch offer’s. Any other amount fails, whatever it is.
   const amounts = [...all.matchAll(/US\$(\d+)|"price":"([\d.]+)"/g)].map(([, words, field]) => Number(words ?? field));
   for (const amount of amounts) assert.ok([29, 49].includes(amount), `${amount} isn’t a public price`);
+});
+
+
+test("public legal policy dates, anchors and launch terms agree", () => {
+  const current = "Updated: 31 December 2026";
+  for (const [key, page] of Object.entries(legalPagesByKey)) {
+    assert.equal(page.updated, current);
+    assert.equal(legalRoutes.find(({ path }) => path === page.path)?.modified, "2026-12-31");
+    const anchors = page.sections.map(({ heading }) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+    assert.equal(new Set(anchors).size, anchors.length);
+    for (const section of page.sections) {
+      if (section.table) assert.ok(section.table.rows.every(row => row.length === section.table?.headers.length));
+      if (section.inlineLink) assert.ok(publicRoutes.some(({ path }) => path === section.inlineLink?.href));
+    }
+    assert.doesNotMatch(legalContext[key as keyof typeof legalContext], /No other wording changed/);
+  }
+  const terms = JSON.stringify(legalPagesByKey.terms);
+  assert.match(terms, /There is no public free plan or free trial/);
+  assert.match(terms, /continuously active/);
+  assert.match(terms, /unused prepaid/);
+  assert.match(terms, /does not retroactively change/);
+  const cookies = JSON.stringify(legalPagesByKey.cookies);
+  assert.match(cookies, /crisp_consent_v1/);
+  assert.match(cookies, /cookie-consent/);
+  assert.match(cookies, /separate device storage and controls/);
+  const privacy = JSON.stringify(legalPagesByKey.privacy);
+  assert.match(privacy, /Google API Services User Data Policy/);
+  assert.match(privacy, /not blanket consent/);
 });

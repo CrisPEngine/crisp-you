@@ -51,9 +51,9 @@ export const blogRoutes: readonly PublicRoute[] = [
 ];
 
 export const legalRoutes: readonly PublicRoute[] = [
-  { path: "/privacy", label: "Privacy Policy", type: "legal", summary: "How personal data is collected, used and protected.", modified: "2026-12-29" },
-  { path: "/cookies", label: "Cookies Policy", type: "legal", summary: "Essential storage and optional analytics.", modified: "2026-05-29" },
-  { path: "/terms", label: "Terms of Service", type: "legal", summary: "The terms that govern use of the website and application.", modified: "2026-05-29" },
+  { path: "/privacy", label: "Privacy Policy", type: "legal", summary: "How personal data is collected, used and protected.", modified: "2026-12-31" },
+  { path: "/cookies", label: "Cookies Policy", type: "legal", summary: "Essential storage and optional analytics.", modified: "2026-12-31" },
+  { path: "/terms", label: "Terms of Service", type: "legal", summary: "The terms that govern use of the website and application.", modified: "2026-12-31" },
 ];
 
 /** One entry per address. A path listed twice is a mistake, and `npm run verify:routes` reports it. */
