@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STEPS, captionAt, clamp, frameAt, linePath, waypointAt, widestPose } from "./timeline";
+import { STEPS, clamp, frameAt, linePath, waypointAt, widestPose } from "./timeline";
 import { WAYPOINT_SAMPLES } from "./route";
 import { trackEvent } from "@/lib/analytics";
 
@@ -25,7 +25,7 @@ export function AscentController({ children, className }: { children: React.Reac
     if (!stage || !ridge || !range || !slate || !plane || !guide) return;
 
     const media = window.matchMedia(PINNED);
-    let raf = 0, position = 0, geometry = "", active = -1, pinned = media.matches, furthest = 0;
+    let raf = 0, settle = 0, primed = false, position = 0, geometry = "", active = -1, pinned = media.matches, furthest = 0;
 
     const measure = () => {
       const box = track.getBoundingClientRect();
@@ -38,7 +38,7 @@ export function AscentController({ children, className }: { children: React.Reac
       if (next === active) return;
       active = next;
       links.forEach((link, i) => i === next ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current"));
-      captions.forEach((caption, i) => { caption.toggleAttribute("data-active", i === next); });
+      captions.forEach((caption, i) => { caption.toggleAttribute("data-active", i === next); caption.dataset.side = i < next ? "before" : "after"; });
       markers.forEach((marker, i) => { marker.toggleAttribute("data-active", i === next); marker.toggleAttribute("data-passed", i < next); });
       track.toggleAttribute("data-summit", next === STEPS - 1);
       if (next > furthest) {
@@ -71,6 +71,12 @@ export function AscentController({ children, className }: { children: React.Reac
       geometry = next;
       position = clamp((pin - box.top) / run) * STEPS;
 
+      // Once the climb begins, have every screen ready, so none of them arrives blank.
+      if (position > 0 && !primed) {
+        primed = true;
+        track.querySelectorAll<HTMLImageElement>('[data-ascent="caption"] img').forEach((image) => { image.loading = "eager"; image.decode().catch(() => {}); });
+      }
+
       const frame = frameAt(position, width, height), { camera, origin } = frame;
       const widest = widestPose(width, height);
       ridge.style.width = `${widest}px`;
@@ -86,13 +92,13 @@ export function AscentController({ children, className }: { children: React.Reac
         marker.style.transform = `translate3d(${at.x}px,${at.y}px,0)`;
         marker.toggleAttribute("data-reached", frame.reached >= WAYPOINT_SAMPLES[i] - .5);
       });
-      captions.forEach((caption, i) => {
-        const shown = captionAt(i, position);
-        caption.style.opacity = shown.toFixed(3);
-        caption.style.transform = `translate3d(0,${((1 - shown) * (position < i + .5 ? 18 : -12)).toFixed(1)}px,0)`;
-      });
       setActive(frame.active);
+      if (track.dataset.ready) return;
       track.dataset.ready = "true";
+      // Scrolling moves the mountain. The words and the screen change in their own time, so stopping
+      // anywhere always leaves a finished card. The first one is simply there.
+      captions.forEach((caption) => { caption.dataset.swap = "still"; });
+      settle = requestAnimationFrame(() => { settle = requestAnimationFrame(() => captions.forEach((caption) => { if (caption.dataset.swap) caption.dataset.swap = ""; })); });
     };
     const request = () => { raf ||= requestAnimationFrame(draw); };
 
@@ -104,7 +110,8 @@ export function AscentController({ children, className }: { children: React.Reac
       geometry = "";
       if (!pinned) {
         delete track.dataset.ready;
-        [ridge, range, slate, plane, ...captions, ...markers].forEach((element) => element.removeAttribute("style"));
+        captions.forEach((caption) => { delete caption.dataset.swap; });
+        [ridge, range, slate, plane, ...markers].forEach((element) => element.removeAttribute("style"));
       }
       if (inside && active >= 0) {
         if (pinned) {
@@ -121,7 +128,7 @@ export function AscentController({ children, className }: { children: React.Reac
     const onFocus = (event: FocusEvent) => {
       if (!pinned) return;
       const index = captions.findIndex((caption) => caption.contains(event.target as Node));
-      if (index < 0 || captionAt(index, position) > .98) return;
+      if (index < 0 || index === active) return;
       const { box, pin, height } = measure();
       jump(box.top - pin + (index + .5) / STEPS * (box.height - height));
     };
@@ -133,6 +140,7 @@ export function AscentController({ children, className }: { children: React.Reac
     draw();
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(settle);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
       media.removeEventListener("change", onMode);

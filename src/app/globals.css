@@ -165,6 +165,8 @@
 
 /* Editorial hierarchy shared by the marketing routes. */
 .crisp-arrow-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .65rem; font-weight: 700; }
+.crisp-arrow-link { transition: translate var(--motion-standard) var(--ease-glide); }
+.crisp-arrow-link:active { translate: .25rem 0; transition-duration: var(--motion-press); }
 .crisp-arrow-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .crisp-editorial-list > li { border-block-start: 1px solid var(--color-line); }
 .crisp-editorial-list > li:last-child { border-block-end: 1px solid var(--color-line); }
@@ -177,6 +179,11 @@
 .crisp-editorial-link strong { display: block; font: 600 clamp(1.4rem, 2.2vw, 2rem)/1.1 var(--font-display); }
 .crisp-editorial-link strong + span { display: block; margin-top: .45rem; color: var(--color-muted); }
 .crisp-editorial-link:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+.proof-tabs { --tab-rows: repeat(3, auto); }
+.proof-outputs { grid-row: span 2; }
+@media (max-width: 640px) { .proof-outputs { grid-template-rows: subgrid; } }
+.crisp-start-tabs { --tab-rows: repeat(3, auto); --tab-gap: 2px; }
+@media (min-width: 900px) { .crisp-start-tabs { --tab-rows: auto; } }
 .proof-input { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: .9rem 2rem; padding-block: 1.2rem; }
 .proof-input h3, .proof-outputs h3 { font: 700 .875rem var(--font-body); margin-bottom: .55rem; }
 .proof-input ul { list-style: square; padding-left: 1.05rem; }
@@ -367,21 +374,67 @@
 /* Tabs. */
 .crisp-tabs [role="tablist"] { position: relative; display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--color-mineral); }
 .crisp-tabs [role="tablist"]::after { content: ""; position: absolute; left: 0; top: -4px; width: 1px; height: 4px; background: var(--color-summit); box-shadow: 0 1px 0 var(--color-mineral); transform-origin: 0 0; transform: translate(var(--tab-x, 0), var(--tab-y, 3rem)) scaleX(var(--tab-w, 0)); transition: transform var(--motion-travel) var(--ease-glide); }
-.crisp-tabs [role="tab"] { min-height: 3rem; padding: .65rem 1.1rem; font: 600 1.05rem/1.3 var(--font-display); color: var(--color-muted); cursor: pointer; transition: color var(--motion-fast) var(--ease-crisp), background-color var(--motion-fast) var(--ease-crisp); }
+.crisp-tabs [role="tab"] { min-height: 3rem; padding: .65rem 1.1rem; font: 600 1.05rem/1.3 var(--font-display); color: var(--color-muted); cursor: pointer; transition: color var(--motion-fast) var(--ease-crisp), background-color var(--motion-fast) var(--ease-crisp), scale var(--motion-standard) var(--ease-glide); }
 @media (hover: hover) { .crisp-tabs [role="tab"]:hover { color: var(--color-mineral); } }
-.crisp-tabs [role="tab"]:active { background: var(--color-line); }
+.crisp-tabs [role="tab"]:active { scale: var(--press-scale); background: var(--color-line); transition-duration: var(--motion-press); }
+.crisp-tabs [role="tab"]:focus-visible { outline-offset: -5px; }
 .crisp-tabs [role="tab"][aria-selected="true"] { color: var(--color-mineral); }
-.crisp-tab-panels { display: grid; }
-.crisp-tab-panels > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: .5; }
-/* The old panel leaves at once and the new one firms up in its place, so two texts are never on top of each other. */
-.crisp-tab-panels > [data-active] { visibility: visible; opacity: 1; transition: opacity var(--motion-standard) var(--ease-crisp); }
+@media (scripting: enabled) {
+  /* Shared rows keep every surface the same size in every panel. The leaving panel is on top without its surfaces, so its words can fade. */
+  .crisp-tab-panels { display: grid; grid-template: var(--tab-rows, auto) / minmax(0, 1fr); row-gap: var(--tab-gap, 0); }
+  .crisp-tab-panels > *, .crisp-tab-panels > * > * { display: grid; grid-area: 1 / 1 / -1 / auto; grid-template-rows: subgrid; min-width: 0; }
+  .crisp-tab-panels > * { position: relative; z-index: 1; visibility: hidden; pointer-events: none; transition: visibility 0s var(--motion-fast); }
+  .crisp-tab-panels > [data-active] { z-index: 0; visibility: visible; pointer-events: auto; transition: none; }
+  .crisp-tab-panels > :not([data-active]) :not([data-beat], [data-beat] *) { background-color: transparent !important; border-color: transparent !important; }
+  /* Headings that every panel repeats belong to the surface, not to the change. */
+  .crisp-tab-panels > :not([data-active]) h3 { visibility: hidden; }
+}
+
+/* One change of content, used wherever a choice or the story replaces what’s on a surface.
+   The old words leave together, quickly. The new ones follow in reading order, from the side the reader is heading to.
+   These are transitions between resting places, so a second choice halfway turns around from where things are. */
+[data-swap] [data-beat] {
+  --shift: 0rem;
+  opacity: 0;
+  translate: calc(var(--axis-x, 1) * var(--side, 1) * var(--shift)) calc(var(--axis-y, 0) * var(--side, 1) * var(--shift));
+  transition: opacity 110ms linear, translate var(--motion-standard) var(--ease-crisp), clip-path 0s 110ms, mask-position 0s 110ms;
+}
+[data-side="before"] { --side: -1; }
+[data-swap] [data-beat="lead"] { --shift: min(1.75rem, var(--page-gutter)); --order: 1.8; }
+[data-swap] [data-beat="support"] { --shift: min(1.25rem, var(--page-gutter)); --order: 2.2; }
+[data-swap] [data-beat="tag"] { --order: 2.5; clip-path: inset(0 100% 0 0); }
+/* The piece of work writes itself in, line by line across the brand diagonal. */
+[data-swap] [data-beat="draft"] { --shift: .5rem; --order: 3; mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; }
+[data-swap] [data-beat="late"] { --order: 4; }
+[data-swap][data-active] [data-beat] {
+  --wait: calc(var(--order, 1) * var(--motion-step));
+  opacity: 1; translate: 0; mask-position: 0 0;
+  transition: opacity var(--motion-travel) var(--ease-crisp) var(--wait), translate var(--motion-scene) var(--ease-glide) var(--wait),
+    clip-path var(--motion-travel) var(--ease-glide) var(--wait), mask-position 640ms var(--ease-crisp) var(--wait);
+}
+[data-swap][data-active] [data-beat="tag"] { clip-path: inset(0); }
+/* A screen is never see-through: the next one follows the last across a single edge, cut on the brand diagonal.
+   A slanted window slides over the screen while the screen inside it slides back by as much, so it stays put.
+   Only transforms change, so the mountain keeps its frame rate. The extra height covers the slant and is taken back below. */
+[data-swap] [data-beat="card"], [data-swap][data-active] [data-beat="card"] { opacity: 1; overflow: hidden; padding-bottom: 9.2%; margin-bottom: -9.2%; transform-origin: 0 0; transform: skewY(-5deg); will-change: translate; transition: translate var(--motion-scene) var(--ease-glide); }
+[data-swap] [data-beat="card"] > * { transform-origin: 0 0; will-change: transform; transition: transform var(--motion-scene) var(--ease-glide); }
+[data-swap] [data-beat="card"] { translate: 0 100%; }
+[data-swap] [data-beat="card"] > * { transform: skewY(5deg) translateY(-72cqw); }
+[data-swap][data-side="before"] [data-beat="card"] { translate: 0 calc(-100% + 2px); }
+[data-swap][data-side="before"] [data-beat="card"] > * { transform: skewY(5deg) translateY(72cqw); }
+[data-swap][data-active][data-side] [data-beat="card"] { translate: 0 0; }
+[data-swap][data-active][data-side] [data-beat="card"] > * { transform: skewY(5deg) translateY(0); }
+[data-swap="still"] [data-beat][data-beat], [data-swap="still"] [data-beat][data-beat] > * { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-swap] [data-beat][data-beat], [data-swap][data-active] [data-beat][data-beat] { translate: 0; clip-path: none; mask: none; transition: opacity 120ms linear; }
+}
 @media (max-width: 640px) {
   /* Every choice is in view, three to a row on one grid. Nothing waits off the edge of the screen. */
   .crisp-tabs [role="tablist"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .crisp-tabs [role="tab"] { min-height: 3.5rem; padding: .5rem .3rem; font-size: .95rem; line-height: 1.2; text-align: center; text-wrap: balance; }
   .crisp-tabs [role="tab"]:focus-visible { outline-offset: -3px; }
 }
-@media (scripting: none) { .crisp-tab-panels > * { grid-area: auto; visibility: visible; opacity: 1; } }
+@media (scripting: none) { .crisp-tab-panels [data-beat] { opacity: 1 !important; translate: none !important; clip-path: none !important; mask: none !important; } }
 
 /* Confirmations. */
 .crisp-toasts { position: fixed; z-index: 55; inset: auto 0 calc(env(safe-area-inset-bottom) + 1rem); display: grid; justify-items: center; padding-inline: var(--page-gutter); pointer-events: none; }
@@ -418,9 +471,11 @@
   .crisp-fold > button::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--motion-travel) var(--ease-glide); }
   .crisp-core-module .crisp-fold { margin-top: .9rem; }
   .crisp-fold[data-open] > button::after { rotate: 225deg; }
-  .crisp-fold:not([data-open]) > div { display: none; }
+  .crisp-fold > div { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 180ms var(--ease-glide), opacity var(--motion-fast) var(--ease-crisp), visibility 0s 180ms; }
+  .crisp-fold > div > div { min-width: 0; min-height: 0; overflow-y: clip; }
+  .crisp-fold[data-open] > div { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows var(--motion-travel) var(--ease-glide), opacity var(--motion-travel) var(--ease-crisp), visibility 0s; }
 }
-@media (prefers-reduced-motion: reduce) { .crisp-fold > button::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .crisp-fold > button::after, .crisp-fold > div, .crisp-fold[data-open] > div { transition: none; } }
 
 /* What someone receives, in order. */
 .crisp-receive { counter-reset: receive; display: grid; list-style: none; }
@@ -574,6 +629,9 @@
 .crisp-choose-plans h3 { font: 700 clamp(1.8rem, 2.8vw, 2.5rem)/1 var(--font-display); letter-spacing: var(--tracking-section); }
 .crisp-choose-plans h3 ~ p:last-child { margin-top: .7rem; max-width: 34ch; }
 .crisp-choose-price strong { font: 700 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.crisp-choose-price { transition: opacity var(--motion-standard) var(--ease-crisp), translate var(--motion-travel) var(--ease-glide); }
+@starting-style { .crisp-choose-price { opacity: 0; translate: 0 .5rem; } }
+@media (prefers-reduced-motion: reduce) { .crisp-choose-price { transition: none; } }
 .crisp-choose-note { margin-top: .5rem; font: 600 .95rem/1.45 var(--font-display); }
 [data-recommended] .crisp-choose-note { color: var(--color-summit); }
 .crisp-choose-plans dl > div { padding-block: .75rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }

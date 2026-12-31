@@ -1,5 +1,5 @@
 .shot { container-type: inline-size; min-width: 0; color: var(--color-mineral); }
-.frame { overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-control); }
+.frame { overflow: hidden; background: var(--color-alpine); border: 1px solid var(--color-line); border-radius: var(--radius-control); }
 .shot img { display: block; width: 100%; height: auto; }
 .shot > figcaption { margin-top: var(--space-2); font-size: var(--font-size-ui); line-height: 1.45; color: var(--shot-note, var(--color-muted)); }
 /* Pointing at one part of a view. */
@@ -18,13 +18,18 @@
 @media (hover: hover) { .parts li:not([data-on]) button:hover::after { background: var(--color-line); } }
 .parts button:active::after { scale: .8; }
 .parts li[data-on] button::after { background: var(--color-summit); scale: 1.25; }
-.parts p { max-width: 46ch; font-size: .97rem; line-height: 1.5; color: var(--color-muted); }
+.parts p { transition: color var(--motion-standard) var(--ease-crisp); max-width: 46ch; font-size: .97rem; line-height: 1.5; color: var(--color-muted); }
+.parts li[data-on] p { color: var(--color-mineral); }
 /* On phones each note opens when its part is chosen. Without scripting they’re all shown. */
 @media (max-width: 767px) and (scripting: enabled) {
   .explorer { gap: var(--space-3); }
   .parts li { padding-block: 0; }
-  .parts li:not([data-on]) p { display: none; }
-  .parts li[data-on] p { padding-bottom: .9rem; }
+  /* One note closes as the next opens, so the list keeps its place under the thumb. */
+  .parts li { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows var(--motion-travel) var(--ease-glide); }
+  .parts li[data-on] { grid-template-rows: auto 1fr; }
+  .parts p { min-height: 0; overflow: clip; visibility: hidden; opacity: 0; transition: opacity var(--motion-fast) var(--ease-crisp), visibility 0s var(--motion-travel); }
+  .parts p::after { content: ""; display: block; height: .9rem; }
+  .parts li[data-on] p { visibility: visible; opacity: 1; transition: opacity var(--motion-travel) var(--ease-crisp), visibility 0s; }
   .parts button { min-height: 48px; font-size: 1.02rem; }
 }
 @media (prefers-reduced-motion: reduce) { .view img { transition: none; } }

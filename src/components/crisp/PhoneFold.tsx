@@ -26,7 +26,7 @@ export function PhoneFold({ label, children, className, tone = "light" }: { labe
   return (
     <div className={cn("crisp-fold", className)} data-tone={tone} data-open={open || undefined}>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{label}</button>
-      <div id={id} ref={body}>{children}</div>
+      <div id={id} ref={body}><div>{children}</div></div>
     </div>
   );
 }

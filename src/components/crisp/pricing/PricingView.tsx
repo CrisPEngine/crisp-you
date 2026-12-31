@@ -103,12 +103,12 @@ export function PricingView({ reading, unavailable = false, offer = launchOffer 
         <h2 className="crisp-h2">Three good places to begin.</h2>
         <p className="crisp-body text-[var(--color-muted)]">CRISP is easier to judge when it has a real job to do. Yours might be different, and that’s fine.</p>
       </div>
-      <Tabs id="start" label="Starting points" className="mt-7" items={starts.map((start) => ({
+      <Tabs id="start" label="Starting points" className="crisp-start-tabs mt-7" items={starts.map((start) => ({
         id: start.id, label: start.label, content: (
           <div className="crisp-start">
-            <div><h3>What you’d bring</h3><p>{start.bring}</p></div>
-            <div><h3>What you’d do with CRISP</h3><ol>{start.does.map((item) => <li key={item}>{item}</li>)}</ol></div>
-            <div><h3>What you’d find out</h3><p>{start.learn}</p></div>
+            <div><h3>What you’d bring</h3><p data-beat="lead">{start.bring}</p></div>
+            <div><h3>What you’d do with CRISP</h3><ol data-beat="support">{start.does.map((item) => <li key={item}>{item}</li>)}</ol></div>
+            <div><h3>What you’d find out</h3><p data-beat="draft">{start.learn}</p></div>
           </div>
         ),
       }))} />
