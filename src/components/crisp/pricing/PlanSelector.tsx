@@ -73,7 +73,7 @@ export function PlanSelector({ catalogue, readAt }: { catalogue: Catalogue; read
               </div>
               {offer ? (
                 <div aria-live="polite">
-                  <p className="crisp-choose-price"><strong>{price(offer)}</strong> {every[offer.interval]}</p>
+                  <p key={offer.interval} className="crisp-choose-price"><strong>{price(offer)}</strong> {every[offer.interval]}</p>
                   <p>{offer.tax === "included" ? "Tax included" : "Plus any tax, shown before you pay"}</p>
                   {offer.special && <p className="crisp-choose-note">{offer.special.name}.{offer.special.priceHeld ? " You keep this price while your subscription stays active." : ""}{offer.special.endsAt ? ` Open to new customers until ${day(offer.special.endsAt)}.` : ""}</p>}
                 </div>

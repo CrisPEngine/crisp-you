@@ -6,8 +6,10 @@ import { cn } from "@/lib/utils";
 export type TabItem = { id: string; label: string; content: React.ReactNode };
 
 /**
- * Tabs whose panels share one grid cell, so the page never changes height when the choice
- * changes. The marker under the tabs travels to the new choice. Arrow keys, Home and End work.
+ * Tabs whose panels share one grid, so the page never changes height when the choice changes.
+ * The surfaces stay where they are and what’s on them changes, towards the tab that was chosen.
+ * Mark the parts that change with data-beat (see “One change of content” in globals.css).
+ * Arrow keys, Home and End work.
  */
 export function Tabs({ id, label, items, onSelect, className }: { id: string; label: string; items: readonly TabItem[]; onSelect?: (id: string) => void; className?: string }) {
   const [active, setActive] = useState(0);
@@ -50,7 +52,7 @@ export function Tabs({ id, label, items, onSelect, className }: { id: string; la
       </div>
       <div className="crisp-tab-panels">
         {items.map((item, index) => (
-          <div key={item.id} role="tabpanel" id={`${id}-panel-${item.id}`} aria-labelledby={`${id}-tab-${item.id}`} tabIndex={index === active ? 0 : -1} data-active={index === active || undefined}>{item.content}</div>
+          <div key={item.id} role="tabpanel" id={`${id}-panel-${item.id}`} aria-labelledby={`${id}-tab-${item.id}`} tabIndex={index === active ? 0 : -1} data-swap="" data-side={index < active ? "before" : "after"} data-active={index === active || undefined}>{item.content}</div>
         ))}
       </div>
     </div>

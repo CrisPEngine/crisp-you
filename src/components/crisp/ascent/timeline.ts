@@ -61,14 +61,6 @@ export function frameAt(position: number, stageW: number, stageH: number): Frame
   return { camera, origin, reached, summit: smooth((s - 3.75) / .7), active: Math.min(STEPS - 1, Math.floor(s)) };
 }
 
-/** Caption visibility: out then in around each boundary, never two at once. */
-export function captionAt(index: number, position: number) {
-  const local = clamp(position, 0, STEPS) - index;
-  const enter = index === 0 ? 1 : smooth((local - .005) / .15);
-  const leave = index === STEPS - 1 ? 1 : 1 - smooth((local - .845) / .15);
-  return local < 0 && index > 0 ? 0 : Math.min(enter, leave);
-}
-
 const point = ([x, y]: readonly [number, number], camera: Pose) =>
   `${(camera.x + x * camera.width).toFixed(1)} ${(camera.y + y * camera.width / ASPECT).toFixed(1)}`;
 

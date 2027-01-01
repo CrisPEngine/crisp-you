@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { STEPS, captionAt, frameAt, waypointAt } from "../src/components/crisp/ascent/timeline";
+import { STEPS, frameAt, waypointAt } from "../src/components/crisp/ascent/timeline";
 import { existsSync } from "node:fs";
 import { capturesVisible, evidenceRecord, firstPartyRecords } from "../src/content/product-evidence";
 import { journeySteps, shotFiles, shots, type ShotId } from "../src/content/northline";
@@ -29,11 +29,15 @@ test("the Ascent never jumps, never runs its route backwards and ends on the sum
   }
 });
 
-test("only one caption shows at a time and each is fully settled mid-step", () => {
+test("every position belongs to one step, in order, and each step owns the middle of its beat", () => {
+  let before = 0;
   for (let s = 0; s <= STEPS; s += .01) {
-    assert.ok(Array.from({ length: STEPS }, (_, i) => captionAt(i, s)).filter((value) => value > .01).length <= 1);
+    const { active } = frameAt(s, 1440, 836);
+    assert.ok(active === before || active === before + 1, `skipped a step at ${s}`);
+    before = active;
   }
-  for (let i = 0; i < STEPS; i++) assert.equal(captionAt(i, i + .5), 1);
+  assert.equal(before, STEPS - 1);
+  for (let i = 0; i < STEPS; i++) assert.equal(frameAt(i + .5, 1440, 836).active, i);
 });
 
 test("first-party images need sign-off before any hosted build can show them", () => {

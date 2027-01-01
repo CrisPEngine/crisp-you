@@ -130,17 +130,22 @@
   .rail { position: absolute; inset: auto 0 var(--notice-size, 0px); background: var(--color-mineral); border-bottom: 0; }
 
   .step {
-    height: calc(var(--beat) + var(--stage)); margin-bottom: calc(var(--stage) * -1); border: 0; pointer-events: none;
+    /* Each step is held for a beat before and after its own, so both cards stand still while one follows the other. */
+    height: calc(var(--beat) * 3 + var(--stage)); margin-bottom: calc(var(--beat) * -2 - var(--stage)); border: 0; pointer-events: none;
     /* Anchors land in the middle of their beat, where the caption is fully settled. */
-    scroll-margin-top: calc(var(--stage-top) - var(--beat) * .5);
+    scroll-margin-top: calc(var(--stage-top) - var(--beat) * 1.5);
   }
-  .step:last-child { margin-bottom: 0; }
+  .step:first-child { height: calc(var(--beat) * 2 + var(--stage)); scroll-margin-top: calc(var(--stage-top) - var(--beat) * .5); }
+  .step:last-child { height: calc(var(--beat) * 2 + var(--stage)); margin-bottom: 0; }
   .pin { position: sticky; top: var(--stage-top); height: calc(100svh - var(--stage-top)); }
   .frame { height: 100%; padding-top: clamp(1rem, 7vh, 5rem); }
-  .caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: min(100%, 33rem); padding: 0; will-change: opacity, transform; }
+  .caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: min(100%, 33rem); padding: 0; --axis-x: 0; --axis-y: 1; }
   .track:not([data-ready]) .caption { background: var(--color-mineral); }
   .caption[data-active], .track:not([data-ready]) .caption { pointer-events: auto; }
   .evidence { width: 100%; }
+  /* Every step has the same shape, so one screen follows another in exactly the same place. */
+  .outcome { max-width: 21ch; min-height: 2lh; }
+  .payoff { min-height: 3lh; }
 
   @media (max-width: 819px) {
     .range { width: 58rem; left: -22rem; }
@@ -152,6 +157,7 @@
     .caption h3 { font-size: 2.35rem; }
     .outcome { font-size: 1.15rem; }
     .payoff { font-size: .94rem; line-height: 1.42; }
+    @media (max-width: 400px) { .payoff { min-height: 4lh; } }
     .marker span { font-size: .95rem; }
     .marker:not([data-active]) span { visibility: hidden; }
   }
@@ -164,6 +170,7 @@
     .caption h3 { font-size: 2.35rem; }
     .outcome { font-size: 1.15rem; }
     .actions { margin-top: var(--space-2); }
+    @media (max-height: 679px) { .actions { margin-top: 0; } }
     .payoff { display: none; }
   }
   /* On tablets the summit settles higher, so the field starts higher to stay behind it. */

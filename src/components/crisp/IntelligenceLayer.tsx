@@ -62,7 +62,7 @@ export function IntelligenceLayer({ page = "/" }: { page?: string }) {
         </div>
         <Tabs id="route" label="Ways to use CRISP" className={styles.routes}
           onSelect={(id) => { setRoute(routes.find((item) => item.id === id) ?? routes[0]); trackEvent("capability_explored", { page, location: `layer_${id}` }); }}
-          items={routes.map(({ id, label, status, text }) => ({ id, label, content: <p className={styles.route}><StatusTag status={status} /> <span>{text}</span></p> }))} />
+          items={routes.map(({ id, label, status, text }) => ({ id, label, content: <p className={styles.route}><span data-beat="tag"><StatusTag status={status} /></span> <span data-beat="lead">{text}</span></p> }))} />
         <PhoneFold label="See how the parts connect"><div className={styles.diagram}>
           <div className={styles.side}>
             <h3>Your technology</h3>

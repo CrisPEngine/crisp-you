@@ -66,18 +66,18 @@ export function Ascent() {
               <div className={styles.pin}>
                 <div className={`crisp-container ${styles.frame}`}>
                   <article data-ascent="caption" className={styles.caption} aria-labelledby={`journey-${step.id}-title`}>
-                    <p className={styles.count}><span aria-hidden="true"><strong>{`0${index + 1}`}</strong> / 05</span><span className="sr-only">Step {index + 1} of 5</span></p>
-                    <h3 id={`journey-${step.id}-title`}>{step.name}</h3>
-                    <p className={styles.outcome}>{step.outcome}</p>
-                    <p className={styles.payoff}>{step.payoff}</p>
-                    <ProductShot id={step.shot} detail note={false} className={styles.evidence} />
+                    <p data-beat="mark" className={styles.count}><span aria-hidden="true"><strong>{`0${index + 1}`}</strong> / 05</span><span className="sr-only">Step {index + 1} of 5</span></p>
+                    <h3 data-beat="lead" id={`journey-${step.id}-title`}>{step.name}</h3>
+                    <p data-beat="support" className={styles.outcome}>{step.outcome}</p>
+                    <p data-beat="support" className={styles.payoff}>{step.payoff}</p>
+                    <ProductShot id={step.shot} detail note={false} beat="card" className={styles.evidence} />
                     {index === journeySteps.length - 1 ? (
-                      <div className={styles.actions}>
+                      <div data-beat="late" className={styles.actions}>
                         <CrispButton href={cta.href} event="hero_cta_click" eventProps={{ location: "journey_summit" }}>{cta.primary}</CrispButton>
                         <CrispButton href="/demo" variant="dark-ghost" event="demo_engagement" eventProps={{ location: "journey_summit" }}>See CRISP in action</CrispButton>
                       </div>
                     ) : (
-                      <Link href={`/demo#${step.id}`} className={styles.more}>See {step.name} in the demo</Link>
+                      <Link data-beat="late" href={`/demo#${step.id}`} className={styles.more}>See {step.name} in the demo</Link>
                     )}
                   </article>
                 </div>
