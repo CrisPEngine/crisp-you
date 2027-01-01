@@ -68,8 +68,9 @@ export default async function AboutPage() {
               <p>The studio works by a simple rule: “If it does not add value, do not do it.” CRISP asks the same of your marketing, which is why it starts with what’s worth doing and gives you the reason.</p>
             </div>
             <dl className="crisp-article-list mt-6">
-              <div><dt>Company</dt><dd>{site.creator} trading as {site.legalName}</dd></div>
-              <div><dt>Registered in</dt><dd>Dubai, United Arab Emirates</dd></div>
+              <div><dt>Legal operator</dt><dd>{site.legalName}, Free Zone Establishment</dd></div>
+              <div><dt>Licensing authority</dt><dd>{site.licensingAuthority}, Government of Sharjah (licence {site.licenceNumber})</dd></div>
+              <div><dt>Registered address</dt><dd>{site.registeredAddress}</dd></div>
               <div><dt>Who it’s for</dt><dd>Established businesses and lean marketing teams, worldwide. We’re starting with the United States, the United Kingdom, Australia and the United Arab Emirates</dd></div>
               <div><dt>Contact</dt><dd><a href={`mailto:${site.contactEmail}`} className="break-all underline underline-offset-4">{site.contactEmail}</a></dd></div>
             </dl>
